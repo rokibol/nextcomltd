@@ -1,0 +1,204 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_branch_name }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="branch_name" value="{{ branch_name }}" placeholder="{{ entry_branch_name }}" class="form-control" />
+              {% if error_branch_name %}
+                <div class="text-danger">{{ error_branch_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_branch_owner }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="branch_owner" value="{{ branch_owner }}" placeholder="{{ entry_branch_owner }}" class="form-control" />
+              {% if error_branch_owner %}
+                <div class="text-danger">{{ error_branch_owner }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_ref_customer_id }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="reference_customer_id" value="{{ reference_customer_id }}" placeholder="{{ entry_ref_customer_id }}" class="form-control" />
+              {% if error_reference_customer_id %}
+                <div class="text-danger">{{ error_reference_customer_id }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_introducer_customer_id }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="introducer_customer_id" value="{{ introducer_customer_id }}" placeholder="{{ entry_introducer_customer_id }}" class="form-control" />
+              {% if error_introducer_customer_id %}
+                <div class="text-danger">{{ error_introducer_customer_id }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ entry_owner_picture }}</label>
+            <div class="col-sm-10"><a href="" id="thumb-image" data-toggle="image" class="img-thumbnail"><img src="{{ owner_picture_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}" /></a>
+              <input type="hidden" name="owner_picture" value="{{ owner_picture }}" id="input-image" />
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_owner_phone }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="owner_phone" value="{{ owner_phone }}" placeholder="{{ entry_owner_phone }}" class="form-control" />
+              {% if error_owner_phone %}
+                <div class="text-danger">{{ error_owner_phone }}</div>
+              {% endif %}
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-parent">{{ entry_geo_zone }}</label>
+            <div class="col-sm-10">
+              <select name="geo_zone_id" id="geo_zone_id" class="form-control" style="z-index: 1000;">
+              </select>
+              {% if error_geo_zone %}
+              <div class="text-danger">{{ error_geo_zone }}</div>
+              {% endif %}
+              <br/>
+              <label class="control-label">
+                {{ geo_zone }}
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if branch_id %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-users" aria-hidden="true"></i> {{ text_user_list }}</h3>
+      </div>
+      <div class="panel-body" id="users_div">
+          <div class="tab-pane" id="branch_users">
+          </div>
+          <br/>
+          <div class="tab-pane" id="branch_user_add">
+          </div>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+  <script type="text/javascript"><!--
+      $(document).ready(function() {
+        $.ajax({
+            url: 'index.php?route=company/area_zone/autocomplete&user_token={{ user_token }}',
+            dataType: 'json',
+            success: function(json) {
+              $('#geo_zone_id').append('<option value="0">[Please Select]</option>');
+              $.each(json, function( index, value ) {
+                {% if geo_zone_id %}
+                if(value.area_zone_id == {{ geo_zone_id }}) {
+                  $('#geo_zone_id').append('<option value="'+value.area_zone_id+'" selected>'+value.area_zone_name+'</option>');
+                } else {
+                  $('#geo_zone_id').append('<option value="'+value.area_zone_id+'">'+value.area_zone_name+'</option>');
+                }
+                {% else %}
+                  $('#geo_zone_id').append('<option value="'+value.area_zone_id+'">'+value.area_zone_name+'</option>');
+                {% endif %}
+              });
+            }
+          }).then(function()
+            {
+              $('#geo_zone_id').select2(
+                {
+                  placeholder: 'Select an option'
+                }
+              );
+            }
+          );
+      });
+      if({{ branch_id }})
+      {
+        var page = getParameterByName('page');
+        $('#branch_users').load('index.php?route=company/branch/branch_users&user_token={{ user_token }}&branch_id={{ branch_id }}&page='+page);
+        $('#branch_user_add').load('index.php?route=user/user/addBranchUser&user_token={{ user_token }}&branch_id={{ branch_id }}');
+      }
+
+      function getParameterByName(name, url = window.location.href) {
+          name = name.replace(/[\[\]]/g, '\\$&');
+          var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+              results = regex.exec(url);
+          if (!results) return null;
+          if (!results[2]) return '';
+          return decodeURIComponent(results[2].replace(/\+/g, ' '));
+      }
+
+      $('input[name=\'reference_customer_id\']').on('change', function() {
+        $.ajax({
+          url: 'index.php?route=customer/customer/find_reference&user_token={{ user_token }}&reference_id=' + this.value,
+          dataType: 'json',
+          success: function(json) {
+            $('.reference-danger').remove();
+            $('.reference-success').remove();
+            $('.text-danger').remove();
+            $('.text-success').remove();
+            if(json['error'])
+            {
+              $('input[name=\'reference_customer_id\']').after('<div class="text-danger reference-danger">'+json['error']+'</div>');
+            }
+            else if(json['success'])
+            {
+              $('input[name=\'reference_customer_id\']').after('<div class="text-success reference-success">'+json['success']+'</div>');
+            }
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+        });
+      });
+
+      $('input[name=\'introducer_customer_id\']').on('change', function() {
+        console.log(this.value);
+        $.ajax({
+          url: 'index.php?route=customer/customer/find_reference&user_token={{ user_token }}&reference_id=' + this.value,
+          dataType: 'json',
+          success: function(json) {
+            $('.introducer-danger').remove();
+            $('.introducer-success').remove();
+            $('.text-danger').remove();
+            $('.text-success').remove();
+            if(json['error'])
+            {
+              $('input[name=\'introducer_customer_id\']').after('<div class="text-danger introducer-danger">'+json['error']+'</div>');
+            }
+            else if(json['success'])
+            {
+              $('input[name=\'introducer_customer_id\']').after('<div class="text-success introducer-success">'+json['success']+'</div>');
+            }
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+        });
+      });
+//--></script>
+</div>
+{{ footer }}

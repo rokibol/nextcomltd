@@ -1,0 +1,137 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_shop_name }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="shop_name" value="{{ shop_name }}" placeholder="{{ entry_shop_name }}" class="form-control" />
+              {% if error_shop_name %}
+                <div class="text-danger">{{ error_shop_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_owner_name }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="owner_name" value="{{ owner_name }}" placeholder="{{ entry_owner_name }}" class="form-control" />
+              {% if error_owner_name %}
+                <div class="text-danger">{{ error_owner_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_mobile_number }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="mobile_number" value="{{ mobile_number }}" placeholder="{{ entry_mobile_number }}" class="form-control" />
+              {% if error_mobile_number %}
+                <div class="text-danger">{{ error_mobile_number }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_nid_number }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="nid_number" value="{{ nid_number }}" placeholder="{{ entry_nid_number }}" class="form-control" />
+              {% if error_nid_number %}
+                <div class="text-danger">{{ error_nid_number }}</div>
+              {% endif %}
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-requested_branch_id">{{ entry_requested_branch }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="requested_branch" value="{{ requested_branch }}" placeholder="{{ entry_requested_branch }}" id="input-requested_branch_id" class="form-control" />
+              <input type="hidden" name="requested_branch_id" value="{{ requested_branch_id }}" />
+              {% if error_requested_branch %}
+              <div class="text-danger">{{ error_requested_branch }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-order-status">{{ entry_calculation_type }}</label>
+            <div class="col-sm-10">
+              <select name="calculation_type_id" id="input-order-status" class="form-control">
+                {% for calculation_type in calculation_types %}
+                  {% if calculation_type.calculation_type_id == calculation_type_id %}
+                    <option value="{{ calculation_type.calculation_type_id }}" selected="selected">{{ calculation_type.calculation_type }}</option>
+                  {% else %}
+                    <option value="{{ calculation_type.calculation_type_id }}">{{ calculation_type.calculation_type }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_calculation_amount }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="calculation_amount" value="{{ calculation_amount }}" placeholder="{{ entry_calculation_amount }}" class="form-control" />
+              {% if error_calculation_amount %}
+                <div class="text-danger">{{ error_calculation_amount }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+      $('input[name=\'requested_branch\']').autocomplete({
+        'source': function(request, response) {
+          $.ajax({
+            url: 'index.php?route=company/branch/autocomplete&user_token={{ user_token }}&filter_branch_name=' +  encodeURIComponent(request),
+            dataType: 'json',
+            success: function(json) {
+              
+              json.unshift({
+                branch_id: 0,
+                branch_name: '{{ text_none }}'
+              });
+
+              response($.map(json, function(item) {
+                return {
+                  label: item['branch_name'],
+                  value: item['branch_id']
+                }
+              }));
+            }
+          });
+        },
+        'select': function(item) {
+          $('input[name=\'requested_branch\']').val(item['label']);
+          $('input[name=\'requested_branch_id\']').val(item['value']);
+        }
+      });
+
+      function getParameterByName(name, url = window.location.href) {
+          name = name.replace(/[\[\]]/g, '\\$&');
+          var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+              results = regex.exec(url);
+          if (!results) return null;
+          if (!results[2]) return '';
+          return decodeURIComponent(results[2].replace(/\+/g, ' '));
+      }
+//--></script>
+</div>
+{{ footer }}

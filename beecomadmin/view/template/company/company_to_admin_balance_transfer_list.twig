@@ -1,0 +1,176 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-company-balance-receives').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-admin" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-admin_name">{{ entry_company_admin }}</label>
+              <select name="filter_company_admin_id" class="form-control">
+                <option>{{ company_admin['admin_name'] }}</option>
+                {% for company_admin in company_admins %}
+                  {% if filter_company_admin_id == company_admin['user_id'] %}
+                    <option value="{{ company_admin['user_id'] }}" selected>{{ company_admin['firstname'] ~ ' ' ~ company_admin['lastname'] }}</option>
+                  {% else %}
+                    <option value="{{ company_admin['user_id'] }}">{{ company_admin['firstname'] ~ ' ' ~ company_admin['lastname'] }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transfer_amount">{{ entry_transfer_amount }}</label>
+              <input type="text" name="filter_transfer_amount" value="{{ filter_transfer_amount }}" placeholder="{{ entry_transfer_amount }}" id="input-transfer_amount" class="form-control" />
+              {% if error_filter_transfer_amount %}
+                <div class="text-danger">{{ error_filter_transfer_amount }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transfer_date">{{ entry_transfer_date }}</label>
+              <div class="input-group date">
+                <input type="text" name="filter_transfer_date" value="{{ filter_transfer_date }}" placeholder="{{ entry_transfer_date }}" data-date-format="YYYY-MM-DD" id="input-transfer_date" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span> </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-approved_by">{{ entry_approved_by }}</label>
+              <select name="filter_user_id" class="form-control">
+                <option value="0">[ALL]</option>
+                {% for approval_user in approval_users %}
+                  {% if filter_user_id == approval_user['user_id'] %}
+                    <option value="{{ approval_user['user_id'] }}" selected>{{ approval_user['firstname'] ~ ' ' ~ approval_user['lastname'] }}</option>
+                  {% else %}
+                    <option value="{{ approval_user['user_id'] }}">{{ approval_user['firstname'] ~ ' ' ~ approval_user['lastname'] }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+        </div>
+        <div class="panel-body">
+          <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-company-balance-receives">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover">
+                <thead>
+                  <tr>
+                    <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                    <td class="text-left">{{ column_serial }}</td>
+                    <td class="text-left">{% if sort == 'B.admin_name' %}
+                      <a href="{{ sort_admin_name }}" class="{{ order|lower }}">{{ column_admin_name }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_admin_name }}">{{ column_admin_name }}</a>
+                      {% endif %}</td>
+                    <td class="text-left">{% if sort == 'br.transfer_amount' %}
+                      <a href="{{ sort_transfer_amount }}" class="{{ order|lower }}">{{ column_transfer_amount }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_transfer_amount }}">{{ column_transfer_amount }}</a>
+                      {% endif %}</td>
+                    <td class="text-left">{% if sort == 'br.transfer_date' %}
+                      <a href="{{ sort_transfer_date }}" class="{{ order|lower }}">{{ column_transfer_date }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_transfer_date }}">{{ column_transfer_date }}</a>
+                      {% endif %}</td>
+                    <td class="text-right">{{ column_approved_by }}</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% if company_to_admin_balance_transfers %}
+                  {% for company_to_admin_balance_transfer in company_to_admin_balance_transfers %}
+                  <tr>
+                    <td class="text-center">{% if company_to_admin_balance_transfer.id in selected %}
+                      <input type="checkbox" name="selected[]" value="{{ company_to_admin_balance_transfer.id }}" checked="checked" />
+                      {% else %}
+                      <input type="checkbox" name="selected[]" value="{{ company_to_admin_balance_transfer.id }}" />
+                      {% endif %}</td>
+                    <td class="text-left">{{ company_to_admin_balance_transfer.id }}</td>
+                    <td class="text-left">{{ company_to_admin_balance_transfer.admin_name }}</td>
+                    <td class="text-left">{{ company_to_admin_balance_transfer.transfer_amount }}</td>
+                    <td class="text-left">{{ company_to_admin_balance_transfer.transfer_date }}</td>
+                    <td class="text-left">{{ company_to_admin_balance_transfer.approved_by_user }}</td>
+                  </tr>
+                  {% endfor %}
+                  {% else %}
+                  <tr>
+                    <td class="text-center" colspan="6">{{ text_no_results }}</td>
+                  </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </form>
+          <div class="row">
+            <div class="col-sm-6 text-left">{{ pagination }}</div>
+            <div class="col-sm-6 text-right">{{ results }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+
+  var filter_company_admin_id = $('select[name=filter_company_admin_id]').find(':selected').val();
+
+	if (filter_company_admin_id) {
+		url += '&filter_company_admin_id=' + encodeURIComponent(filter_company_admin_id);
+	}
+
+  var filter_transfer_amount = $('input[name=\'filter_transfer_amount\']').val();
+
+	if (filter_transfer_amount) {
+		url += '&filter_transfer_amount=' + encodeURIComponent(filter_transfer_amount);
+	}
+
+  var filter_user_id = $('select[name=\'filter_user_id\']').val();
+  if (filter_user_id) {
+    url += '&filter_user_id=' + encodeURIComponent(filter_user_id);
+  }
+
+  var filter_transfer_date = $('input[name=\'filter_transfer_date\']').val();
+
+	if (filter_transfer_date) {
+		url += '&filter_transfer_date=' + encodeURIComponent(filter_transfer_date);
+	}
+
+	location = 'index.php?route=company/company_to_admin_balance_transfer&user_token={{ user_token }}' + url;
+});
+$('.date').datetimepicker({
+	language: '{{ datepicker }}',
+	pickTime: false
+});
+//--></script>
+</div>
+{{ footer }}

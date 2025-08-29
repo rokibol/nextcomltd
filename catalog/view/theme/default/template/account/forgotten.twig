@@ -1,0 +1,321 @@
+{{ header }}
+<div id="account-forgotten" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if error_warning %}
+  <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      {% if mainstatus == 1 and beetc_sms_reset_password_status == 1 %}
+        <h1>{{ heading_title }}</h1>
+        <p>{{ text_mobile }}</p>
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal" id="forgot_password_form">
+          <fieldset>
+            <legend>{{ text_your_mobile }}</legend>
+            <div class="form-group required">
+              <label class="col-sm-2 control-label" for="input-phone">{{ entry_phone }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="telephone" value="{{ telephone }}" placeholder="{{ entry_phone }}" id="input-phone" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group required">
+            <div class="col-md-6 col-xl-6 col-sm-6 pull-right">
+              <div id="spinner_container">
+                <div class="loader"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group inputotp" id="otpverify" style="display:none;">
+            <div class="form-group otperror" id="successmsg"></div>
+            <div class="text-center">
+              <input name="otp" maxlength="6" id="myInput" class="otpinput">
+              <input type="hidden" name="verified_telephone" id="verified_telephone" value=""/>
+              <div id="loadtelephone"></div><br>
+              <div style="color:#229dcc; font-size:15px; font-weight: bold;" id="counter"></div>
+              <br><button type="button" id="resendotp" style="display:none;" class="btn btn-info"><strong>Didn't get a security code? We can <i class="fa fa-repeat"></i> Resend it.</strong></button>
+            </div>
+          </div>
+          </fieldset>
+          <div class="buttons clearfix">
+            <div class="pull-left">
+              {% if mobile_session %}
+                <a href="{{ back }}&mobile_session=1" class="btn btn-default">{{ button_back }}</a>
+              {% else %}
+                <a href="{{ back }}" class="btn btn-default">{{ button_back }}</a>
+              {% endif %}
+            </div>
+            <div class="pull-right">
+              <input type="submit" value="{{ button_continue }}" class="btn btn-primary" id="forgot_button"/>
+            </div>
+          </div>
+        </form>
+      {% else %}
+        <h1>{{ heading_title }}</h1>
+        <p>{{ text_email }}</p>
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+          <fieldset>
+            <legend>{{ text_your_email }}</legend>
+            <div class="form-group required">
+              <label class="col-sm-2 control-label" for="input-email">{{ entry_email }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
+              </div>
+            </div>
+          </fieldset>
+          <div class="buttons clearfix">
+            <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
+            <div class="pull-right">
+              <input type="submit" value="{{ button_continue }}" class="btn btn-primary" />
+            </div>
+          </div>
+        </form>
+      {% endif %}
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script type="text/javascript"><!--
+  $(document).ready(function() {
+    $("#spinner_container").hide();
+  });
+//--></script>
+<script type="text/javascript"><!--
+  $('#forgot_button').bind('click', function(evt) {
+    evt.preventDefault();
+    
+    
+    SendResetPasswordOTP();
+  });
+//--></script>
+<script type="text/javascript"><!--
+  {% if mainstatus == 1 and beetc_sms_reset_password_status == 1 %}
+    //setup before functions
+    var typingTimer;
+    var doneTypingInterval = 900;
+    var $input = $('#myInput');
+
+    $input.on('keyup', function () {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(doneTyping, doneTypingInterval);
+    });
+
+    $input.on('keydown', function () {
+      clearTimeout(typingTimer);
+    });
+
+    function doneTyping () {
+      var inputValue = $input.val();
+      if(inputValue.length == 6)
+      {
+        var verified_telephone = $('#input-phone').val();
+        
+        $.ajax({
+          url: 'index.php?route=account/forgotten/verify_otp',
+          type: 'post',
+          data: $('#otpverify input[name=\'otp\'], #tmdotpbox input[type=\'tel\']'),
+          dataType: 'json',
+          success: function(json) {
+            
+            $('.alert, .alert-success, .text-danger, .danger-group').remove();
+            if (json['error']) {
+              $('.otperror').after('<div class="form-group danger-group"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-danger">'+ json['error'] +'</div> </div></div>');
+            }
+            if (json['success']) {
+              $('#verified_telephone').val(verified_telephone);
+              var counter = document.getElementById("counter");
+              counter.innerHTML = "";
+              //Post the withdraw request from here if OTP settings is ON.
+              var actionUrl = json['data_post_url'];
+              if({{ mobile_session }}) {
+                actionUrl += '&mobile_session=1';
+              }
+              PostForRedirect(actionUrl);
+            }
+          },
+          error: function (request, status, error) {
+            
+          }
+        });
+      }
+    }
+
+    function PostForRedirect(actionUrl) {
+      var $form = $('#forgot_password_form');
+      var form_data = $form.serialize();
+
+      $.ajax({
+
+          url : actionUrl, // where to send form data
+
+          type: "POST", //method used to send data
+
+          data : form_data, //form data
+
+          beforeSend: function() {
+
+          },
+          complete: function() {
+            
+          },
+          success: function(submitJson) {
+            var parsedJson = JSON.parse(submitJson);
+            $(location).attr('href', parsedJson['redirect_link'].replace(/&amp;/g, '&'));
+          },
+          error: function(errorJson) {
+            console.log(errorJson);
+          }
+      }).done(function(response){
+        
+      });
+    }
+
+    function SendResetPasswordOTP() {
+
+      var $form = $('#forgot_password_form');
+      var form_data = $form.serialize();
+      $.ajax({
+        url: 'index.php?route=account/forgotten/sendotp',
+        type: 'post',
+        data: form_data,
+        
+        beforeSend: function() {
+          $('#verify').button('loading');
+          $('#forgot_button').button('loading');
+        },
+        complete: function() {
+          $('#verify').button('reset');
+        },
+        success: function(json) {
+          
+          $('.errordiv').remove();
+          if(json['status'] !== 'FAILED_VALIDATION')
+          {
+            if (json['error']) {
+              $('#input-phone').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+            }
+            
+            if (json['success']) {
+              $('#forgot_button').hide();
+              $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+              $('#loadtelephone').after('<div class="text-info" id="ending_telephone"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
+              $('#otpverify').stop().fadeIn(1000).delay(3000);
+              setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+              countdown();
+            }
+          }
+          else
+          {
+            $('#input-phone').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+            $('#forgot_button').button('reset');
+          }
+        },
+        error: function (errorResp) {
+          console.log(errorResp);
+        }
+      });
+    }
+    
+    function countdown() {
+      var seconds = 60;
+      function tick() {
+        var counter = document.getElementById("counter");
+        seconds--;
+        
+        counter.innerHTML = "Please wait " + (seconds < 10 ? "0" : "") + String(seconds) + " second(s) before requesting a new One Time Password (OTP).";
+        if( seconds > 0 ) {
+          setTimeout(tick, 1000);
+          $("#verify").prop("disabled",true);
+        } else {
+          $('#resendotp').stop().fadeIn(1000).delay(3000);
+          setTimeout(function(){ $('.alert-danger').stop().fadeOut(1000);}, 1000);
+          $("#myInput").hide();
+          $("#counter").hide();
+          $("#ending_telephone").html("");
+        }
+      }
+      tick();
+    }
+
+    $('#resendotp').bind('click', function() {
+      resendotp();
+    });
+
+    function resendotp(){
+      var $form = $('#forgot_password_form');
+      var form_data = $form.serialize();
+      $.ajax({
+        url: 'index.php?route=account/forgotten/resendotp',
+        type: 'post',
+        data: form_data,
+        beforeSend: function() {
+          $('#resendotp').button('loading');
+        },
+        complete: function() {
+          $('#resendotp').button('reset');
+        },
+        success: function(json) {
+          json = JSON.parse(json);
+          
+          $('.alert, .alert-success, .text-danger').remove();
+          $('.errordiv').remove();
+          if(json['status'] !== 'FAILED_VALIDATION')
+          {
+            if (json['success']) {
+              $('#resendotp').hide();
+              $("#myInput").show();
+              $("#myInput").val("");
+              $("#counter").show();
+
+              var counter = document.getElementById("counter");
+              counter.innerHTML = "";
+              $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+              $('#loadtelephone').after('<div class="text-info" id="ending_telephone"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
+              $('#otpverify').stop().fadeIn(1000).delay(3000);
+              setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+              countdown();
+            }
+          }
+          else
+          {
+            $('#input-phone').after('<div class="text-danger errordiv">'+ json['message'] + '</div>');
+          }
+        }
+      });
+    }
+  {% endif %}
+//--></script>
+<style>
+  .otpinput {
+    border: none;
+    width: 9.0ch;
+    background: 
+      repeating-linear-gradient(90deg, 
+          dimgrey 0, 
+          dimgrey 1ch, 
+          transparent 0, 
+          transparent 1.5ch) 
+        0 100%/100% 2px no-repeat;
+    color: dimgrey;
+    font: 5ch consolas, monospace;
+    letter-spacing: .5ch;
+  }
+  .otpinput:focus {
+    outline: none;
+    color: dodgerblue;
+  }
+</style>
+{{ footer }}

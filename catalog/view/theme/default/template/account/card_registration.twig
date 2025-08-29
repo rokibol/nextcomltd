@@ -1,0 +1,267 @@
+{{ header }}
+<div id="account-password" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      {% if exists %}
+      <div class="text-danger text-center"><h3 class="text-danger">{{ error_exists }}</h3></div>
+      {% else %}
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+        <fieldset>
+              <legend>{{ text_image }}</legend>
+              <div class="form-group required">
+                <div class="picture-container pull-right">
+                  <div class="picture-control pull-left">
+                    <div class="picture">
+                        <img src="" class="picture-src" id="wizardPicturePreview" title="">
+                        <input type="file" id="wizard-picture" name="image" class="">
+                    </div>
+                    <h6 class="">Choose Picture</h6>
+                  </div>
+                  <div class="button-control pull-right">
+                    <button type="button" class="btn btn-danger" id="remove-image">X</button>
+                  </div>
+                </div>
+              </div>
+        </fieldset>
+        <fieldset>
+          <legend>{{ text_profile }}</legend>
+              <div class="form-group required">
+                <label class="col-sm-2 control-label" for="input-name">{{ entry_name }}</label>
+                <div class="col-sm-10">
+                  <input type="hidden" name="image" value="" />
+                  <input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control" />
+                  {% if error_name %}
+                  <div class="text-danger">{{ error_name }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-father_name">{{ entry_father_name }}</label>
+                <div class="col-sm-10">
+                  <input type="text" name="father_name" value="{{ father_name }}" placeholder="{{ entry_father_name }}" id="input-father_name" class="form-control" />
+                  {% if error_father_name %}
+                  <div class="text-danger">{{ error_father_name }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-mother_name">{{ entry_mother_name }}</label>
+                <div class="col-sm-10">
+                  <input type="text" name="mother_name" value="{{ mother_name }}" placeholder="{{ entry_mother_name }}" id="input-mother_name" class="form-control" />
+                  {% if error_mother_name %}
+                  <div class="text-danger">{{ error_mother_name }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            
+
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-id_number">{{ entry_id_number }}</label>
+                <div class="col-sm-4">
+                  <label class="control-label" id="input-id_number">{{ id_number }}</label>
+                  {% if error_id_number %}
+                  <div class="text-danger">{{ error_id_number }}</div>
+                  {% endif %}
+                </div>
+                <label class="col-sm-2 control-label" for="input-occupation">{{ entry_occupation }}</label>
+                <div class="col-sm-4">
+                  <input type="text" name="occupation" value="{{ occupation }}" placeholder="{{ entry_occupation }}" id="input-occupation" class="form-control" />
+                  {% if error_occupation %}
+                  <div class="text-danger">{{ error_occupation }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-position">{{ entry_position }}</label>
+                <div class="col-sm-4">
+                  <input type="text" name="position" value="{{ position }}" placeholder="{{ entry_position }}" id="input-position" class="form-control" />
+                  {% if error_position %}
+                  <div class="text-danger">{{ error_position }}</div>
+                  {% endif %}
+                </div>
+                <label class="col-sm-2 control-label" for="input-blood_group">{{ entry_blood_group }}</label>
+                <div class="col-sm-4">
+                  <input type="text" name="blood_group" value="{{ blood_group }}" placeholder="{{ entry_blood_group }}" id="input-blood_group" class="form-control" />
+                  {% if error_blood_group %}
+                  <div class="text-danger">{{ error_blood_group }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group required">
+                <label class="col-sm-2 control-label" for="input-mobile_number">{{ entry_mobile_number }}</label>
+                <div class="col-sm-10">
+                  <input type="text" name="mobile_number" value="{{ mobile_number }}" placeholder="{{ entry_mobile_number }}" id="input-mobile_number" class="form-control" />
+                  {% if error_mobile_number %}
+                  <div class="text-danger">{{ error_mobile_number }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-email">{{ entry_email }}</label>
+                <div class="col-sm-10">
+                  <input type="text" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
+                  {% if error_email %}
+                  <div class="text-danger">{{ error_email }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-birth_date">{{ entry_birth_date }}</label>
+                <div class="col-sm-4">
+                  <input type="text" name="birth_date" value="{{ birth_date }}" placeholder="{{ entry_birth_date }}" id="input-birth_date" class="form-control" />
+                  {% if error_birth_date %}
+                  <div class="text-danger">{{ error_birth_date }}</div>
+                  {% endif %}
+                </div>
+                <label class="col-sm-2 control-label" for="input-gender">{{ entry_gender }}</label>
+                <div class="col-sm-4">
+                  <input type="text" name="gender" value="{{ gender }}" placeholder="{{ entry_gender }}" id="input-gender" class="form-control" />
+                  {% if error_gender %}
+                  <div class="text-danger">{{ error_gender }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-nid_number">{{ entry_nid_number }}</label>
+                <div class="col-sm-10">
+                  <input type="text" name="nid_number" value="{{ nid_number }}" placeholder="{{ entry_nid_number }}" id="input-nid_number" class="form-control" />
+                  {% if error_nid_number %}
+                  <div class="text-danger">{{ error_nid_number }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-nationality">{{ entry_nationality }}</label>
+                <div class="col-sm-4">
+                  <input type="text" name="nationality" value="{{ nationality }}" placeholder="{{ entry_nationality }}" id="input-nationality" class="form-control" />
+                  {% if error_nationality %}
+                  <div class="text-danger">{{ error_nationality }}</div>
+                  {% endif %}
+                </div>
+                <label class="col-sm-2 control-label" for="input-religion">{{ entry_religion }}</label>
+                <div class="col-sm-4">
+                  <input type="text" name="religion" value="{{ religion }}" placeholder="{{ entry_religion }}" id="input-religion" class="form-control" />
+                  {% if error_religion %}
+                  <div class="text-danger">{{ error_religion }}</div>
+                  {% endif %}
+                </div>
+              </div>
+        </fieldset>
+        <fieldset>
+          <legend>{{ text_present_address }}</legend>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-present_village">{{ entry_present_village }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="present_village" value="{{ present_village }}" placeholder="{{ entry_present_village }}" id="input-present_village" class="form-control" />
+              {% if error_present_village %}
+              <div class="text-danger">{{ error_present_village }}</div>
+              {% endif %}
+            </div>
+            <label class="col-sm-2 control-label" for="input-present_post_office">{{ entry_present_post_office }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="present_post_office" value="{{ present_post_office }}" placeholder="{{ entry_present_post_office }}" id="input-present_post_office" class="form-control" />
+              {% if error_present_post_office %}
+              <div class="text-danger">{{ error_present_post_office }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-present_police_station">{{ entry_present_police_station }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="present_police_station" value="{{ present_police_station }}" placeholder="{{ entry_present_police_station }}" id="input-present_police_station" class="form-control" />
+              {% if error_present_police_station %}
+              <div class="text-danger">{{ error_present_police_station }}</div>
+              {% endif %}
+            </div>
+            <label class="col-sm-2 control-label" for="input-present_district">{{ entry_present_district }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="present_district" value="{{ present_district }}" placeholder="{{ entry_present_district }}" id="input-present_district" class="form-control" />
+              {% if error_present_district %}
+              <div class="text-danger">{{ error_present_district }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{{ text_permanent_address }}</legend>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-permanent_village">{{ entry_permanent_village }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="permanent_village" value="{{ permanent_village }}" placeholder="{{ entry_permanent_village }}" id="input-permanent_village" class="form-control" />
+              {% if error_permanent_village %}
+              <div class="text-danger">{{ error_permanent_village }}</div>
+              {% endif %}
+            </div>
+            <label class="col-sm-2 control-label" for="input-permanent_post_office">{{ entry_permanent_post_office }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="permanent_post_office" value="{{ permanent_post_office }}" placeholder="{{ entry_permanent_post_office }}" id="input-permanent_post_office" class="form-control" />
+              {% if error_permanent_post_office %}
+              <div class="text-danger">{{ error_permanent_post_office }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-permanent_police_station">{{ entry_permanent_police_station }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="permanent_police_station" value="{{ permanent_police_station }}" placeholder="{{ entry_permanent_police_station }}" id="input-permanent_police_station" class="form-control" />
+              {% if error_permanent_police_station %}
+              <div class="text-danger">{{ error_permanent_police_station }}</div>
+              {% endif %}
+            </div>
+            <label class="col-sm-2 control-label" for="input-permanent_district">{{ entry_permanent_district }}</label>
+            <div class="col-sm-4">
+              <input type="text" name="permanent_district" value="{{ permanent_district }}" placeholder="{{ entry_permanent_district }}" id="input-permanent_district" class="form-control" />
+              {% if error_permanent_district %}
+              <div class="text-danger">{{ error_permanent_district }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{{ text_referral_details }}</legend>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-referral_name">{{ entry_referral_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="referral_name" value="{{ referral_name }}" placeholder="{{ entry_referral_name }}" id="input-referral_name" class="form-control" />
+              {% if error_referral_name %}
+              <div class="text-danger">{{ error_referral_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-referral_mobile">{{ entry_referral_mobile }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="referral_mobile_no" value="{{ referral_mobile_no }}" placeholder="{{ entry_referral_mobile }}" id="input-referral_mobile" class="form-control" />
+              {% if error_referral_mobile %}
+              <div class="text-danger">{{ error_referral_mobile }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </fieldset>
+        <div class="buttons clearfix">
+          <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
+          <div class="pull-right">
+            <input type="submit" value="{{ button_continue }}" class="btn btn-primary" />
+          </div>
+        </div>
+      </form>
+      {% endif %}
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

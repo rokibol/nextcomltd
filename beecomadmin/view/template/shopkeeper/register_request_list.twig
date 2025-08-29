@@ -1,0 +1,152 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-register-request').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-shop-keeper-register-request" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-shop_name">{{ entry_shop_name }}</label>
+              <input type="text" name="filter_shop_name" value="{{ filter_shop_name }}" placeholder="{{ entry_shop_name }}" id="input-shop_name" class="form-control" />
+              {% if error_filter_shop_name %}
+                <div class="text-danger">{{ error_filter_shop_name }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-owner_name">{{ entry_owner_name }}</label>
+              <input type="text" name="filter_shop_owner_name" value="{{ filter_shop_owner_name }}" placeholder="{{ entry_owner_name }}" id="input-filter_shop_owner_name" class="form-control" />
+              {% if error_filter_shop_owner_name %}
+                <div class="text-danger">{{ error_filter_shop_owner_name }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-owner_mobile_number">{{ entry_mobile_number }}</label>
+              <input type="text" name="filter_owner_mobile_number" value="{{ filter_owner_mobile_number }}" placeholder="{{ entry_mobile_number }}" id="input-owner_mobile_number" class="form-control" />
+              {% if error_filter_owner_mobile_number %}
+                <div class="text-danger">{{ error_filter_owner_mobile_number }}</div>
+              {% endif %}
+            </div>
+            
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-register-request">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                      <td class="text-left">{% if sort == 'skrr.shop_name' %}
+                        <a href="{{ sort_shop_name }}" class="{{ order|lower }}">{{ column_shop_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_shop_name }}">{{ column_shop_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skrr.owner_name' %}
+                        <a href="{{ sort_owner_name }}" class="{{ order|lower }}">{{ column_owner_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_owner_name }}">{{ column_owner_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skrr.mobile_number' %}
+                        <a href="{{ sort_mobile_number }}" class="{{ order|lower }}">{{ column_mobile_number }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_mobile_number }}">{{ column_mobile_number }}</a>
+                        {% endif %}</td>
+                      <td class="text-right">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if register_request_to_branchs %}
+                    {% for register_request_to_branch in register_request_to_branchs %}
+                    <tr class="{% if register_request_to_branch.is_approved %}bg-success{% endif %}">
+                      <td class="text-center">{% if register_request_to_branch.shop_keeper_id in selected %}
+                        <input type="checkbox" name="selected[]" value="{{ register_request_to_branch.shop_keeper_id }}" checked="checked" />
+                        {% else %}
+                        <input type="checkbox" name="selected[]" value="{{ register_request_to_branch.shop_keeper_id }}" />
+                        {% endif %}</td>
+                      <td class="text-left">{{ register_request_to_branch.shop_name }}</td>
+                      <td class="text-left">{{ register_request_to_branch.owner_name }}</td>
+                      <td class="text-left">{{ register_request_to_branch.mobile_number }}</td>
+                      <td class="text-right">
+                        {#<a href="{{ register_request_to_branch.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a>#}
+                        <a href="{{ register_request_to_branch.view }}" data-toggle="tooltip" title="{{ button_view }}" class="btn btn-primary" data-original-title="View"><i class="fa fa-eye"></i></a>
+                        {% if register_request_to_branch.is_approved == 0 %}
+                        <a href="{{ register_request_to_branch.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="4">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+  var filter_shop_owner_name = $('input[name=\'filter_shop_owner_name\']').val();
+
+	if (filter_shop_owner_name) {
+		url += '&filter_shop_owner_name=' + encodeURIComponent(filter_shop_owner_name);
+	}
+
+  var filter_shop_name = $('input[name=\'filter_shop_name\']').val();
+
+	if (filter_shop_name) {
+		url += '&filter_shop_name=' + encodeURIComponent(filter_shop_name);
+	}
+
+  var filter_owner_mobile_number = $('input[name=\'filter_owner_mobile_number\']').val();
+
+	if (filter_owner_mobile_number) {
+		url += '&filter_owner_mobile_number=' + encodeURIComponent(filter_owner_mobile_number);
+	}
+
+	location = 'index.php?route=shopkeeper/register_request_to_branch&user_token={{ user_token }}' + url;
+});
+//--></script>
+</div>
+{{ footer }}

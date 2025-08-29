@@ -1,0 +1,7 @@
+<?php
+// Heading
+$_['heading_title']  = 'Outlets';
+
+// Text
+$_['text_location']  = 'Search Bee Community Outlets';
+$_['entry_shop_area']  = 'Shop Area';

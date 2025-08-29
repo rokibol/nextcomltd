@@ -1,0 +1,305 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">{#<a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-attribute-group').submit() : false;"><i class="fa fa-trash-o"></i></button>#}
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% for club_bonus_fund in club_bonus_funds %}
+    <div class="panel panel-default">
+      
+      <div class="panel-heading">
+        <h4><i class="fa fa-list"></i> {{ club_bonus_fund.fund_name }} <span id="loading_{{ club_bonus_fund.club_bonus_fund_id }}"></span></h4>
+      </div>
+      
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-1 pull-left">
+            {% for i in 1..club_bonus_fund.club_total_level %}
+              <button type="button" id="btn_level_{{club_bonus_fund.club_bonus_fund_id}}_{{i}}" class="btn btn-primary btn-level" onclick="LoadClubTree(this, {{ club_bonus_fund.club_bonus_fund_id }},{{ i }});">Level {{ i }}</button>
+            {% endfor %}
+            
+          </div>
+          <div id="tree_content_{{ club_bonus_fund.club_bonus_fund_id }}" class="col-md-11 pull-right">
+            <div id="main_{{ club_bonus_fund.club_bonus_fund_id }}" class="main chart-container">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<script type="text/javascript"><!--
+  var org_chart_array = [];
+  $(function() {
+      {% for club_bonus_fund in club_bonus_funds %}
+        loadClubBonusFund({{ club_bonus_fund.club_bonus_fund_id }});
+        localStorage.setItem("TotalLevelOfClubBonusFund_" + {{ club_bonus_fund.club_bonus_fund_id }}, {{ club_bonus_fund.club_total_level }});
+        var stored_last_level_of_fund = localStorage.getItem("LoadedLevelForClubBonusFund_" + {{ club_bonus_fund.club_bonus_fund_id }});
+        if(stored_last_level_of_fund == null) {
+          localStorage.setItem("LoadedLevelForClubBonusFund_" + {{ club_bonus_fund.club_bonus_fund_id }}, 1);
+        }
+        
+        for(let i = 1; i <= stored_last_level_of_fund; i++) {
+          if(i < {{ club_bonus_fund.club_total_level }}) {
+            $("#btn_level_"+{{ club_bonus_fund.club_bonus_fund_id }}+"_"+i).hide();
+          }
+        }
+        
+        $("#btn_level_"+{{ club_bonus_fund.club_bonus_fund_id }}+"_1").hide();
+      {% endfor %}
+      
+      
+      function loadClubBonusFund(club_bonus_fund_id) {
+        $.ajax({
+          url: 'index.php?route=club/club_members/GetClubMembersTreeData&user_token={{ user_token }}&club_bonus_fund_id='+encodeURIComponent(club_bonus_fund_id),
+          dataType: 'json',
+          beforeSend: function() {
+            $("#loading_" + club_bonus_fund_id).text("Loading...");
+          },
+          complete: function() {
+            //$(element).LoadingOverlay("hide");
+          },
+          success: function(json) {
+            $("#loading_" + club_bonus_fund_id).text("");
+            var datascource = {
+              'name': json[0].customer_id_as_club_member_id,
+              'id':json[0].id
+            };
+
+            var tree_html = localStorage.getItem("main_" + club_bonus_fund_id);
+            
+            $("#main_" + club_bonus_fund_id).html(tree_html);
+
+            if(tree_html == null) {
+              
+              var oc = $("#main_" + club_bonus_fund_id).orgchart({
+                'data' : datascource,
+                'toggleSiblingsResp' : false,
+                'pan' : false,
+                'collapsed' : false,
+                'icons': {
+                  'theme':'',
+                  'parentNode':'',
+                  'expandToUp':'',
+                  'collapseToDown':'',
+                  'collapseToLeft':'',
+                  'expandToRight':'',
+                  'collapsed':'',
+                  'expanded':'',
+                  'spinner':''
+                }
+              });
+              
+              org_chart_array.push(oc);
+              var len = Object.keys(org_chart_array).length;
+            } else {
+              var oc = $("#main_" + club_bonus_fund_id).orgchart({'data' : {}});
+              org_chart_array.push(oc);
+            }           
+          }
+        });
+      }
+			
+			function populateTree(parent_node_id, jsondata, club_bonus_fund_id) {
+				var parent = findNodeData(parent_node_id, jsondata);
+				var tree_html = '<ul id="clubfundtree_' + club_bonus_fund_id + '">';
+				
+				parent.forEach(function(element){
+          tree_html += '<li id="' + element['id'] + '">' + element['customer_id'];
+
+					var sub_parent = findNodeData(element['id'], jsondata);
+          
+          if(Array.isArray(sub_parent) && sub_parent.length > 0) {
+            tree_html += '<ul>';
+            sub_parent.forEach(function(sub_element) {
+              tree_html += '<li id="' + sub_element['id'] + '">' + sub_element['customer_id'];
+              tree_html += populateTreeChilds(sub_element['id'], jsondata);
+              tree_html += '</li>';
+            });
+            tree_html += '</ul>';
+					}
+          tree_html += '</li>';
+				});
+				
+				tree_html += '</ul>';
+        
+				return tree_html;
+			}
+			
+			function populateTreeChilds(parent_id, jsondata) {
+				var parent = findNodeData(parent_id, jsondata);
+				var tree_html = '<ul id="clubtree_' + parent_id + '">';
+				parent.forEach(function(element){
+          tree_html += '<li id="' + element['id'] + '">' + element['customer_id'];
+          var sub_parent = findNodeData(element['id'], jsondata);
+          
+          if(Array.isArray(sub_parent) && sub_parent.length > 0) {
+            tree_html += '<ul>';
+            sub_parent.forEach(function(sub_element) {
+              tree_html += '<li id="' + sub_element['id'] + '">' + sub_element['customer_id'];
+              tree_html += populateTreeChilds(sub_element['id'], jsondata);
+              tree_html += '</li>';
+            });
+            tree_html += '</ul>';
+					}
+          tree_html += '</li>';
+				});
+				tree_html += '</ul>';
+				return tree_html;
+			}
+			
+			function findNodeData(parent_node, jsondata) {
+				//let filteredJsonArrayValues = jsondata.filter(item => parseInt(item.parent_id) === parent_node);
+        var filteredJsonArrayValues = [];
+        $.each(jsondata, function(i, item) {
+          if(item['parent_id'] != undefined) {
+            if(item['parent_id'] == parent_node) {
+              filteredJsonArrayValues.push(item);
+            }
+          }
+        });
+				return filteredJsonArrayValues;
+			}
+			
+      function generateClubTree(club_bonus_fund_id, jsondata) {
+        var tree_html = populateTree(0, jsondata, club_bonus_fund_id);
+        $(tree_html).appendTo($('#tree_content_' + club_bonus_fund_id));
+        $("#clubfundtree_" + club_bonus_fund_id).orgChart({container: $("#main_" + club_bonus_fund_id), nodeClicked: onNodeClicked});
+      }
+		});
+		
+    function onNodeClicked($node) {
+      
+    }
+
+    function LoadClubTree(button, club_bonus_fund_id, club_level) {
+      var loaded_level = parseInt(localStorage.getItem("LoadedLevelForClubBonusFund_" + club_bonus_fund_id));
+      if(parseInt(club_level) > (parseInt(loaded_level) + 1)) {
+        alert("Your missed to load Level " + (parseInt(loaded_level) + 1));
+        return;
+      }
+      var loaded_last_node_id = parseInt(localStorage.getItem("LoadedTreeLastIDForClubBonusFund_" + club_bonus_fund_id));
+      if(isNaN(loaded_last_node_id)) {
+        loaded_last_node_id = 0;
+      }
+      var ajax_url = 'index.php?route=club/club_members/GetClubMembersTreeDataOnLevel&user_token={{ user_token }}&club_bonus_fund_id='+encodeURIComponent(club_bonus_fund_id)+'&club_level='+encodeURIComponent(club_level)+'&last_loaded_id='+encodeURIComponent(loaded_last_node_id);
+      
+      $.ajax({
+        url: ajax_url,
+        dataType: 'json',
+        beforeSend: function() {
+          $(button).button('loading');
+        },
+        complete: function() {
+          //$(element).LoadingOverlay("hide");
+        },
+        success: function(json) {
+          
+          $(button).button('reset');
+          if(club_level > 1) {
+            var parent_id = 0;
+            var last_tree_id = 0;
+
+            var len = Object.keys(json).length;
+            if(len > 0) {
+              var last_tree_childs = Object.keys(json)[Object.keys(json).length - 1]; //json[len-1];
+              
+              var last_child_node = json[last_tree_childs][json[last_tree_childs].length - 1];
+              
+              var last_child_node_id = last_child_node.id;
+              
+              var loaded_last_tree_node_id = parseInt(localStorage.getItem("LoadedTreeLastIDForClubBonusFund_" + club_bonus_fund_id));
+              
+              $.each(json, function(keyName, keyValue) {
+                var last_node_id = keyValue[keyValue.length - 1].id;
+                
+                
+                if(loaded_last_tree_node_id > 0) {
+                  
+
+                  if(last_node_id > loaded_last_tree_node_id) {
+                    
+                    if (!$("#"+keyName).siblings('.nodes').length) {
+                      
+                      org_chart_array[parseInt(club_bonus_fund_id) - 1].addChildren($("#"+keyName), keyValue.map(function (item) {
+                        last_tree_id = item.id;
+                        return { 'name': item.customer_id_as_club_member_id, 'id': item.id };
+                      }));
+                    } else {
+                      var new_childs = [];
+                      $.each(keyValue, function(index, item) {
+                        if(parseInt(item.id) > parseInt(loaded_last_tree_node_id)) {
+                          new_childs.push(item);
+                        }
+                      });
+
+                      console.log(org_chart_array[parseInt(club_bonus_fund_id) - 1]);
+                      
+                      org_chart_array[parseInt(club_bonus_fund_id) - 1].addSiblings($("#"+keyName).siblings('.nodes').find('.node:first'), new_childs.map(function (item) {
+                        last_tree_id = item.id;
+                        return { 'name': item.customer_id_as_club_member_id, 'id': item.id };
+                      }));
+                      var child_ul = $("#"+keyName).next();
+                      
+                      if(child_ul.children().length == 2) {
+                        //$(child_ul).find("li:first");
+                        $(child_ul).find("li:last").insertBefore($(child_ul).find("li:first"));
+                      }
+                      //$('#item2').insertBefore('#item1');
+                    }
+                    
+                  }
+                } else {
+                  
+                  org_chart_array[parseInt(club_bonus_fund_id) - 1].addChildren($("#"+keyName), keyValue.map(function (item) {
+                    last_tree_id = item.id;
+                    return { 'name': item.customer_id_as_club_member_id, 'id': item.id };
+                  }));
+                }
+              });
+
+              
+              var tree_html = $("#main_" + club_bonus_fund_id).html();
+              
+              localStorage.setItem("main_" + club_bonus_fund_id, tree_html);
+              localStorage.setItem("LoadedLevelForClubBonusFund_" + club_bonus_fund_id, club_level);
+              localStorage.setItem("LoadedTreeLastIDForClubBonusFund_" + club_bonus_fund_id, last_tree_id);
+              //$("#btn_level_"+club_bonus_fund_id+"_"+club_level).hide();
+              disableLevelLoadButton(club_bonus_fund_id, club_level);
+            }
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+          console.log(xhr);
+        }
+      });
+    }
+
+    function disableLevelLoadButton(club_bonus_fund_id, club_level) {
+      var total_level = localStorage.getItem("TotalLevelOfClubBonusFund_" + club_bonus_fund_id);
+      var stored_last_level_of_fund = localStorage.getItem("LoadedLevelForClubBonusFund_" + club_bonus_fund_id);
+      if(parseInt(stored_last_level_of_fund) != parseInt(total_level)) {
+        if(parseInt(stored_last_level_of_fund) >= parseInt(club_level)) {
+          $("#btn_level_"+club_bonus_fund_id+"_"+club_level).hide();
+        }
+      }
+    }
+//--></script> 
+{{ footer }}

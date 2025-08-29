@@ -1,0 +1,369 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-category').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+
+    <div class="row">
+      <div id="filter-area_zone" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-shopper_area_zone_name">{{ entry_shopper_area_zone_name }}</label>
+              <input type="text" name="filter_shopper_area_zone_name" value="{{ filter_shopper_area_zone_name }}" placeholder="{{ entry_shopper_area_zone_name }}" id="input-shopper_area_zone_name" class="form-control" />
+              {% if error_filter_shopper_area_zone_name %}
+                <div class="text-danger">{{ error_filter_shopper_area_zone_name }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <input type="hidden" id="userToken" value="{{ user_token }}"/>
+            <!--<ul id="left-tree"></ul>-->
+            <div id="output"></div>
+            {#<form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-category">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                      <td class="text-left">{% if sort == 'name' %}
+                        <a href="{{ sort_name }}" class="{{ order|lower }}">{{ column_name }}</a>
+                        {% else %}
+                        <a href="{{ sort_name }}">{{ column_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-right">{% if sort == 'sort_order' %}
+                        <a href="{{ sort_sort_order }}" class="{{ order|lower }}">{{ column_sort_order }}</a>
+                        {% else %}
+                        <a href="{{ sort_sort_order }}">{{ column_sort_order }}</a>
+                        {% endif %}</td>
+                      <td class="text-right">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if area_zones %}
+                    {% for area_zone in area_zones %}
+                    <tr>
+                      <td class="text-center">{% if area_zone.area_zone_id in selected %}
+                        <input type="checkbox" name="selected[]" value="{{ area_zone.area_zone_id }}" checked="checked" />
+                        {% else %}
+                        <input type="checkbox" name="selected[]" value="{{ area_zone.area_zone_id }}" />
+                        {% endif %}</td>
+                      <td class="text-left">{{ area_zone.shopper_area_zone_name }}</td>
+                      <td class="text-right">{{ area_zone.sort_order }}</td>
+                      <td class="text-right"><a href="{{ area_zone.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="4">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>#}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+    var url = '';
+
+    var filter_name = $('input[name=\'filter_shopper_area_zone_name\']').val();
+
+    if (filter_name) {
+      url += '&filter_name=' + encodeURIComponent(filter_name);
+    }
+
+    location = 'index.php?route=company/area_zone&user_token={{ user_token }}' + url;
+  });
+
+  $(document).ready(function () {
+    var data = [];
+    $.ajax({
+        url: 'index.php?route=shopkeeper/shopper_area_zone/getShopperAreZoneTree&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+            //$("#loading_" + club_bonus_fund_id).text("Loading...");
+        },
+        complete: function() {
+            //$(element).LoadingOverlay("hide");
+        },
+        success: function(json) {
+            data = json;
+            generateTree(json);
+        },
+        error: function(msg) {
+        }
+    });
+
+    function generateTree(data) {
+      var initLevel = 0;
+
+	    var endMenu = getMenu("0");
+
+      document.getElementById('output').innerHTML = '<ul class="sTree2 listsClass" id="sTree2">'+endMenu.join('')+ '</ul>';
+
+      renderTree();
+    }
+
+    function getMenu( parentID ){
+		   return data.filter(function(node){ return ( node.parent_id === parentID ) ; }).map(function(node){
+			   var exists = data.some(function(childNode){  return childNode.parent_id === node.id; });
+			   var subMenu = (exists) ? '<ul>'+ getMenu(node.id).join('') + '</ul>' : "";
+			   return '<li id="item_a" data-module="a" data-id="'+node.id+'" data-parentid="'+node.parent_id+'">' + '<div style="height: 35px;"><div style="float:left;padding-top:0px;padding-bottom:0px;" id="name_label_'+node.id+'">'+node.title+'</div><div style="float:right;padding-top:0px;padding-bottom:0px;" class="clickable"><button onclick="ButtonClicked_AddSibling('+node.id+','+node.parent_id+');" class="panel-green" style="background-color: transparent;border:none;"><i class="fa fa-plus color-white"></i></button><button onclick="ButtonClicked_AddSubordinate(this, '+node.id+','+node.parent_id+');" class="panel-green" style="background-color: transparent;border:none;"><i class="fa fa-plus color-green"></i></button><button onclick="ButtonClicked_Remove('+node.id+','+node.parent_id+');" class="panel-green" style="background-color: transparent;border:none;"><i class="fa fa-trash text-danger"></i></button></div></div></div>' +  subMenu + '</li>' ;
+		   });
+	  }
+
+    function renderTree() {
+      var options = {
+        placeholderCss: {'background-color': '#ff8'},
+        hintCss: {'background-color':'#bbf'},
+        onChange: function( cEl )
+        {
+          
+        },
+        complete: function( cEl )
+        {
+          if($( cEl ).parent().parent().is('li')) {
+            var id = $(cEl).attr("data-id");
+            var parent_id = $( cEl ).parent().parent().attr("data-id");
+            ReArrangeTree(id, parent_id);
+          } else {
+            var id = $(cEl).attr("data-id");
+            var parent_id = 0;
+            ReArrangeTree(id, parent_id);
+          }
+          
+        },
+        isAllowed: function( cEl, hint, target )
+        {
+          // Be carefull if you test some ul/ol elements here.
+          // Sometimes ul/ols are dynamically generated and so they have not some attributes as natural ul/ols.
+          // Be careful also if the hint is not visible. It has only display none so it is at the previous place where it was before(excluding first moves before showing).
+          if( target.data('module') === 'c' && cEl.data('module') !== 'c' )
+          {
+            hint.css('background-color', '#ff9999');
+            return false;
+          }
+          else
+          {
+            hint.css('background-color', '#99ff99');
+            return true;
+          }
+        },
+        opener: {
+          active: true,
+          as: 'html',  // if as is not set plugin uses background image
+          close: '<i class="fa fa-minus c3"></i>',  // or 'fa-minus c3'
+          open: '<i class="fa fa-plus"></i>',  // or 'fa-plus'
+          openerCss: {
+            'display': 'inline-block',
+            //'width': '18px', 'height': '18px',
+            'float': 'left',
+            'margin-left': '-35px',
+            'margin-right': '5px',
+            //'background-position': 'center center', 'background-repeat': 'no-repeat',
+            'font-size': '1.1em'
+          }
+        },
+        ignoreClass: 'clickable'
+      };
+
+      var optionsPlus = {
+        insertZonePlus: true,
+        placeholderCss: {'background-color': '#ff8'},
+        hintCss: {'background-color':'#bbf'},
+        opener: {
+          active: true,
+          as: 'html',  // if as is not set plugin uses background image
+          close: '<i class="fa fa-minus c3"></i>',
+          open: '<i class="fa fa-plus"></i>',
+          openerCss: {
+            'display': 'inline-block',
+            'float': 'left',
+            'margin-left': '-85px',
+            'margin-right': '5px',
+            'font-size': '1.1em'
+          }
+        }
+      };
+
+      $('#sTree2').sortableLists( options );
+      $('#sTreePlus').sortableLists( optionsPlus );
+
+      $('#toArrBtn').on( 'click', function(){ console.log( $('#sTree2').sortableListsToArray() ); } );
+      $('#toHierBtn').on( 'click', function() { console.log( $('#sTree2').sortableListsToHierarchy() ); } );
+      $('#toStrBtn').on( 'click', function() { console.log( $('#sTree2').sortableListsToString() ); } );
+      $('.descPicture').on( 'click', function(e) { $(this).toggleClass('descPictureClose'); } );
+
+      $('.clickable').on('click', function(e)	{ 
+        //
+        
+        //$(e.target).get(0).click();
+      });
+      
+      
+
+      /* Scrolling anchors */
+      $('#toPictureAnch').on( 'mousedown', function( e ) { scrollToAnch( 'pictureAnch' ); return false; } );
+      $('#toBaseElementAnch').on( 'mousedown', function( e ) { scrollToAnch( 'baseElementAnch' ); return false; } );
+      $('#toBaseElementAnch2').on( 'mousedown', function( e ) { scrollToAnch( 'baseElementAnch' ); return false; } );
+      $('#toCssPatternAnch').on( 'mousedown', function( e ) { scrollToAnch( 'cssPatternAnch' ); return false; } );
+    }
+
+    function scrollToAnch( id )
+    {
+      return true;
+      $('html, body').animate({
+        scrollTop: '-=-' + $("#" + id).offset().top + 'px'
+      }, 750);
+      return false;
+    }
+  });
+
+  function ButtonClicked_AddSibling(id, parent_id) {
+    
+    AddSubordinate_Modal(parent_id);
+  }
+
+  function ButtonClicked_AddSubordinate(button, id, parent_id) {
+    AddSubordinate_Modal(id);
+  }
+
+  function AddSubordinate_Modal(id) {
+    $('#modal-confirm').remove();
+    
+    var confirm_dialog = '';
+    confirm_dialog += '<div class="modal-dialog">';
+      confirm_dialog += '<div class="modal-content">';
+        confirm_dialog += '<div class="modal-header">';
+            confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            
+            confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>Enter subordinate area.</h4>';
+            
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-body">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
+              var subof = $("#name_label_"+id).text();
+              confirm_dialog += '<h3 style="font-size: 16px; font-weight: bold; color: green;">Subordinate of: '+subof+'</h3>';
+              confirm_dialog += '<h3 style="font-size: 16px; font-weight: bold; color: blue;">Enter Name:</h3>';
+              confirm_dialog += '<input type="text" class="form-control" id="subordinate_area_name" value="" placeholder="Enter name"/>';
+
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-footer">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-left">';
+              confirm_dialog += '<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>';
+            confirm_dialog += '</div>';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
+              confirm_dialog += '<button type="button" class="btn btn-success" id="save_button" data-loading-text="Wait..." onclick="AddSubordinateToDatabase('+id+');">Save</button>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+    confirm_dialog += '</div>';
+
+    $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+    
+    $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+  }
+
+  function AddSubordinateToDatabase(id) {
+    
+    var subordinate_area_name = $('#subordinate_area_name').val();
+    var ajaxUrl = 'index.php?route=shopkeeper/shopper_area_zone/add_subordinate_area&user_token={{ user_token }}';
+    let userData = 'parent_id='+encodeURIComponent(id)+'&subordinate_area_name=' + encodeURIComponent(subordinate_area_name);
+    $.ajax({
+			url: ajaxUrl,
+      type: 'POST',
+			dataType: 'json',
+      data: userData,
+      beforeSend: function() {
+        $('#save_button').button('loading');
+      },
+      complete: function() {
+        $('#save_button').button('reset');
+        $('#modal-confirm').modal('hide');
+      },
+			success: function(json) {
+        var current_id = json.id;
+        if(parseInt(id) > 0) {
+          var parent_id = id;
+          var html = '<li id="item_a" data-module="a" data-id="'+current_id+'" data-parentid="'+parent_id+'">' + '<div style="height: 35px;"><div style="float:left;padding-top:0px;padding-bottom:0px;" id="name_label_'+current_id+'">'+subordinate_area_name+'</div><div style="float:right;padding-top:0px;padding-bottom:0px;" class="clickable"><button onclick="ButtonClicked_AddSibling('+current_id+','+parent_id+');" class="panel-green" style="background-color: transparent;border:none;"><i class="fa fa-plus color-white"></i></button><button onclick="ButtonClicked_AddSubordinate('+current_id+','+parent_id+');" class="panel-green" style="background-color: transparent;border:none;"><i class="fa fa-plus color-green"></i></button><button onclick="ButtonClicked_Remove('+current_id+','+parent_id+');" class="panel-green" style="background-color: transparent;border:none;"><i class="fa fa-trash text-danger"></i></button></div></div></div></li>' ;
+          
+          $("#name_label_"+id).parent().parent().append(html);
+        }
+			},
+      error: function(msg) {
+        
+      }
+		});
+  }
+
+  function ReArrangeTree(id, parent_id) {
+    var ajaxUrl = 'index.php?route=shopkeeper/shopper_area_zone/re_arrange_area&user_token={{ user_token }}';
+    let userData = 'id='+encodeURIComponent(id)+'&parent_id=' + encodeURIComponent(parent_id);
+    $.ajax({
+			url: ajaxUrl,
+      type: 'POST',
+			dataType: 'json',
+      data: userData,
+      beforeSend: function() {
+        
+      },
+      complete: function() {
+        
+      },
+			success: function(json) {
+			},
+      error: function(msg) {
+        
+      }
+		});
+  }
+
+  function ButtonClicked_Remove(id, parent_id) {
+    
+  }
+//--></script>
+</div>
+{{ footer }}

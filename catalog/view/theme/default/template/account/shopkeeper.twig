@@ -1,0 +1,615 @@
+{{ header }}
+<div id="account-account" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if success %}
+  <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}</div>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <div class="row">
+        <div class="col-md-12 col-xl-12 col-sm-12">
+          <h5 style="margin-top: 10px;">{{ welcome_message }}</h5>
+          <h5>{{ shop_name_message }}</h5>
+        </div>
+      </div>
+      <div class="row">
+        {% if mobile_session %}
+        <div class="col-md-6 col-xl-6 col-sm-6 pull-left" style="width: 50%;">
+          <a href="{{ shopkeeper_transaction }}" class="btn btn-primary id-button-text btn-grad-shopper" style="padding-top:20px;padding-bottom:20px;"><i class="fa fa-plus-square" aria-hidden="true"></i>&nbsp;&nbsp;{{ text_shopkeeper_transaction }}</a>
+        </div>
+        {% else %}
+        <div class="col-md-6 col-xl-6 col-sm-6 pull-left">
+            <div class="id-thumb">
+              <div class="btn btn-default thumb-info" style="padding-top: 13px;">
+                <div class="thumb-button-container">
+                  <a href="{{ shopkeeper_transaction }}" class="btn btn-primary id-button-text"><i class="fa fa-plus-square" aria-hidden="true"></i>&nbsp;&nbsp;{{ text_shopkeeper_transaction }}</a>
+                </div>
+              </div>
+            </div>
+        </div>
+        {% endif %}
+        {% if mobile_session %}
+          <div class="col-md-6 col-xl-6 col-sm-6 pull-right" style="width: 50%;">
+              <div style="width: 100% !important;height: 62px;padding-left: 12px;padding-right:12px;padding-top:0px;border-radius: 5px;" class="btn-grad-shopper">
+                  <div class="balance-value" style="width: 100% !important;padding-left: 7px;">
+                    <button type="button" id="btn_balance_update" class="btn" style="font-size:15px;font-weight:bold;color:#fff;background-color: transparent;border:none;box-shadow:none;"><i class="fa fa-money" aria-hidden="true"></i>&nbsp;&nbsp;Balance</button>
+                    <div id="spinner_container">
+                      <div class="loader"></div>
+                    </div>
+                    <h2 id="balance_value" style="color:#fff;">00.00</h2>
+                  </div>
+              </div>
+          </div>
+          {% else %}
+        <div class="col-md-6 col-xl-6 col-sm-6 pull-right">
+            <div style="width: 127px !important;height: 62px;padding-left: 12px;padding-right:12px;border-radius: 5px;">
+              
+                  <div class="balance-value" style="width: 100% !important;padding-left: 7px;">
+                    <button type="button" id="btn_balance_update" class="btn btn-primary"><i class="fa fa-money" aria-hidden="true"></i>&nbsp;&nbsp;Balance</button>
+                    <div id="spinner_container">
+                      <div class="loader"></div>
+                    </div>
+                    <h2 id="balance_value">00.00</h2>
+                  </div>
+            </div>
+          
+        </div>
+        {% endif %}
+        
+      </div>
+      <h2>{{ text_my_account }}</h2>
+      <div class="row">
+      {% if mobile_session %}
+        <div class="col-md-6 col-xl-6 col-sm-6 pull-left" style="width: 50%;">
+          <div class="id-thumb btn-grad-shopper" style="width: 100% !important;">
+            <div class="thumb-info" style="min-height: 50px;">
+              <div class="thumb-button-container">
+                <div class="id-icon" style="color: #ffffff;">
+                  {{ text_shopper_id }}
+                </div>
+                <div class="id-button-text">
+                  {{ shop_keeper_info["shop_keeper_id"] }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="col-md-6 col-xl-6 col-sm-6 pull-left">
+          <div class="id-thumb">
+            <div class="btn btn-default thumb-info">
+              <div class="thumb-button-container">
+                <div class="id-icon">
+                  {{ text_shopper_id }}
+                </div>
+                <div class="id-button-text">
+                  {{ shop_keeper_info["shop_keeper_id"] }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+      {% if mobile_session %}
+        <div class="col-md-6 col-xl-6 col-sm-6 pull-right" style="width: 50%;">
+          <div class="id-thumb" style="width: 100% !important;">
+            <div class="btn btn-primary btn-grad-shopper thumb-info">
+              <button type="button" id="btn_transaction_income" class="btn" style="font-size:15ppx;font-weight:bold;background-color: transparent;border:none;box-shadow:none;width:100%;"><i class="fa fa-money" aria-hidden="true"></i>&nbsp;&nbsp;Transaction<br/>Income</button>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="col-md-6 col-xl-6 col-sm-6 pull-right">
+          <div class="id-thumb">
+            <div class="btn btn-primary thumb-info">
+              <button type="button" id="btn_transaction_income" class="btn btn-primary" style="width:100%;"><i class="fa fa-money" aria-hidden="true"></i>&nbsp;&nbsp;Transaction<br/>Income</button>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+      </div>
+      <br/>
+      <div class="row">
+        {% if mobile_session %}
+        
+        <ul class="list-thumb-buttons">
+          <li>
+            <a href="{{ shop_details }}" class="btn btn-primary thumb-link-button btn-grad-shop-info">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-info thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shop_details }}
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="{{ edit }}" class="btn btn-primary thumb-link-button btn-grad-shop-info">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-user thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_edit }}
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="{{ password }}" class="btn btn-primary thumb-link-button btn-grad-shop-info">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-key thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_password }}
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="{{ shopkeeper_transaction_history }}" class="btn btn-primary btn-grad-shop-info thumb-link-button">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-list-alt thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shopkeeper_transaction_history }}
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
+        {% else %}
+        <ul class="list-thumb-buttons">
+          <li>
+            <a href="{{ shop_details }}" class="btn btn-primary thumb-link-button">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-info thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shop_details }}
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="{{ edit }}" class="btn btn-primary thumb-link-button">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-user thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_edit }}
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="{{ password }}" class="btn btn-primary thumb-link-button">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-key thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_password }}
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="{{ shopkeeper_transaction_history }}" class="btn btn-primary thumb-link-button">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-list-alt thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shopkeeper_transaction_history }}
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
+        {% endif %}
+      </div><br/>
+      <div class="row">
+        {% if mobile_session %}
+        <ul class="list-thumb-buttons">
+          <li>
+            <a href="{{ shopkeeper_area }}" class="btn btn-primary thumb-link-button btn-grad-shop-info">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-map-marker thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shopkeeper_area }}
+                </div>
+              </div>
+            </a>
+          </li>
+          {% if shopkeeper_balance_recharge %}
+          <li>
+            <a href="{{ shopkeeper_balance_recharge }}" class="btn btn-success thumb-link-button btn-grad-shop-info">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-money thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shopkeeper_balance_recharge }}
+                </div>
+              </div>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+        {% else %}
+        <ul class="list-thumb-buttons">
+          <li>
+            <a href="{{ shopkeeper_area }}" class="btn btn-primary thumb-link-button">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-map-marker thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shopkeeper_area }}
+                </div>
+              </div>
+            </a>
+          </li>
+          {% if shopkeeper_balance_recharge %}
+          <li>
+            <a href="{{ shopkeeper_balance_recharge }}" class="btn btn-success thumb-link-button">
+              <div class="thumb-button-container">
+                <div class="thumb-icon">
+                  <i class="fa fa-money thumb-fa" aria-hidden="true"></i>
+                </div>
+                <div class="thumb-button-text">
+                  {{ text_shopkeeper_balance_recharge }}
+                </div>
+              </div>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+        {% endif %}
+      </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script type="text/javascript"><!--
+  $(document).ready(function() {
+      $("#balance_value").hide();
+      $("#spinner_container").hide();
+      
+      {% if shop_area_zone_id == 0 %}
+        ShopAreaZoneUpdateModal();
+      {% endif %}
+
+      {% if shop_category_id == 0 %}
+        ShopCategoryUpdateModal();
+      {% endif %}
+  });
+
+  function ShopCategoryUpdateModal()
+  {
+    $('#modal-shop_category_update').remove();
+    $.ajax({
+          url: 'index.php?route=account/shopkeeper/getShopCategories',
+          type: 'get',
+          dataType: 'json',
+          beforeSend: function() {
+            
+          },
+          success: function(json) {
+            var html = '';
+            html += '<div class="modal-dialog">';
+              html += '<div class="modal-content">';
+                html += '<div class="modal-header">';
+                  html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Your shop category.</h4>';
+                html += '</div>';
+                html += '<div class="modal-body">';
+                  html += '<form action="#" method="post" enctype="multipart/form-data" id="form-shop_category" class="form-horizontal">';
+                    html += '<div class="form-group">';
+                      html += '<div class="col-sm-12 pull-left">';
+                        html += '<div class="text-left">';
+                          html += '<span>আপনার দোকানটি কোন ক্যাটাগরির দোকান?</span>';
+                        html += '</div>';
+                      html += '</div>';
+                    html += '</div>';
+
+                    html += '<div class="form-group">';
+                      html += '<label class="col-sm-2 control-label">Shop Type:</label>';
+                      html += '<div class="col-sm-10">';
+                        html += '<select name="shop_category_id" id="shop_category_id" class="form-control">';
+                          html += '<option value="0">[Please Select]</option>';
+                          $.each(json, function( index, value ) {
+                            html += '<option value="'+value.shop_category_id+'">'+value.name+'</option>';
+                          });
+                        html += '</select>';
+                      html += '</div>';
+                    html += '</div>';
+                    html += '<div class="form-group">';
+                      html += '<div class="col-sm-6 pull-left">';
+                        html += '<div class="text-left">';
+                          
+                        html += '</div>';
+                      html += '</div>';
+                      html += '<div class="col-sm-6 pull-right">';
+                        html += '<div class="text-right">';
+                          html += '<button type="button" class="btn btn-success" onclick="UpdateShopCategory();"><i class="fa fa-check"></i> Save</button>';
+                        html += '</div>';
+                      html += '</div>';
+                    html += '</div>';
+                  html += '</form>';
+                html += '</div>';
+              html += '</div>';
+            html += '</div>';
+
+            $('body').prepend('<div id="modal-shop_category_update" class="modal">' + html + '</div>');
+
+						//$('#modal-shop_category_update').modal('show');
+						$('#modal-shop_category_update').modal({
+                        backdrop: 'static',
+                        keyboard: true, 
+                        show: true
+                });
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+              alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+      }).then(function()
+        {
+          $('#shop_category_id').select2(
+            {
+              placeholder: 'Select an option'
+            }
+          );
+        }
+      );
+  }
+
+  function UpdateShopCategory() {
+    var shop_category_id = $("#shop_category_id").val();
+    
+    $.ajax({
+        url: 'index.php?route=account/shopkeeper/updateShopCategory',
+        type: 'post',
+        data: {'shop_category_id':shop_category_id},
+        dataType: 'json',
+        beforeSend: function() {
+          
+        },
+        complete: function() {
+          
+        },
+        success: function(json) {
+          $('#modal-shop_category_update').modal('hide');
+        },
+        error: function (request, status, error) {
+          console.log(request.responseText);
+        }
+      });
+  }
+
+  function ShopAreaZoneUpdateModal()
+  {
+    $('#modal-shop_area_zone_update').remove();
+    
+    var html = '';
+    html += '<div class="modal-dialog">';
+      html += '<div class="modal-content">';
+        html += '<div class="modal-header">';
+          html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Your shop area.</h4>';
+        html += '</div>';
+        html += '<div class="modal-body">';
+          html += '<form action="#" method="post" enctype="multipart/form-data" id="form-shop_category" class="form-horizontal">';
+            html += '<div class="form-group">';
+              html += '<div class="col-sm-12 pull-left">';
+                html += '<div class="text-left">';
+                  html += '<span>আপনার দোকান কোন এলাকায় অবস্থিত?</span>';
+                html += '</div>';
+              html += '</div>';
+            html += '</div>';
+
+            html += '<div class="form-group">';
+              html += '<label class="col-sm-2 control-label">Shop Area:</label>';
+              html += '<div class="col-sm-10" id="shop_area_container">';
+                html += '<input type="hidden" id="shopper_area_zone_id" value=""/>';
+              html += '</div>';
+            html += '</div>';
+            html += '<div class="form-group">';
+              html += '<div class="col-sm-6 pull-left">';
+                html += '<div class="text-left">';
+                  
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="col-sm-6 pull-right">';
+                html += '<div class="text-right">';
+                  html += '<button type="button" class="btn btn-success" onclick="UpdateShopAreaZone();"><i class="fa fa-check"></i> Save</button>';
+                html += '</div>';
+              html += '</div>';
+            html += '</div>';
+          html += '</form>';
+        html += '</div>';
+      html += '</div>';
+    html += '</div>';
+
+    $('body').prepend('<div id="modal-shop_area_zone_update" class="modal">' + html + '</div>');
+
+    $('#modal-shop_area_zone_update').modal({
+      backdrop: 'static',
+      keyboard: true, 
+      show: true
+    });
+
+    LoadShopArea(0, 0);
+
+    $( "#modal-shop_area_zone_update" ).on('shown.bs.modal', function() {
+        alert("I want this to appear after the modal has opened!");
+    });
+  }
+
+  function UpdateShopAreaZone() {
+    var shopper_area_zone_id = $("#shopper_area_zone_id").val();
+    
+    $.ajax({
+        url: 'index.php?route=account/shopkeeper/updateShopAreaZone',
+        type: 'post',
+        data: {'shopper_area_zone_id':shopper_area_zone_id},
+        dataType: 'json',
+        beforeSend: function() {
+          
+        },
+        complete: function() {
+          
+        },
+        success: function(json) {
+          $('#modal-shop_area_zone_update').modal('hide');
+        },
+        error: function (request, status, error) {
+          console.log(request.responseText);
+        }
+      });
+  }
+
+  function LoadShopArea(input_parent_id, controll_id) {
+        
+        $.ajax({
+            url: 'index.php?route=account/shooper/shoparea',
+            type: 'post',
+            dataType: 'json',
+            data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
+            success: function(json) {
+              $('#control_container_' + controll_id + '').nextAll().remove();
+              $('#shop_area_container').find('.text-danger').remove();
+              if(json.length > 0) {
+                
+                var select_2_html = '<div id="control_container_'+input_parent_id+'">';
+                /*if(input_parent_id == 0)
+                {
+                  select_2_html += '<label class="col-sm-2 control-label" for="input-shop_area">{{ entry_shop_area }}</label>';
+                } 
+                else
+                {
+                  select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
+                }*/
+                select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
+                select_2_html += '<div class="col-sm-10">';
+                  select_2_html += '<select name="shop_area_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '" class="form-control">';
+                  select_2_html += '</select>';
+                  {% if error_hidden_shop_area_id %}
+                    select_2_html += '<div class="text-danger">{{ error_hidden_shop_area_id }}</div>';
+                  {% endif %}
+                select_2_html += '</div>';
+                select_2_html += '</div>';
+                $('#shop_area_container').append(select_2_html);
+
+                $('#shop_area_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+                $.each(json, function( index, value ) {
+                  $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'">'+value.shopper_area_zone_name+'</option>');
+                });
+              }
+            }
+          }).then(function()
+            {
+              $('#shop_area_id' + input_parent_id).select2(
+                {
+                  placeholder: 'Select an option'
+                }
+                ).on("select2:select", function(e) {
+                    var select_val = $(e.currentTarget).val();
+                    var controll_id = $(e.currentTarget).data("controll_id");
+                    $("#shopper_area_zone_id").val(select_val);
+                    LoadShopArea(select_val, controll_id);
+                });
+            }
+          );
+      }
+
+  $(document).delegate('#btn_balance_update', 'click', function() {
+    GetUpdateBalance();
+  });
+
+  $(document).delegate('#btn_transaction_income', 'click', function() {
+    GetUpdateTransactionBalance();
+  });
+
+  function GetUpdateBalance()
+  {
+    $.ajax({
+          url: 'index.php?route=account/shopkeeper/shooper_balance',
+          type: 'get',
+          dataType: 'json',
+          beforeSend: function() {
+            $("#balance_value").hide();
+            $("#spinner_container").show();
+            $("#btn_balance_update").hide();
+          },
+          success: function(json) {
+            $("#balance_value").text(json['balance']);
+            $("#balance_value").show();
+            $("#spinner_container").hide();
+
+            setTimeout (function(){
+              $("#balance_value").hide();
+              $("#spinner_container").hide();
+              $("#btn_balance_update").show();
+            },5000);
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+              alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+      });
+  }
+
+  function GetUpdateTransactionBalance()
+  {
+    if({{mobile_session}}) {
+      window.location.href = "{{ shopkeeper_transaction_income }}&mobile_session=1";
+    } else {
+      window.location.href = "{{ shopkeeper_transaction_income }}";
+    }
+    //shopkeeper_transaction_income
+    /*$.ajax({
+          url: 'index.php?route=account/shopkeeper/transaction_balance',
+          type: 'get',
+          dataType: 'json',
+          beforeSend: function() {
+            $("#balance_value").hide();
+            $("#spinner_container").show();
+            $("#btn_balance_update").hide();
+          },
+          success: function(json) {
+            $("#balance_value").text(json['balance']);
+            $("#balance_value").show();
+            $("#spinner_container").hide();
+
+            setTimeout (function(){
+              $("#balance_value").hide();
+              $("#spinner_container").hide();
+              $("#btn_balance_update").show();
+            },5000);
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+              alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+      });*/
+  }
+//--></script>
+{{ footer }}

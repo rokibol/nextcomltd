@@ -1,0 +1,58 @@
+# OpenCart specific ignores
+system/storage/cache/*
+system/storage/logs/*
+system/storage/download/*
+system/storage/upload/*
+system/storage/vendor/*
+system/storage/session/*
+system/storage/modification/*
+
+# Configuration files (sensitive data)
+config.php
+admin/config.php
+*.env
+
+# Cache and temporary files
+/cache/*
+/temp/*
+*.tmp
+
+# Log files
+*.log
+error_log
+
+# Database backups
+*.sql
+*.gz
+*.zip
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node modules and dependencies
+node_modules/
+npm-debug.log*
+
+# Composer
+vendor/
+composer.lock
+
+# Uploaded files (if you want to exclude user uploads)
+image/cache/*
+image/catalog/*
+
+# Optional: Exclude large files or backups
+*.backup
+*.bak

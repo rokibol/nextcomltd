@@ -1,0 +1,95 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_receive_method_name }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="receive_method_name" value="{{ receive_method_name }}" placeholder="{{ entry_receive_method_name }}" class="form-control" />
+              {% if error_receive_method_name %}
+                <div class="text-danger">{{ error_receive_method_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_account_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="account_name" value="{{ account_name }}" placeholder="{{ entry_account_name }}" class="form-control" />
+              {% if error_account_name %}
+                <div class="text-danger">{{ error_account_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_account_number }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="account_number" value="{{ account_number }}" placeholder="{{ entry_account_number }}" class="form-control" />
+              {% if error_account_number %}
+                <div class="text-danger">{{ error_account_number }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_branch_name }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="branch_name" value="{{ branch_name }}" placeholder="{{ entry_branch_name }}" class="form-control" />
+              {% if error_branch_name %}
+                <div class="text-danger">{{ error_branch_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ entry_routing_number }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="routing_number" value="{{ routing_number }}" placeholder="{{ entry_routing_number }}" class="form-control" />
+              {% if error_routing_number %}
+                <div class="text-danger">{{ error_routing_number }}</div>
+              {% endif %}
+            </div>
+          </div>
+          {% if is_branch_manager == false %}
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_company_branch }}</label>
+            <div class="col-sm-10">
+                <select name="company_branch_id" class="form-control">
+                  <option value="0">{{ company_branch['branch_name'] }}</option>
+                  {% for company_branch in company_branches %}
+                    {% if company_branch_id == company_branch['branch_id'] %}
+                      <option value="{{ company_branch['branch_id'] }}" selected>{{ company_branch['branch_name'] }}</option>
+                    {% else %}
+                      <option value="{{ company_branch['branch_id'] }}">{{ company_branch['branch_name'] }}</option>
+                    {% endif %}
+                  {% endfor %}
+                </select>
+              {% if error_company_branch %}
+                <div class="text-danger">{{ error_company_branch }}</div>
+              {% endif %}
+            </div>
+          </div>
+          {% else %}
+            <input type="hidden" name="company_branch_id" value="{{ company_branch_id }}"/>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

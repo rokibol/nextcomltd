@@ -1,0 +1,74 @@
+{{ header }}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">
+      <table class="table table-responsive hidden-md hidden-lg borderless">
+          {% if not logged %}
+          {% if mobile_session %}
+            <tr>
+                <td>
+                  <a href="{{ register }}&mobile_session=1" class="btn btn-success btn-lg-mobile-session button-link-mobile"><i class="fa fa-user text-white" aria-hidden="true" style="font-size: 30px;"></i><br/><span class="hidden-sm hidden-md text-white">&nbsp;Register</span></a>
+                </td>
+                <td>
+                  <a href="{{ login }}&mobile_session=1" class="btn btn-success btn-lg-mobile-session button-link-mobile"><i class="fa fa-sign-in text-white" aria-hidden="true" style="font-size: 30px;"></i><br/><span class="hidden-sm hidden-md text-white">Login</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                  <a href="{{ register_shopper }}&mobile_session=1" class="btn btn-success btn-lg-mobile-session button-link-mobile"><i class="fa fa-university" aria-hidden="true" style="font-size: 30px;"></i><br/><span class="hidden-sm hidden-md text-white">Register Shopper</span></a>
+                </td>
+            </tr>
+          {% else %}
+            <tr>
+                <td>
+                  <a href="{{ register }}" class="btn btn-primary button-link-mobile"><i class="fa fa-user text-white" aria-hidden="true"></i><span class="hidden-sm hidden-md text-white">&nbsp;Register</span></a>
+                </td>
+                <td>
+                  <a href="{{ register_shopper }}" class="btn btn-primary button-link-mobile"><i class="fa fa-home text-white"></i>&nbsp;<span class="hidden-sm hidden-md text-white">Register Shopper</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                  <a href="{{ login }}" class="btn btn-primary button-link-mobile"><i class="fa fa-sign-in text-white" aria-hidden="true"></i>&nbsp;<span class="hidden-sm hidden-md text-white">Login</span></a>
+                </td>
+                {#<td>
+                  <a href="{{ login_co_ordinator }}" class="btn btn-primary button-link-mobile"><i class="fa fa-sign-in text-white" aria-hidden="true"></i> <span class="hidden-sm hidden-md text-white">Login Co-Ordinator</span></a>
+                </td>#}
+            </tr>
+          {% endif %}
+          {% if not mobile_session %}
+            {#<tr>
+              <td colspan="2">
+                <a href="{{ download_apps_link }}" class="btn btn-primary button-link-mobile" download target="_blank"><i class="fa fa-download text-white" aria-hidden="true"></i> <span class="hidden-sm hidden-md text-white">Download App</span></a>
+              </td>
+            </tr>#}
+          {% endif %}
+          {% if watch_count %}
+          <tr>
+            {#<td colspan="2">
+              {% if mobile_session %}
+                <a href="{{ youtube_video_link }}&mobile_session=1" class="btn btn-primary button-link-mobile"><img src="{{ ImageURL }}tutorial.jpg" alt="Video Tutorial" class="img img-responsive img-rounded"/></a>
+              {% else %}
+                <a href="{{ youtube_video_link }}" class="btn btn-primary button-link-mobile"><img src="{{ ImageURL }}video-marketing.jpg" alt="Video Tutorial" class="img img-responsive img-rounded"/></a>
+              {% endif %}
+            </td>#}
+          </tr>
+          {% endif %}
+          {% if not mobile_session %}
+          
+          {% endif %}
+          {% endif %}
+      </table>
+      {{ content_top }}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+
+{{ footer }}

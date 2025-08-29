@@ -1,0 +1,222 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-register-request').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-shop-keeper-balance-request" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-branch_name">{{ entry_branch_name }}</label>
+              <input type="text" name="filter_branch_name" value="{{ filter_branch_name }}" placeholder="{{ entry_branch_name }}" id="input-branch_name" class="form-control" />
+              <input type="hidden" name="filter_branch_name_id" value="{{ filter_branch_name_id }}" id="input-branch_name_id"/>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-requested_amount">{{ entry_requested_amount }}</label>
+              <input type="text" name="filter_requested_amount" value="{{ filter_requested_amount }}" placeholder="{{ entry_requested_amount }}" id="input-filter_requested_amount" class="form-control" />
+              {% if error_filter_requested_amount %}
+                <div class="text-danger">{{ error_filter_requested_amount }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-requested_date">{{ entry_requested_date }}</label>
+              <div class="input-group date">
+                <input type="text" name="filter_requested_date" value="{{ filter_requested_date }}" placeholder="{{ entry_requested_date }}" data-date-format="YYYY-MM-DD" id="input-requested_date" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span> </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-shop_keeper_id">{{ entry_shop_name }}</label>
+              <input type="text" name="filter_shop_name" value="{{ filter_shop_name }}" placeholder="{{ entry_shop_name }}" id="input-shop_name" class="form-control" />
+              <input type="hidden" name="filter_shop_keeper_id" value="{{ filter_shop_keeper_id }}" />
+              {% if error_filter_shop_keeper %}
+                <div class="text-danger">{{ error_filter_shop_keeper }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-balance-request">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                      <td class="text-left">{% if sort == 'B.branch_name' %}
+                        <a href="{{ sort_branch_name }}" class="{{ order|lower }}">{{ column_branch_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_branch_name }}">{{ column_branch_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skrr.shop_name' %}
+                        <a href="{{ sort_shop_name }}" class="{{ order|lower }}">{{ column_shop_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_shop_name }}">{{ column_shop_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skbr.requested_amount' %}
+                        <a href="{{ sort_requested_amount }}" class="{{ order|lower }}">{{ column_requested_amount }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_requested_amount }}">{{ column_requested_amount }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skbr.requested_date' %}
+                        <a href="{{ sort_requested_date }}" class="{{ order|lower }}">{{ column_requested_date }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_requested_date }}">{{ column_requested_date }}</a>
+                        {% endif %}</td>
+                      <td class="text-right">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if balance_request_to_branchs %}
+                    {% for balance_request_to_branch in balance_request_to_branchs %}
+                    <tr>
+                      <td class="text-center">{% if balance_request_to_branch.id in selected %}
+                        <input type="checkbox" name="selected[]" value="{{ balance_request_to_branch.id }}" checked="checked" />
+                        {% else %}
+                        <input type="checkbox" name="selected[]" value="{{ balance_request_to_branch.id }}" />
+                        {% endif %}</td>
+                      <td class="text-left">{{ balance_request_to_branch.branch_name }}</td>
+                      <td class="text-left">{{ balance_request_to_branch.shop_name }}</td>
+                      <td class="text-left">{{ balance_request_to_branch.requested_amount }}</td>
+                      <td class="text-left">{{ balance_request_to_branch.requested_date }}</td>
+                      <td class="text-right"><a href="{{ balance_request_to_branch.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="6">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script type="text/javascript"><!--
+  $('input[name=\'filter_branch_name\']').autocomplete({
+    'source': function(request, response) {
+      $.ajax({
+        url: 'index.php?route=company/branch/autocomplete&user_token={{ user_token }}&filter_branch_name=' +  encodeURIComponent(request),
+        dataType: 'json',
+        success: function(json) {
+          json.unshift({
+            branch_id: 0,
+            branch_name: '{{ text_none }}'
+          });
+
+          response($.map(json, function(item) {
+            return {
+              label: item['branch_name'],
+              value: item['branch_id']
+            }
+          }));
+        }
+      });
+    },
+    'select': function(item) {
+      $('input[name=\'filter_branch_name\']').val(item['label']);
+      $('input[name=\'filter_branch_name_id\']').val(item['value']);
+    }
+  });
+
+  $('input[name=\'filter_shop_name\']').autocomplete({
+    'source': function(request, response) {
+      $.ajax({
+        url: 'index.php?route=shopkeeper/register_request_to_branch/autocomplete_shopkeeper&user_token={{ user_token }}&filter_shop_name=' +  encodeURIComponent(request),
+        dataType: 'json',
+        success: function(json) {
+          json.unshift({
+            shop_keeper_id: 0,
+            shop_name: '{{ text_none }}'
+          });
+
+          response($.map(json, function(item) {
+            return {
+              label: item['shop_name'],
+              value: item['shop_keeper_id']
+            }
+          }));
+        }
+      });
+    },
+    'select': function(item) {
+      $('input[name=\'filter_shop_name\']').val(item['label']);
+      $('input[name=\'filter_shop_keeper_id\']').val(item['value']);
+    }
+  });
+//--></script>
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+
+	var filter_branch_name_id = $('input[name=\'filter_branch_name_id\']').val();
+
+	if (filter_branch_name_id) {
+		url += '&filter_branch_name_id=' + encodeURIComponent(filter_branch_name_id);
+	}
+
+  var filter_requested_amount = $('input[name=\'filter_requested_amount\']').val();
+
+	if (filter_requested_amount) {
+		url += '&filter_requested_amount=' + encodeURIComponent(filter_requested_amount);
+	}
+
+  var filter_requested_date = $('input[name=\'filter_requested_date\']').val();
+
+	if (filter_requested_date) {
+		url += '&filter_requested_date=' + encodeURIComponent(filter_requested_date);
+	}
+
+  var filter_shop_keeper_id = $('input[name=\'filter_shop_keeper_id\']').val();
+
+	if (filter_shop_keeper_id) {
+		url += '&filter_shop_keeper_id=' + encodeURIComponent(filter_shop_keeper_id);
+	}
+
+	location = 'index.php?route=shopkeeper/balance_request_to_branch&user_token={{ user_token }}' + url;
+});
+
+$('.date').datetimepicker({
+	language: '{{ datepicker }}',
+	pickTime: false
+});
+//--></script>
+</div>
+{{ footer }}

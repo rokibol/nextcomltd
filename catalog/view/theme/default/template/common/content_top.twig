@@ -1,0 +1,15 @@
+{% for module in modules %}
+    {% if module['gradiation_start'] and module['gradiation_end'] %}
+        <section class="btc_section">
+            <div id="common-home" class="container">
+            {{ module['output'] }}
+            </div>
+        </section>
+    {% else %}
+        <section class="btc_section">
+            <div id="common-home" class="container">
+            {{ module['output'] }}
+            </div>
+        </section>
+    {% endif %}
+{% endfor %}

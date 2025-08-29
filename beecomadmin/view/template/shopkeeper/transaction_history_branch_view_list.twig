@@ -1,0 +1,254 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-register-request').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-shop-keeper-balance-request" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-shop_keeper_id">{{ entry_shop_name }}</label>
+              <input type="text" name="filter_shop_name" value="{{ filter_shop_name }}" placeholder="{{ entry_shop_name }}" id="input-shop_name" class="form-control" />
+              <input type="hidden" name="filter_shop_keeper_id" value="{{ filter_shop_keeper_id }}" />
+              {% if error_filter_shop_keeper %}
+                <div class="text-danger">{{ error_filter_shop_keeper }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-customer_id">{{ entry_customer_id }}</label>
+              <input type="text" name="filter_customer_id" value="{{ filter_customer_id }}" placeholder="{{ entry_customer_id }}" id="input-filter_customer_id" class="form-control" />
+              {% if error_filter_customer_id %}
+                <div class="text-danger">{{ error_filter_customer_id }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-telephone">{{ entry_telephone }}</label>
+              <input type="text" name="filter_telephone" value="{{ filter_telephone }}" placeholder="{{ entry_telephone }}" id="input-filter_telephone" class="form-control" />
+              {% if error_filter_telephone %}
+                <div class="text-danger">{{ error_filter_telephone }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transaction_amount">{{ entry_transaction_amount }}</label>
+              <input type="text" name="filter_transaction_amount" value="{{ filter_transaction_amount }}" placeholder="{{ entry_transaction_amount }}" id="input-filter_transaction_amount" class="form-control" />
+              {% if error_filter_transaction_amount %}
+                <div class="text-danger">{{ error_filter_transaction_amount }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transaction_from_date">{{ entry_transaction_from_date }}</label>
+              <div class="input-group date">
+                <input type="text" name="filter_transaction_from_date" value="{{ filter_transaction_from_date }}" placeholder="{{ entry_transaction_from_date }}" data-date-format="YYYY-MM-DD" id="input-transaction_from_date" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span> </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transaction_to_date">{{ entry_transaction_to_date }}</label>
+              <div class="input-group date">
+                <input type="text" name="filter_transaction_to_date" value="{{ filter_transaction_to_date }}" placeholder="{{ entry_transaction_to_date }}" data-date-format="YYYY-MM-DD" id="input-transaction_to_date" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span> </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-earned_point">{{ entry_earned_point }}</label>
+              <input type="text" name="filter_earned_point" value="{{ filter_earned_point }}" placeholder="{{ entry_earned_point }}" id="input-filter_earned_point" class="form-control" />
+              {% if error_filter_earned_point %}
+                <div class="text-danger">{{ error_filter_earned_point }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-balance-request">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td class="text-left">{% if sort == 'skbt.transaction_id' %}
+                        <a href="{{ sort_transaction_id }}" class="{{ order|lower }}">{{ column_transaction_id }}&nbsp;({{ transaction_id_order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_transaction_id }}">{{ column_transaction_id }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skrr.shop_name' %}
+                        <a href="{{ sort_shop_name }}" class="{{ order|lower }}">{{ column_shop_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_shop_name }}">{{ column_shop_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skth.column_customer_id' %}
+                        <a href="{{ sort_customer_id }}" class="{{ order|lower }}">{{ column_customer_id }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_customer_id }}">{{ column_customer_id }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skth.column_telephone' %}
+                        <a href="{{ sort_telephone }}" class="{{ order|lower }}">{{ column_telephone }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_telephone }}">{{ column_telephone }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skth.column_transaction_amount' %}
+                        <a href="{{ sort_transaction_amount }}" class="{{ order|lower }}">{{ column_transaction_amount }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_transaction_amount }}">{{ column_transaction_amount }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skth.transaction_date' %}
+                        <a href="{{ sort_transaction_date }}" class="{{ order|lower }}">{{ column_transaction_date }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_transaction_date }}">{{ column_transaction_date }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skth.earned_point' %}
+                        <a href="{{ sort_earned_point }}" class="{{ order|lower }}">{{ column_earned_point }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_earned_point }}">{{ column_earned_point }}</a>
+                        {% endif %}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if shop_keeper_transactions %}
+                    {% for shop_keeper_transaction in shop_keeper_transactions %}
+                    <tr>
+                      <td class="text-center">{{ shop_keeper_transaction.transaction_id }}</td>
+                      <td class="text-left">{{ shop_keeper_transaction.shop_name }}</td>
+                      <td class="text-left">{{ shop_keeper_transaction.customer_id }}</td>
+                      <td class="text-left">{{ shop_keeper_transaction.telephone }}</td>
+                      <td class="text-left">{{ shop_keeper_transaction.transaction_amount }}</td>
+                      <td class="text-left">{{ shop_keeper_transaction.transaction_date }}</td>
+                      <td class="text-left">{{ shop_keeper_transaction.earned_point }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="7">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script type="text/javascript"><!--
+  $('input[name=\'filter_shop_name\']').autocomplete({
+    'source': function(request, response) {
+      $.ajax({
+        url: 'index.php?route=shopkeeper/register_request/autocomplete_shopkeeper&user_token={{ user_token }}&filter_shop_name=' +  encodeURIComponent(request),
+        dataType: 'json',
+        success: function(json) {
+          json.unshift({
+            shop_keeper_id: 0,
+            shop_name: '{{ text_none }}'
+          });
+
+          response($.map(json, function(item) {
+            return {
+              label: item['shop_name'],
+              value: item['shop_keeper_id']
+            }
+          }));
+        }
+      });
+    },
+    'select': function(item) {
+      $('input[name=\'filter_shop_name\']').val(item['label']);
+      $('input[name=\'filter_shop_keeper_id\']').val(item['value']);
+    }
+  });
+//--></script>
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+
+	var filter_branch_name_id = $('input[name=\'filter_branch_name_id\']').val();
+
+	if (filter_branch_name_id) {
+		url += '&filter_branch_name_id=' + encodeURIComponent(filter_branch_name_id);
+	}
+
+  var filter_shop_keeper_id = $('input[name=\'filter_shop_keeper_id\']').val();
+
+	if (filter_shop_keeper_id) {
+		url += '&filter_shop_keeper_id=' + encodeURIComponent(filter_shop_keeper_id);
+	}
+
+  var filter_customer_id = $('input[name=\'filter_customer_id\']').val();
+
+	if (filter_customer_id) {
+		url += '&filter_customer_id=' + encodeURIComponent(filter_customer_id);
+	}
+
+  var filter_telephone = $('input[name=\'filter_telephone\']').val();
+
+	if (filter_telephone) {
+		url += '&filter_telephone=' + encodeURIComponent(filter_telephone);
+	}
+
+  var filter_transaction_amount = $('input[name=\'filter_transaction_amount\']').val();
+
+	if (filter_transaction_amount) {
+		url += '&filter_transaction_amount=' + encodeURIComponent(filter_transaction_amount);
+	}
+
+  var filter_transaction_from_date = $('input[name=\'filter_transaction_from_date\']').val();
+
+	if (filter_transaction_from_date) {
+		url += '&filter_transaction_from_date=' + encodeURIComponent(filter_transaction_from_date);
+	}
+
+  var filter_transaction_to_date = $('input[name=\'filter_transaction_to_date\']').val();
+
+	if (filter_transaction_to_date) {
+		url += '&filter_transaction_to_date=' + encodeURIComponent(filter_transaction_to_date);
+	}
+
+  var filter_earned_point = $('input[name=\'filter_earned_point\']').val();
+
+	if (filter_earned_point) {
+		url += '&filter_earned_point=' + encodeURIComponent(filter_earned_point);
+	}
+
+	location = 'index.php?route=shopkeeper/transaction_history_branch_view&user_token={{ user_token }}' + url;
+});
+
+$('.date').datetimepicker({
+	language: '{{ datepicker }}',
+	pickTime: false
+});
+//--></script>
+</div>
+{{ footer }}

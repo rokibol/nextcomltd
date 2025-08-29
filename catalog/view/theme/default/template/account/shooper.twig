@@ -1,0 +1,568 @@
+{{ header }}
+<div id="account-register" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if error_warning %}
+  <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      {% if not mobile_session %}
+        <p>{{ text_account_already }}</p>
+      {% endif %}
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal" id="shopkeeper_register">
+        <fieldset>
+          <legend>{{ text_reference }}</legend>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-reference_customer">{{ entry_reference_customer }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="reference_customer_id" value="{{ reference_customer_id }}" placeholder="{{ entry_reference_customer_id }}" id="input-reference_customer" class="form-control" />
+              {% if error_reference_customer_id %}
+              <div class="text-danger">{{ error_reference_customer_id }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-introducer_customer">{{ entry_introducer_customer }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="introducer_customer_id" value="{{ introducer_customer_id }}" placeholder="{{ entry_introducer_customer_id }}" id="input-introducer_customer" class="form-control" />
+              {% if error_introducer_customer_id %}
+              <div class="text-danger">{{ error_introducer_customer_id }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <legend>{{ text_shope_details }}</legend>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="company_branch_id">{{ entry_company_branch }}</label>
+            <div class="col-sm-10">
+              <input type="hidden" name="hidden_company_branch_id" value="{{ company_branch_id }}" id="input_hidden_company_branch_id"/>
+              <select name="company_branch_id" id="company_branch_id" class="form-control">
+              </select>
+              {% if error_company_branch_id %}
+              <div class="text-danger">{{ error_company_branch_id }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-shop_name">{{ entry_shop_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="shop_name" value="{{ shop_name }}" placeholder="{{ entry_shop_name }}" id="input-shop_name" class="form-control" />
+              {% if error_shop_name %}
+              <div class="text-danger">{{ error_shop_name }}</div>
+              {% endif %} </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-owner_name">{{ entry_owner_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="owner_name" value="{{ owner_name }}" placeholder="{{ entry_owner_name }}" id="input-owner_name" class="form-control" />
+              {% if error_owner_name %}
+              <div class="text-danger">{{ error_owner_name }}</div>
+              {% endif %} </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-nid_number">{{ entry_nid_number }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="nid_number" value="{{ nid_number }}" placeholder="{{ entry_nid_number }}" id="input-nid_number" class="form-control" />
+              {% if error_nid_number %}
+              <div class="text-danger">{{ error_nid_number }}</div>
+              {% endif %} </div>
+          </div>
+        </fieldset>
+        <fieldset id="account">
+          <legend>{{ text_your_details }}</legend>
+          {#<div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-firstname">{{ entry_firstname }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="firstname" value="{{ firstname }}" placeholder="{{ entry_firstname }}" id="input-firstname" class="form-control" />
+              {% if error_firstname %}
+              <div class="text-danger">{{ error_firstname }}</div>
+              {% endif %} </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-lastname">{{ entry_lastname }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="lastname" value="{{ lastname }}" placeholder="{{ entry_lastname }}" id="input-lastname" class="form-control" />
+              {% if error_lastname %}
+              <div class="text-danger">{{ error_lastname }}</div>
+              {% endif %} </div>
+          </div>#}
+          <div class="form-group required" id="email_container">
+            <label class="col-sm-2 control-label" for="input-email">{{ entry_email }}</label>
+            <div class="col-sm-10">
+              <input type="email" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
+              {% if error_email %}
+              <div class="text-danger">{{ error_email }}</div>
+              {% endif %} </div>
+          </div>
+          <div class="form-group" id="shop_area_container">
+            <label class="col-sm-2 control-label"><i class="fa fa-star" style="color:red;font-size: 8px;margin-right: 5px;" aria-hidden="true"></i>Shop Area</label>
+            <input type="hidden" name="hidden_shop_area_id" value="{{ shop_area_id }}" id="input_hidden_shop_area_id"/>
+            {% if error_hidden_shop_area_id %}
+              <div class="text-danger">{{ error_hidden_shop_area_id }}</div>
+            {% endif %}
+          </div>
+          {% if mainstatus == 1 and beetc_sms_shopper_registration_status == 1 %}
+            <div class="form-group required" id="beetc_otp_box">
+              <label class="col-sm-2 control-label" for="input-telephone">{{ entry_telephone }}</label>
+              <div class="col-sm-10">
+                <div class="input-group telephoneerror" >
+                  <input type="tel" name="telephone" value="{{ telephone }}" placeholder="{{ entry_telephone }}" id="input-telephone" class="form-control " />
+                  <span class="input-group-btn"><button type="button" id="verify" class="btn btn-danger btnverify"><i class="fa fa-check" aria-hidden="true"></i> {{ beetc_sms_shopper_reg_button_otpverify }}</button></span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group inputotp" id="otpverify" style="display:none;">
+              <div class="form-group otperror" id="successmsg"></div>
+              <div class="text-center">
+                <input name="otp" maxlength="6" id="myInput" class="otpinput">
+                <div id="loadtelephone"></div><br>
+                <div style="color:#229dcc; font-size:15px; font-weight: bold;" id="counter"></div>
+                <br><button type="button" id="resendotp" style="display:none;" class="btn btn-info"><strong>{{ beetc_sms_shopper_reg_button_resend }} We can <i class="fa fa-repeat"></i> Resend it.</strong></button>
+              </div>
+            </div>
+          {% else %}
+            <div class="form-group required">
+              <label class="col-sm-2 control-label" for="input-telephone">{{ entry_telephone }}</label>
+              <div class="col-sm-10">
+                <input type="tel" name="telephone" value="{{ telephone }}" placeholder="{{ entry_telephone }}" id="input-telephone" class="form-control" />
+                {% if error_telephone %}
+                <div class="text-danger">{{ error_telephone }}</div>
+                {% endif %} </div>
+            </div>
+          {% endif %}
+        </fieldset>
+        
+        <fieldset>
+          <legend>{{ text_shop_contract }}</legend>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-calculation_type">{{ entry_calculation_type }}</label>
+            <div class="col-sm-10">
+              <select name="calculation_type_id" id="calculation_type_id" class="form-control">
+                <option value="0" selected>[Please select]</option>
+              {% for calculation_type in calculation_types %}
+                {% if calculation_type_id == calculation_type.calculation_type_id %}
+                  <option value={{ calculation_type.calculation_type_id }} selected>{{ calculation_type.calculation_type }}</option>
+                {% else %}
+                  <option value={{ calculation_type.calculation_type_id }}>{{ calculation_type.calculation_type }}</option>
+                {% endif %}
+              {% endfor %}
+              </select>
+              {% if error_calculation_type_id %}
+              <div class="text-danger">{{ error_calculation_type_id }}</div>
+              {% endif %} 
+            </div>
+          </div>
+          <div class="form-group required" id="calculation_amount_container">
+            <label class="col-sm-2 control-label" for="input-calculation_amount">{{ entry_calculation_amount }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="calculation_amount" value="{{ calculation_amount }}" placeholder="{{ entry_calculation_amount }}" id="input-calculation_amount" class="form-control" />
+              {% if error_calculation_amount %}
+              <div class="text-danger">{{ error_calculation_amount }}</div>
+              {% endif %} </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{{ text_your_password }}</legend>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-password">{{ entry_password }}</label>
+            <div class="col-sm-10">
+              <input type="password" name="password" value="{{ password }}" placeholder="{{ entry_password }}" id="input-password" class="form-control" />
+              {% if error_password %}
+              <div class="text-danger">{{ error_password }}</div>
+              {% endif %} </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-confirm">{{ entry_confirm }}</label>
+            <div class="col-sm-10">
+              <input type="password" name="confirm" value="{{ confirm }}" placeholder="{{ entry_confirm }}" id="input-confirm" class="form-control" />
+              {% if error_confirm %}
+              <div class="text-danger">{{ error_confirm }}</div>
+              {% endif %} </div>
+          </div>
+        </fieldset>
+        {{ captcha }}
+        {% if text_agree %}
+        <div class="buttons">
+          <div class="pull-right">{{ text_agree }}
+            {% if agree %}
+            <input type="checkbox" name="agree" value="1" checked="checked" />
+            {% else %}
+            <input type="checkbox" name="agree" value="1" />
+            {% endif %}
+            &nbsp;
+            <input type="submit" value="{{ button_continue }}" class="btn btn-primary continue" />
+          </div>
+        </div>
+        {% else %}
+        <div class="buttons">
+          <div class="pull-right">
+            <input type="submit" value="{{ button_continue }}" class="btn btn-primary continue" />
+          </div>
+        </div>
+        {% endif %}
+      </form>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+    <script type="text/javascript"><!--
+      $("#shopkeeper_register").submit(function() {
+        $(":submit", this).attr("disabled", "disabled");
+      });
+    //--></script>
+    <script type="text/javascript"><!--
+      $('input[name=\'reference_customer_id\']').on('change', function() {
+        $.ajax({
+          url: 'index.php?route=account/register/find_reference&reference_id=' + this.value,
+          dataType: 'json',
+          success: function(json) {
+            $('.reference-danger').remove();
+            $('.reference-success').remove();
+            $('.text-danger').remove();
+            $('.text-success').remove();
+            if(json['error'])
+            {
+              $('input[name=\'reference_customer_id\']').after('<div class="text-danger reference-danger">'+json['error']+'</div>');
+            }
+            else if(json['success'])
+            {
+              $('input[name=\'reference_customer_id\']').after('<div class="text-success reference-success">'+json['success']+'</div>');
+            }
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+        });
+      });
+
+      $('input[name=\'introducer_customer_id\']').on('change', function() {
+        $.ajax({
+          url: 'index.php?route=account/register/find_reference&reference_id=' + this.value,
+          dataType: 'json',
+          success: function(json) {
+            $('.introducer-danger').remove();
+            $('.introducer-success').remove();
+            $('.text-danger').remove();
+            $('.text-success').remove();
+            if(json['error'])
+            {
+              $('input[name=\'introducer_customer_id\']').after('<div class="text-danger introducer-danger">Invalid Introducer!</div>');
+            }
+            else if(json['success'])
+            {
+              $('input[name=\'introducer_customer_id\']').after('<div class="text-success introducer-success">Valid Introducer.</div>');
+            }
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+        });
+      });
+
+      $(document).ready(function() {
+        {% if mainstatus == 1 and beetc_sms_shopper_registration_status == 1 %}
+          $(".continue").prop("disabled",true);
+        {% endif %}
+          LoadShopArea(0, 0);
+          LoadBranchs();
+      });
+
+      function LoadShopArea(input_parent_id, controll_id) {
+        
+        $.ajax({
+            url: 'index.php?route=account/shooper/shoparea',
+            type: 'post',
+            dataType: 'json',
+            data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
+            success: function(json) {
+              $('#control_container_' + controll_id + '').nextAll().remove();
+              $('#shop_area_container').find('.text-danger').remove();
+              if(json.length > 0) {
+                
+                var select_2_html = '<div id="control_container_'+input_parent_id+'">';
+                /*if(input_parent_id == 0)
+                {
+                  select_2_html += '<label class="col-sm-2 control-label" for="input-shop_area">{{ entry_shop_area }}</label>';
+                } 
+                else
+                {
+                  select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
+                }*/
+                select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
+                select_2_html += '<div class="col-sm-10">';
+                  select_2_html += '<select name="shop_area_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '" class="form-control">';
+                  select_2_html += '</select>';
+                  {% if error_hidden_shop_area_id %}
+                    select_2_html += '<div class="text-danger">{{ error_hidden_shop_area_id }}</div>';
+                  {% endif %}
+                select_2_html += '</div>';
+                select_2_html += '</div>';
+                $('#shop_area_container').append(select_2_html);
+
+                $('#shop_area_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+                $.each(json, function( index, value ) {
+                  $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'">'+value.shopper_area_zone_name+'</option>');
+                });
+              }
+            }
+          }).then(function()
+            {
+              $('#shop_area_id' + input_parent_id).select2(
+                {
+                  placeholder: 'Select an option'
+                }
+                ).on("select2:select", function(e) {
+                    var select_val = $(e.currentTarget).val();
+                    var controll_id = $(e.currentTarget).data("controll_id");
+                    $("#input_hidden_shop_area_id").val(select_val);
+                    LoadShopArea(select_val, controll_id);
+                });
+            }
+          );
+      }
+
+      function LoadBranchs() {
+        $.ajax({
+            url: 'index.php?route=company/branch/autocomplete',
+            dataType: 'json',
+            success: function(json) {
+              var input_hidden_company_branch_id = $("#input_hidden_company_branch_id").val();
+              $('#company_branch_id').append('<option value="0">[Please Select]</option>');
+              $.each(json, function( index, value ) {
+                if(value.branch_id == input_hidden_company_branch_id)
+                {
+                  $('#company_branch_id').append('<option value="'+value.branch_id+'" selected>'+value.branch_name+'</option>');
+                }
+                else
+                {
+                  $('#company_branch_id').append('<option value="'+value.branch_id+'">'+value.branch_name+'</option>');
+                }
+              });
+            }
+          }).then(function()
+            {
+              $('#company_branch_id').select2(
+                {
+                  placeholder: 'Select an option'
+                }
+              );
+            }
+          );
+      }
+//--></script>
+<script type="text/javascript"><!--
+  {% if mainstatus == 1 and beetc_sms_shopper_registration_status == 1 %}
+  
+    //setup before functions
+    var typingTimer;
+    var doneTypingInterval = 900;
+    var $input = $('#myInput');
+
+    $input.on('keyup', function () {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(doneTyping, doneTypingInterval);
+    });
+
+    $input.on('keydown', function () {
+      clearTimeout(typingTimer);
+    });
+
+    function doneTyping () {
+      var inputValue = $input.val();
+      if(inputValue.length == 6)
+      {
+        $.ajax({
+          url: 'index.php?route=account/shooper/verify_otp',
+          type: 'post',
+          data: $('#otpverify input[name=\'otp\'], #beetc_otp_box input[type=\'tel\']'),
+          dataType: 'json',
+          success: function(json) {
+            $('.alert, .alert-success, .text-danger').remove();
+            if (json['error']) {
+              $('.otperror').after('<div class="form-group"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-danger">'+ json['error'] +'</div> </div></div>');
+            }
+            if (json['success']) {
+              $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> <img src="image/catalog/verifyload.gif" style="position:relative;left:33%; height:100px; "/></div></div>');
+              $(".continue").prop("disabled",false);
+              $('#otpverify').stop().fadeOut(5850).delay(5000);
+              $('.verifyacc').stop().fadeOut(5850).delay(5000);
+              $("#verify").prop("disabled",false);
+              $("#input-telephone").prop("readonly",true);
+              $("#verify").removeClass("btn btn-danger").addClass("btn btn-success");
+            }
+          }
+        });
+      }
+    }
+
+    function countdown() {
+      var seconds = 60;
+      function tick() {
+        var counter = document.getElementById("counter");
+        seconds--;
+        counter.innerHTML = "Please wait " + (seconds < 10 ? "0" : "") + String(seconds) + " second(s) before requesting a new One Time Password (OTP).";
+        if( seconds > 0 ) {
+          setTimeout(tick, 1000);
+          $("#verify").prop("disabled",true);
+        } else {
+          $('#resendotp').stop().fadeIn(1000).delay(3000);
+          //resendotp();
+          $('#myInput').hide();
+          $('#telephone_hints').hide();
+          $('#counter').hide();
+        }
+      }
+      tick();
+    }
+
+    $('#verify').bind('click', function() {
+      $.ajax({
+        url: 'index.php?route=account/shooper/chkphonenumber',
+        type: 'post',
+        data: {'telephone':$('#beetc_otp_box input[type=\'tel\']').val()},
+        dataType: 'json',
+        beforeSend: function() {
+          $('#verify').button('loading');
+        },
+        complete: function() {
+          $('#verify').button('reset');
+          
+        },
+        success: function(json) {
+          
+          $('.errordiv').remove();
+          if (json['error']) {
+            $('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+          }
+          
+          if (json['success']) {
+            $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+            $('#loadtelephone').after('<div class="text-info" id="telephone_hints"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
+            $('#otpverify').stop().fadeIn(1000).delay(3000);
+            setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+            countdown();
+          }
+        },
+        error: function (request, status, error) {
+          console.log(request.responseText);
+        }
+      });
+    });
+
+    $('#resendotp').bind('click', function() {
+      countdown();
+      resendotp();
+    });
+
+    function resendotp(){
+      $.ajax({
+        url: 'index.php?route=account/shooper/resendotp',
+        type: 'post',
+        data: $('#beetc_otp_box input[type=\'tel\']'),
+        dataType: 'json',
+        beforeSend: function() {
+          $('#resendotp').button('loading');
+        },
+        complete: function() {
+          
+        },
+        success: function(json) {
+          
+          $('#resendotp').button('reset');
+          
+
+          $('.alert, .alert-success, .text-danger .success-box').remove();
+          $('.errordiv').remove();
+          if (json['error']) {
+            $('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+          }
+
+          if (json['success']) {
+            
+            $('#myInput').show();
+            $('#myInput').val('');
+            $('#loadtelephone').show();
+            $('#telephone_hints').show();
+            $('#counter').show();
+            $('#resendotp').hide();
+            $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+            setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+
+            $input.on('keyup', function () {
+              clearTimeout(typingTimer);
+              typingTimer = setTimeout(doneTyping, doneTypingInterval);
+            });
+
+            $input.on('keydown', function () {
+              clearTimeout(typingTimer);
+            });
+          }
+        }
+      });
+    }
+  {% endif %}
+
+  $( document ).ready(function() {
+    $("#email_container").hide();
+    console.log({{calculation_type_id}});
+    if({{calculation_type_id}} != 1) {
+      $("#calculation_amount_container").hide();
+    } else {
+      $("#calculation_amount_container").show();
+    }
+  });
+
+  $(document.body).on('change',"#calculation_type_id",function (e) {
+    //doStuff
+    var optVal= $("#calculation_type_id option:selected").val();
+    
+    if(optVal == 1) {
+      $("#calculation_amount_container").show();
+    } else {
+      $("#calculation_amount_container").hide();
+    }
+  });
+
+  $( "#input-telephone" ).blur(function() {
+    $("#input-email").val($( "#input-telephone" ).val() + "@gmail.com");
+    $("#input-email").text($( "#input-telephone" ).val() + "@gmail.com");
+  });
+//--></script>
+</div>
+<style>
+.otpinput {
+  border: none;
+  width: 9.0ch;
+  background: 
+    repeating-linear-gradient(90deg, 
+        dimgrey 0, 
+        dimgrey 1ch, 
+        transparent 0, 
+        transparent 1.5ch) 
+      0 100%/100% 2px no-repeat;
+  color: dimgrey;
+  font: 5ch consolas, monospace;
+  letter-spacing: .5ch;
+}
+.otpinput:focus {
+  outline: none;
+  color: dodgerblue;
+}
+</style>
+{% if mobile_session %}
+  <div style="min-height: 25px;"></div>
+{% endif %}
+{{ footer }} 

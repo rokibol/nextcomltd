@@ -1,0 +1,300 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="button" data-toggle="tooltip" title="{{ button_filter }}" onclick="$('#filter-upay_numbers').toggleClass('hidden-sm hidden-xs');" class="btn btn-default hidden-md hidden-lg"><i class="fa fa-filter"></i></button>
+        {#<a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-customer').submit() : false;"><i class="fa fa-trash-o"></i></button>#}
+        <button type="button" data-toggle="tooltip" title="{{ button_verify }}" class="btn btn-success" id="btc_verification_start"><i class="fa fa-file-excel-o"></i>&nbsp;&nbsp;<i class="fa fa fa-download"></i>&nbsp;&nbsp;Export All To CSV</button>
+        <button type="button" id="button-import" data-toggle="tooltip" title="{{ button_import }}" class="btn btn-success"><i class="fa fa fa-upload"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">{% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-upay_numbers" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-customer_id">{{ entry_customer_id }}</label>
+              <input type="text" name="filter_customer_id" value="{{ filter_customer_id }}" placeholder="{{ entry_customer_id }}" id="input-customer_id" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-mobile_number">{{ entry_mobile_number }}</label>
+              <input type="text" name="filter_mobile_number" value="{{ filter_mobile_number }}" placeholder="{{ entry_mobile_number }}" id="input-mobile_number" class="form-control" />
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-customer">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                      <td class="text-left">{% if sort == 'customer_id' %}<a href="{{ sort_customer_id }}" class="{{ order|lower }}">{{ column_customer_id }}</a>{% else %}<a href="{{ sort_customer_id }}">{{ column_customer_id }}</a>{% endif %}</td>
+                      <td class="text-left">{{ column_customer_name }}</td>
+                      <td class="text-left">{{ column_date_added }}</td>
+                      <td class="text-left">{% if sort == 'mobile_number' %}<a href="{{ sort_mobile_number }}" class="{{ order|lower }}">{{ column_mobile_number }}</a>{% else %}<a href="{{ sort_mobile_number }}">{{ column_mobile_number }}</a>{% endif %}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  {% if upay_numbers_list %}
+                  {% for upay_number in upay_numbers_list %}
+                  <tr>
+                    <td class="text-center">{% if upay_number.id in selected %}
+                      <input type="checkbox" name="selected[]" value="{{ upay_number.id }}" checked="checked" />
+                      {% else %}
+                      <input type="checkbox" name="selected[]" value="{{ upay_number.id }}" />
+                      {% endif %}
+                    </td>
+                    <td class="text-left">{{ upay_number.customer_id }}</td>
+                    <td class="text-left">{{ upay_number.customer_name }}</td>
+                    <td class="text-left">{{ upay_number.created_date }}</td>
+                    <td class="text-left">{{ upay_number.mobile_number }}</td>
+                  </tr>
+                  {% endfor %}
+                  {% else %}
+                  <tr>
+                    <td class="text-center" colspan="4">{{ text_no_results }}</td>
+                  </tr>
+                  {% endif %}
+                    </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+  $('.table-responsive').on('shown.bs.dropdown', function (e) {
+    var t = $(this),
+      m = $(e.target).find('.dropdown-menu'),
+      tb = t.offset().top + t.height(),
+      mb = m.offset().top + m.outerHeight(true),
+      d = 20;
+    if (t[0].scrollWidth > t.innerWidth()) {
+      if (mb + d > tb) {
+        t.css('padding-bottom', ((mb + d) - tb));
+      }
+    } else {
+      t.css('overflow', 'visible');
+    }
+  }).on('hidden.bs.dropdown', function () {
+    $(this).css({'padding-bottom': '', 'overflow': ''});
+  });
+
+  $('.btn-approve').on('click', function(e) {
+    e.preventDefault();
+    
+    var id = $( this ).data( "id" );
+    
+    modalConfirmation('approve', id);
+  });
+
+  $('.btn-deny').on('click', function(e) {
+    e.preventDefault();
+    
+    var id = $( this ).data( "id" );
+    
+    modalConfirmation('deny', id);
+  });
+
+  function modalConfirmation(action, id) {
+    $('#modal-confirm').remove();
+    
+    var confirm_dialog = '';
+    confirm_dialog += '<div class="modal-dialog">';
+      confirm_dialog += '<div class="modal-content">';
+        confirm_dialog += '<div class="modal-header">';
+            confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            if(action == 'approve') {
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>Confirmation</h4>';
+            } else {
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-times" aria-hidden="true" style="color:red"></i>Confirmation</h4>';
+            }
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-body">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
+              if(action == 'approve') {
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: green;">Are you sure you want to '+action+' the selected withdraw?</span>';
+              } else {
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: red;">Are you sure you want to '+action+' the selected withdraw?</span>';
+              }
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-footer">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-left">';
+              confirm_dialog += '<button type="button" class="btn btn-success" onclick="UpdateWithdrawStatus(\''+action+'\', '+id+');">Yes</button>';
+            confirm_dialog += '</div>';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
+              confirm_dialog += '<button type="button" class="btn btn-danger" data-dismiss="modal">No</button>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+    confirm_dialog += '</div>';
+
+    $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+    
+    $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+  }
+
+  function UpdateWithdrawStatus(action, id) {
+    
+    if(action == 'approve') {
+      var ajaxUrl = 'index.php?route=customer/withdraw_request_from_branch/approve&user_token={{ user_token }}&withdraw_id='+encodeURIComponent(id);
+    } else {
+      var ajaxUrl = 'index.php?route=customer/withdraw_request_from_branch/deny&user_token={{ user_token }}&withdraw_id='+encodeURIComponent(id);
+    }
+    $.ajax({
+			url: ajaxUrl,
+			dataType: 'json',
+      beforeSend: function() {
+        
+      },
+      complete: function() {
+        $('#modal-confirm').modal('hide');
+      },
+			success: function(json) {
+        location.reload(true);
+			},
+      error: function(msg) {
+        console.log(msg);
+      }
+		});
+  }
+  //--></script>
+  <script type="text/javascript"><!--
+  $('#button-filter').on('click', function() {
+    url = 'index.php?route=customer/upay_numbers_verification&user_token={{ user_token }}';
+    var filter_customer_id = $('input[name=\'filter_customer_id\']').val();
+    if (filter_customer_id) {
+      url += '&filter_customer_id=' + encodeURIComponent(filter_customer_id);
+    }
+    var filter_mobile_number = $('input[name=\'filter_mobile_number\']').val();
+    if (filter_mobile_number) {
+      url += '&filter_mobile_number=' + encodeURIComponent(filter_mobile_number);
+    }
+    location = url;
+  });
+  //--></script>
+
+  <script type="text/javascript"><!--
+  $('.date').datetimepicker({
+    language: '{{ datepicker }}',
+    pickTime: false
+  });
+  
+  $('#btc_verification_start').on('click', function(e) {
+    e.preventDefault();
+    
+    var ajaxUrl = 'index.php?route=customer/upay_numbers_verification/export_to_csv&user_token={{ user_token }}';
+    
+    $.ajax({
+			url: ajaxUrl,
+      type: 'post',
+      dataType: 'json',
+      cache: false,
+      contentType: false,
+      processData: false,
+      beforeSend: function() {
+        $(e.target).button('loading');
+      },
+      complete: function() {
+        
+      },
+			success: function(json) {
+        location = json['CSV_DOWNLOAD'];
+        $(e.target).button('reset');
+			},
+      error: function(msg) {
+        console.log(msg);
+      }
+		});
+  });
+
+  $('#button-import').on('click', function() {
+    $('#form-upload').remove();
+
+    $('body').prepend('<form enctype="multipart/form-data" id="form-upload" style="display: none;"><input type="file" name="file" /></form>');
+
+    $('#form-upload input[name=\'file\']').trigger('click');
+
+    if (typeof timer != 'undefined') {
+      clearInterval(timer);
+    }
+
+    timer = setInterval(function() {
+      if ($('#form-upload input[name=\'file\']').val() != '') {
+        clearInterval(timer);
+
+        $.ajax({
+          url: 'index.php?route=customer/upay_numbers_verification/import&user_token={{ user_token }}',
+          type: 'post',
+          dataType: 'json',
+          data: new FormData($('#form-upload')[0]),
+          cache: false,
+          contentType: false,
+          processData: false,
+          beforeSend: function() {
+            $('#button-import').button('loading');
+          },
+          complete: function() {
+            $('#button-import').button('reset');
+          },
+          success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+              $('#content > .container-fluid').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+            }
+
+            if (json['success']) {
+              $('#content > .container-fluid').prepend('<div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> ' + json['success'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+              alert("Completed");
+              location.reload(true);
+            }
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+        });
+      }
+    }, 500);
+  });
+  //--></script>
+</div>
+{{ footer }}

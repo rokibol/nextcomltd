@@ -1,0 +1,513 @@
+{{ header }}
+<div id="shopkeeper-withdraw" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      {% if is_eligible_for_withdraw %}
+        {% if is_upay_number_available %}
+          <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal" id="withdraw_form">
+            <fieldset>
+              <legend>{{ text_withdraw }}</legend>
+              <div class="form-group required">
+                <label class="col-sm-2 control-label" for="input-withdraw-method">{{ entry_withdraw_method }}</label>
+                <div class="col-sm-10">
+                  <select name="withdraw_method" id="withdraw_method_id" class="form-control">
+                    {% for withdraw_method in withdraw_methods %}
+                      <option value="{{ withdraw_method.id }}">{{ withdraw_method.method_name }}</option>
+                    {% endfor %}
+                  </select>
+                  {% if error_withdraw_method %}
+                  <div class="text-danger">{{ error_withdraw_method }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group required">
+                <label class="col-sm-2 control-label" for="input-method">{{ entry_method_number }}</label>
+                <div class="col-sm-10">
+                  <select name="method_number" id="input-method-number" class="form-control">
+                    {% for upay_number in upay_numbers %}
+                      <option value="{{ upay_number.upay_number }}">{{ upay_number.upay_number }}</option>
+                    {% endfor %}
+                  </select>
+                  {% if error_method_number %}
+                  <div class="text-danger">{{ error_method_number }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group required">
+                <label class="col-sm-2 control-label" for="input-withdraw-amount">{{ entry_withdraw_amount }}</label>
+                <div class="col-sm-5">
+                  <input type="text" name="withdraw_amount" value="{{ withdraw_amount }}" placeholder="{{ entry_withdraw_amount }}" id="input-withdraw-amount" class="form-control" />
+                  {% if error_withdraw_amount %}
+                  <div class="text-danger">{{ error_withdraw_amount }}</div>
+                  {% endif %}
+                </div>
+                <div class="col-sm-5">
+                  Balance : {{ customer_balance }}
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <div class="col-md-6 col-xl-6 col-sm-6 pull-right">
+                  <div id="spinner_container">
+                    <div class="loader"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group inputotp" id="otpverify" style="display:none;">
+                <div class="form-group otperror" id="successmsg"></div>
+                <div class="text-center">
+                  <input name="otp" maxlength="6" id="myInput" class="otpinput">
+                  <div id="loadtelephone"></div><br>
+                  <div style="color:#229dcc; font-size:15px; font-weight: bold;" id="counter"></div>
+                  <br><button type="button" id="resendotp" style="display:none;" class="btn btn-info"><strong>Didn't get a security code? We can <i class="fa fa-repeat"></i> Resend it.</strong></button>
+                </div>
+              </div>
+
+            </fieldset>
+            <div class="buttons clearfix">
+              <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
+              <div class="pull-right">
+                <input type="submit" value="{{ button_continue }}" class="btn btn-primary" id="withdraw_button"/>
+              </div>
+            </div>
+          </form>
+        {% else %}
+          <h3 class="text-warning">Please add your Upay number for withdraw.</h3>
+          <div class="buttons clearfix">
+            <div class="pull-left"><a href="{{ upay_add_link }}" class="btn btn-success">Add Upay Number</a></div>
+          </div>
+        {% endif %}
+      {% else %}
+        <h3>{{ error_withdraw_minimum_point }}</h3>
+        <div class="buttons clearfix">
+          <div class="pull-left">
+            {% if mobile_session %}
+              <a href="{{ back }}&mobile_session=1" class="btn btn-default">{{ button_back }}</a>
+            {% else %}
+              <a href="{{ back }}" class="btn btn-default">{{ button_back }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script type="text/javascript"><!--
+
+  $('#withdraw_button').bind('click', function(evt) {
+      evt.preventDefault();
+      
+      var amount = $("#input-withdraw-amount").val();
+      var phone_number = $("#input-method-number").val();
+      var method = $("#withdraw_method_id").val();
+      
+      if(method <= 0) {
+        alert("Please select the withdraw method!");
+        return;
+      }
+      if(!phone_number) {
+        alert("Please enter method number.");
+        return;
+      }
+      if(!amount) {
+        alert("Please enter the amount.");
+        return;
+      }
+      if(parseInt(amount) <= 0) {
+        alert("Please enter the valid amount.");
+        return;
+      }
+
+      var withdrawable_amount = amount - ((parseFloat(amount) * 5) / 100);
+
+      $('#modal-confirm').remove();
+  
+      var confirm_dialog = '';
+      confirm_dialog += '<div class="modal-dialog">';
+        confirm_dialog += '<div class="modal-content">';
+          confirm_dialog += '<div class="modal-header">';
+              confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>&nbsp;Withdraw Confirmation</h4>';
+          confirm_dialog += '</div>';
+          confirm_dialog += '<div class="modal-body">';
+            confirm_dialog += '<div class="row">';
+              confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: green;">We need 5% service charge. Your withdrawable amount is: ' + withdrawable_amount + '. If you agree then press the confirm button.</span>';
+              confirm_dialog += '</div>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+          confirm_dialog += '<div class="modal-footer">';
+            confirm_dialog += '<div class="row">';
+              confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 pull-left">';
+                confirm_dialog += '<button type="button" class="btn btn-danger pull-left" data-dismiss="modal">Cancel</button>';
+              confirm_dialog += '</div>';
+              confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
+                {% if mainstatus == 1 and beetc_sms_withdrawstatus == 1 %}
+                confirm_dialog += '<button type="button" class="btn btn-success" onclick="SendOTPAfterVelidate(1);"><i class="fa fa-tick" aria-hidden="true"></i>&nbsp;Confirm</button>';
+                {% else %}
+                confirm_dialog += '<button type="button" class="btn btn-success" onclick="SendOTPAfterVelidate(0);"><i class="fa fa-tick" aria-hidden="true"></i>&nbsp;Confirm</button>';
+                {% endif %}
+              confirm_dialog += '</div>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+
+      $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+      
+      $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+    });
+
+    $(document).ready(function() {
+        $("#spinner_container").hide();
+    });
+
+    function ConfirmWithdraw()
+    {
+      var actionUrl = "{{ data_post_url }}";
+      if({{mobile_session}}) {
+        actionUrl += "&mobile_session=1";
+      }
+      PostWithdrawData(actionUrl);
+      $('#modal-confirm').modal('hide');
+    }
+
+    function PostWithdrawData(actionUrl) {
+      var $form = $('#withdraw_form');
+      var form_data = $form.serialize();
+
+      $.ajax({
+
+          url : actionUrl, // where to send form data
+
+          type: "POST", //method used to send data
+
+          data : form_data, //form data
+
+          beforeSend: function() {
+            $("#spinner_container").show();
+            //branch_id input-withdraw-amount withdraw_button
+            $('#withdraw_method_id').prop('disabled', 'disabled');
+            $('#input-method-number').prop('disabled', 'disabled');
+            $('#input-withdraw-amount').prop('disabled', 'disabled');
+            $('#withdraw_button').prop('disabled', 'disabled');
+          },
+          complete: function() {
+            
+          },
+          success: function(submitJson) {
+            $("#spinner_container").hide();
+            $(".text-danger").remove();
+            var parsedJson = JSON.parse(submitJson);
+            if(parsedJson['status'] == 'Success') {
+              ShowWarningMessageFor24Hours(parsedJson['redirect']);
+            }
+            else
+            {
+              $('#input-withdraw-amount').after('<div class="text-danger errordiv">'+ parsedJson['message'] + '</div>');
+              $('#withdraw_method_id').prop('disabled', false);
+              $('#input-method-number').prop('disabled', false);
+              $('#input-withdraw-amount').prop('disabled', false);
+              $('#withdraw_button').prop('disabled', false);
+            }
+          },
+          error: function(errorJson) {
+            console.log(errorJson);
+          }
+      }).done(function(response){
+        
+      });
+    }
+
+    function ShowWarningMessageFor24Hours(redirectUrl) {
+      
+      $('#modal-warning').remove();
+  
+      var confirm_dialog = '';
+      confirm_dialog += '<div class="modal-dialog">';
+        confirm_dialog += '<div class="modal-content">';
+          confirm_dialog += '<div class="modal-header">';
+              confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>&nbsp;Confirmation</h4>';
+          confirm_dialog += '</div>';
+          confirm_dialog += '<div class="modal-body">';
+            confirm_dialog += '<div class="row">';
+              confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: green;">আপনার টাকা উত্তোলনের অনুরোধটি গ্রহন করা হয়েছে। অনুগ্রহ করে অপেক্ষা করুন ৪৮ ঘন্টা। ৪৮ ঘন্টা পরও টাকা না পেলে যোগাযোগ করুন।</span>';
+              confirm_dialog += '</div>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+          confirm_dialog += '<div class="modal-footer">';
+            confirm_dialog += '<div class="row">';
+              confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 pull-left">';
+                //confirm_dialog += '<button type="button" class="btn btn-danger pull-left" data-dismiss="modal">Cancel</button>';
+              confirm_dialog += '</div>';
+              confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
+                
+                confirm_dialog += '<button type="button" class="btn btn-success" onclick="RedirectToHome(\''+redirectUrl+'\');"><i class="fa fa-tick" aria-hidden="true"></i>&nbsp;ঠিক আছে</button>';
+                
+              confirm_dialog += '</div>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+
+      $('body').prepend('<div id="modal-warning" class="modal">' + confirm_dialog + '</div>');
+      
+      $('#modal-warning').modal({backdrop:'static',keyboard:false, show:true});
+    }
+
+    function RedirectToHome(redirectUrl) {
+      if({{mobile_session}}) {
+        window.location.href = redirectUrl+'&mobile_session=1';
+      } else {
+        window.location.href = redirectUrl;
+      }
+    }
+
+  {% if mainstatus == 1 and beetc_sms_withdrawstatus == 1 %}
+    //setup before functions
+    var typingTimer;
+    var doneTypingInterval = 900;
+    var $input = $('#myInput');
+
+    $input.on('keyup', function () {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(doneTyping, doneTypingInterval);
+    });
+
+    $input.on('keydown', function () {
+      clearTimeout(typingTimer);
+    });
+
+    function doneTyping () {
+      var inputValue = $input.val();
+      if(inputValue.length == 6)
+      {
+        var session_check = '';
+        if({{mobile_session}}) {
+          session_check = '&mobile_session=1';
+        }
+        $.ajax({
+          url: 'index.php?route=account/withdraw_mobile_banking/verify_otp'+session_check,
+          type: 'post',
+          data: $('#otpverify input[name=\'otp\'], #tmdotpbox input[type=\'tel\']'),
+          dataType: 'json',
+          success: function(json) {
+            
+            $('.alert, .alert-success, .text-danger, .danger-group').remove();
+            if (json['error']) {
+              $('.otperror').after('<div class="form-group danger-group"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-danger">'+ json['error'] +'</div> </div></div>');
+            }
+            if (json['success']) {
+              var counter = document.getElementById("counter");
+              counter.innerHTML = "";
+              //Post the withdraw request from here if OTP settings is ON.
+              var actionUrl = json['data_post_url'];
+
+              PostWithdrawData(actionUrl);
+              
+            }
+          },
+          error: function (request, status, error) {
+            
+          }
+        });
+      }
+    }
+
+    function SendOTPAfterVelidate(with_otp) {
+      var $form = $('#withdraw_form');
+      var form_data = $form.serialize();
+      $('#modal-confirm').modal('hide');
+      $.ajax({
+        url: 'index.php?route=account/withdraw_mobile_banking/validate_before_send',
+        type: 'post',
+        data: form_data,
+        
+        beforeSend: function() {
+          $('#verify').button('loading');
+          $('#withdraw_button').button('loading');
+        },
+        complete: function() {
+          $('#verify').button('reset');
+        },
+        success: function(json) {
+          $('.errordiv').remove();
+          if(json['status'] !== 'FAILED_VALIDATION')
+          {
+            if (json['error']) {
+              $('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+            }
+            
+            if (json['success']) {
+              if(with_otp == 1) {
+                SendWithdrawOTP();
+              } else {
+                ConfirmWithdraw();
+              }
+            }
+          }
+          else
+          {
+            $('#input-withdraw-amount').after('<div class="text-danger errordiv">'+ json['message'] + '</div>');
+            $('#withdraw_button').button('reset');
+          }
+        },
+        error: function (request, status, error) {
+          console.log(error);
+        }
+      });
+    }
+
+    function SendWithdrawOTP() {
+      var $form = $('#withdraw_form');
+      var form_data = $form.serialize();
+      $('#modal-confirm').modal('hide');
+      $.ajax({
+        url: 'index.php?route=account/withdraw_mobile_banking/sendotp',
+        type: 'post',
+        data: form_data,
+        
+        beforeSend: function() {
+          $('#verify').button('loading');
+          $('#withdraw_button').button('loading');
+        },
+        complete: function() {
+          $('#verify').button('reset');
+        },
+        success: function(json) {
+          $('.errordiv').remove();
+          if(json['status'] !== 'FAILED_VALIDATION')
+          {
+            if (json['error']) {
+              $('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+            }
+            
+            if (json['success']) {
+              $('#withdraw_button').hide();
+              $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+              $('#loadtelephone').after('<div class="text-info" id="ending_telephone"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
+              $('#otpverify').stop().fadeIn(1000).delay(3000);
+              setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+              countdown();
+            }
+          }
+          else
+          {
+            $('#input-withdraw-amount').after('<div class="text-danger errordiv">'+ json['message'] + '</div>');
+            $('#withdraw_button').button('reset');
+          }
+        },
+        error: function (request, status, error) {
+          console.log(error);
+        }
+      });
+    }
+
+
+    function countdown() {
+      var seconds = 60;
+      function tick() {
+        var counter = document.getElementById("counter");
+        seconds--;
+        
+        counter.innerHTML = "Please wait " + (seconds < 10 ? "0" : "") + String(seconds) + " second(s) before requesting a new One Time Password (OTP).";
+        if( seconds > 0 ) {
+          setTimeout(tick, 1000);
+          $("#verify").prop("disabled",true);
+        } else {
+          $('#resendotp').stop().fadeIn(1000).delay(3000);
+          $("#myInput").hide();
+          $("#counter").hide();
+          $("#ending_telephone").html("");
+        }
+      }
+      tick();
+    }
+
+    $('#resendotp').bind('click', function() {
+      resendotp();
+    });
+
+    function resendotp(){
+      var $form = $('#withdraw_form');
+      var form_data = $form.serialize();
+      $.ajax({
+        url: 'index.php?route=account/withdraw_mobile_banking/resendotp',
+        type: 'post',
+        data: form_data,
+        beforeSend: function() {
+          $('#resendotp').button('loading');
+        },
+        complete: function() {
+          $('#resendotp').button('reset');
+        },
+        success: function(json) {
+          json = JSON.parse(json);
+          
+          $('.alert, .alert-success, .text-danger').remove();
+          $('.errordiv').remove();
+          if(json['status'] !== 'FAILED_VALIDATION')
+          {
+            if (json['success']) {
+              $('#resendotp').hide();
+              $("#myInput").show();
+              $("#myInput").val("");
+              $("#counter").show();
+
+              var counter = document.getElementById("counter");
+              counter.innerHTML = "";
+              $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+              $('#loadtelephone').after('<div class="text-info" id="ending_telephone"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
+              $('#otpverify').stop().fadeIn(1000).delay(3000);
+              setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+              countdown();
+            }
+          }
+          else
+          {
+            $('#input-withdraw-amount').after('<div class="text-danger errordiv">'+ json['message'] + '</div>');
+          }
+        }
+      });
+    }
+  {% endif %}
+//--></script>
+<style>
+.otpinput {
+  border: none;
+  width: 9.0ch;
+  background: 
+    repeating-linear-gradient(90deg, 
+        dimgrey 0, 
+        dimgrey 1ch, 
+        transparent 0, 
+        transparent 1.5ch) 
+      0 100%/100% 2px no-repeat;
+  color: dimgrey;
+  font: 5ch consolas, monospace;
+  letter-spacing: .5ch;
+}
+.otpinput:focus {
+  outline: none;
+  color: dodgerblue;
+}
+</style>
+{{ footer }}

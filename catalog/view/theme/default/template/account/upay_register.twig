@@ -1,0 +1,185 @@
+{{ header }}
+<div id="account-password" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    {% if mobile_session %}
+    <div id="content" class="{{ class }}" style="min-height: 400px;">
+    {% else %}
+    <div id="content" class="{{ class }}">
+    {% endif %}
+      {{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+        <fieldset>
+          <legend>{{ text_upay_register }}</legend>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-upay_number">{{ entry_mobile_number }}</label>
+            <div class="col-sm-10">
+              <input type="upay_number" name="upay_number" value="{{ upay_number }}" placeholder="{{ entry_mobile_number_suggestion }}" id="input-upay_number" class="form-control" />
+              {% if error_upay_number %}
+              <div class="text-danger">{{ error_upay_number }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </fieldset>
+        <div class="buttons clearfix">
+          <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
+          <div class="pull-right">
+            <input type="submit" value="{{ button_continue }}" class="btn btn-primary" />
+          </div>
+        </div>
+      </form>
+      <hr/>
+      {% if success %}
+      <div class="alert alert-success alert-dismissible">
+        <h4>
+          <i class="fa fa-check-circle"></i> {{ success }}
+          <button type="button" class="close" data-dismiss="alert" style="margin-right: 15px; color: red; font-size: 35px;">&times;</button>
+        </h4>
+      </div>
+      {% endif %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped" id="tbl_upay_numbers">
+          <thead>
+            <tr>
+              <th class="text-right">{{ column_serial }}</th>
+              <th class="text-left">{{ column_upay_number }}</th>
+              <th class="text-left">{{ column_date_added }}</th>
+              <th class="text-right">{{ column_status }}</th>
+              <th class="text-right">{{ column_action }}</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script type="text/javascript"><!--
+  $(document).ready(function() {
+      getUpayNumbers();
+  });
+
+  function getUpayNumbers() {
+    
+    $.ajax({
+        url: 'index.php?route=account/upay_register/getMyUpayNumbers',
+        type: 'POST',
+        dataType: 'json',
+        data: {},
+        beforeSend: function() {
+          $("#tbl_upay_numbers").hide();
+        },
+        success: function(json) {
+          var table_row = '';
+          $(json).each(function(index, value) {
+            table_row += '<tr>';
+              table_row += '<td class="text-right">'+value['serial_number']+'</td>';
+              table_row += '<td class="text-left">'+value['upay_number']+'</td>';
+              table_row += '<td class="text-left">'+value['created_date']+'</td>';
+              table_row += '<td class="text-right">'+value['status']+'</td>';
+              table_row += '<td class="text-right"><button data-upay_number="' + value['upay_number'] + '" data-id="' + value['id'] + '" class="btn btn-danger delete-upay-number"><i class="fa fa-times" aria-hidden="true"></i></button></td>';
+            table_row += '</tr>';
+          });
+          
+          $("#tbl_upay_numbers tbody").empty().append(table_row);
+          $("#tbl_upay_numbers").show();
+          $('.delete-upay-number').off('click').on('click', function() {
+            // Handler logic
+            var id = $(this).data('id');
+            var upay_number = $(this).data('upay_number');
+            console.log(upay_number);
+            deleteUpayNumberConfirmation(id, upay_number);
+          });
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            console.log(xhr.responseText);
+        }
+    });
+  }
+
+  function deleteUpayNumberConfirmation(id, upay_number)
+  {
+      $('#modal-confirmation_to_remove').remove();
+
+        var html = '';
+        html += '<div class="modal-dialog">';
+          html += '<div class="modal-content">';
+            html += '<div class="modal-header">';
+              html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+              html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Confirmation </h4>';
+            html += '</div>';
+            html += '<div class="modal-body">';
+              html += '<form action="#" method="post" enctype="multipart/form-data" id="form-confirmation_to_remove" class="form-horizontal">';
+                
+                html += '<div class="form-group">';
+                  html += '<div class="col-sm-12 pull-left">';
+                    html += '<label class="control-label">Are you sure you want to delete your upay number from withdraw?</label>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="form-group">';
+                  html += '<div class="col-sm-12">';
+                    
+                      html += '<button type="button" class="btn btn-warning pull-left" onclick="deleteUpayNumberAjax(\''+upay_number+'\');"><i class="fa fa-check"></i> Yes, from my all ID</button>';
+                      html += '&nbsp;&nbsp;<button type="button" class="btn btn-success pull-right" onclick="deleteUpayNumberForOnlyThisCustomerIdAjax(\''+id+'\');"><i class="fa fa-check"></i> Yes, only from this ID</button>';
+                    
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="form-group">';
+                  html += '<div class="col-sm-12">';
+                    html += '<div class="text-right">';
+                      html += '<span class="button btn btn-danger pull-right" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                    html += '</div>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</form>';
+            html += '</div>';
+          html += '</div>';
+        html += '</div>';
+        
+      $('body').prepend('<div id="modal-confirmation_to_remove" class="modal">' + html + '</div>');
+      
+      $('#modal-confirmation_to_remove').modal('show');
+      
+  }
+
+  function deleteUpayNumberAjax(upay_number)
+  {
+      $.ajax({
+          url: 'index.php?route=account/upay_register/deleteUpayNumber',
+          type: 'POST',
+          data: {upay_number_del: upay_number},
+          success: function(json) {
+              $("#modal-confirmation_to_remove").modal('hide');
+              getUpayNumbers();
+          }
+      });
+  }
+
+  function deleteUpayNumberForOnlyThisCustomerIdAjax(upay_number_id) {
+    $.ajax({
+        url: 'index.php?route=account/upay_register/deleteSingleUpayNumber',
+        type: 'POST',
+        data: {upay_number_id_del: upay_number_id},
+        success: function(json) {
+            $("#modal-confirmation_to_remove").modal('hide');
+            getUpayNumbers();
+        }
+    });
+  }
+//--></script>  
+{{ footer }}

@@ -1,0 +1,370 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-register-request').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-shop-keeper-balance-request" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-branch_name">{{ entry_branch_name }}</label>
+              <input type="text" name="filter_branch_name" value="{{ filter_branch_name }}" placeholder="{{ entry_branch_name }}" id="input-branch_name" class="form-control" />
+              <input type="hidden" name="filter_branch_name_id" value="{{ filter_branch_name_id }}" id="input-branch_name_id"/>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-shop_keeper_id">{{ entry_shop_name }}</label>
+              <input type="text" name="filter_shop_name" value="{{ filter_shop_name }}" placeholder="{{ entry_shop_name }}" id="input-shop_name" class="form-control" />
+              <input type="hidden" name="filter_shop_keeper_id" value="{{ filter_shop_keeper_id }}" />
+              {% if error_filter_shop_keeper %}
+                <div class="text-danger">{{ error_filter_shop_keeper }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transfer_amount">{{ entry_transfer_amount }}</label>
+              <input type="text" name="filter_transfer_amount" value="{{ filter_transfer_amount }}" placeholder="{{ entry_transfer_amount }}" id="input-filter_transfer_amount" class="form-control" />
+              {% if error_filter_transfer_amount %}
+                <div class="text-danger">{{ error_filter_transfer_amount }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transfer_from_date">{{ entry_transfer_from_date }}</label>
+              <div class="input-group date">
+                <input type="text" name="filter_transfer_from_date" value="{{ filter_transfer_from_date }}" placeholder="{{ entry_transfer_from_date }}" data-date-format="YYYY-MM-DD" id="input-transfer_from_date" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span> </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-transfer_to_date">{{ entry_transfer_to_date }}</label>
+              <div class="input-group date">
+                <input type="text" name="filter_transfer_to_date" value="{{ filter_transfer_to_date }}" placeholder="{{ entry_transfer_to_date }}" data-date-format="YYYY-MM-DD" id="input-transfer_to_date" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span> </div>
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-balance-request">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                      <td class="text-left">{% if sort == 'skbt.balance_transfer_id' %}
+                        <a href="{{ sort_balance_transfer_id }}" class="{{ order|lower }}">{{ column_transfer_id }}&nbsp;({{ transfer_id_order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_balance_transfer_id }}">{{ column_transfer_id }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'B.branch_name' %}
+                        <a href="{{ sort_branch_name }}" class="{{ order|lower }}">{{ column_branch_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_branch_name }}">{{ column_branch_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'B.branch_name' %}
+                        <a href="{{ sort_shopper_id }}" class="{{ order|lower }}">{{ column_shopper_id }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_shopper_id }}">{{ column_shopper_id }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skrr.shop_name' %}
+                        <a href="{{ sort_shop_name }}" class="{{ order|lower }}">{{ column_shop_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_shop_name }}">{{ column_shop_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skbr.transfer_amount' %}
+                        <a href="{{ sort_transfer_amount }}" class="{{ order|lower }}">{{ column_transfer_amount }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_transfer_amount }}">{{ column_transfer_amount }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'skbr.transfer_date' %}
+                        <a href="{{ sort_transfer_date }}" class="{{ order|lower }}">{{ column_transfer_date }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_transfer_date }}">{{ column_transfer_date }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{{ column_transfer_by }}</td>
+                      <td class="text-right">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if balance_transfer_from_branchs %}
+                    {% for balance_transfer_from_branch in balance_transfer_from_branchs %}
+                    <tr>
+                      <td class="text-center">{% if balance_transfer_from_branch.id in selected %}
+                        <input type="checkbox" name="selected[]" value="{{ balance_transfer_from_branch.id }}" checked="checked" />
+                        {% else %}
+                        <input type="checkbox" name="selected[]" value="{{ balance_transfer_from_branch.id }}" />
+                        {% endif %}</td>
+                      <td class="text-left">{{ balance_transfer_from_branch.balance_transfer_id }}</td>
+                      <td class="text-left">{{ balance_transfer_from_branch.branch_name }}</td>
+                      <td class="text-left">{{ balance_transfer_from_branch.shop_keeper_id }}</td>
+                      <td class="text-left">{{ balance_transfer_from_branch.shop_name }}</td>
+                      <td class="text-left">{{ balance_transfer_from_branch.transfer_amount }}</td>
+                      <td class="text-left">{{ balance_transfer_from_branch.transfer_date }}</td>
+                      <td class="text-left">{{ balance_transfer_from_branch.transfer_by }}</td>
+                      <td class="text-right">
+                        <div class="btn-group" style="min-width: 75px; float: right;">
+                          <button type="button" data-toggle="dropdown" data-boundary="window" class="btn btn-primary dropdown-toggle"><span class="caret"></span></button>
+                          <ul class="dropdown-menu dropdown-menu-right">
+                            <li class="dropdown-header">{{ text_option }}</li>
+                            <li><a href="#" class="btn-returnamount" data-transferid="{{ balance_transfer_from_branch.balance_transfer_id }}" data-shopperid="{{ balance_transfer_from_branch.shop_keeper_id }}" data-returnamount="{{ balance_transfer_from_branch.transfer_amount }}"><i class="fa fa-reply"></i> Return this amount.</a></li>
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="10">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script type="text/javascript"><!--
+  /*$('.table-responsive').on('show.bs.dropdown', function () {
+    $('.table-responsive').css( "overflow", "visible !important" );
+  });
+
+  $('.table-responsive').on('hide.bs.dropdown', function () {
+    $('.table-responsive').css( "overflow", "auto" );
+  });*/
+
+  $(document).on('shown.bs.dropdown', '.table-responsive', function (e) {
+    // The .dropdown container
+    var $container = $(e.target);
+
+    // Find the actual .dropdown-menu
+    var $dropdown = $container.find('.dropdown-menu');
+    if ($dropdown.length) {
+        // Save a reference to it, so we can find it after we've attached it to the body
+        $container.data('dropdown-menu', $dropdown);
+    } else {
+        $dropdown = $container.data('dropdown-menu');
+    }
+
+    $dropdown.css('top', ($container.offset().top + $container.outerHeight()) + 'px');
+    $dropdown.css('left', ($container.offset().left-100) + 'px');
+    $dropdown.css('position', 'absolute');
+    $dropdown.css('display', 'block');
+    $dropdown.appendTo('body');
+  });
+
+  $(document).on('hide.bs.dropdown', '.table-responsive', function (e) {
+    // Hide the dropdown menu bound to this button
+    $(e.target).data('dropdown-menu').css('display', 'none');
+  });
+
+  $('.btn-returnamount').on('click', function(e) {
+    e.preventDefault();
+    
+    var transferid = $( this ).data( "transferid" );
+    var shopperid = $( this ).data( "shopperid" );
+    var returnamount = $( this ).data( "returnamount" );
+    
+    modalConfirmation(transferid, shopperid, returnamount);
+  });
+
+  function modalConfirmation(transferid, shopperid, returnamount) {
+    $('#modal-confirm').remove();
+    
+    var confirm_dialog = '';
+    confirm_dialog += '<div class="modal-dialog">';
+      confirm_dialog += '<div class="modal-content">';
+        confirm_dialog += '<div class="modal-header">';
+            confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            
+            confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>Return Amount</h4>';
+            
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-body">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
+              
+              confirm_dialog += '<h3 style="font-size: 16px; font-weight: bold; color: green;">Shopper Id: '+shopperid+'</h3>';
+              confirm_dialog += '<h3 style="font-size: 16px; font-weight: bold; color: blue;">Return Amount:</h3>';
+              confirm_dialog += '<h4 style="font-size: 16px; font-weight: bold; color: blue;">'+returnamount+'</h4>';
+
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-footer">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-left">';
+              confirm_dialog += '<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>';
+            confirm_dialog += '</div>';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
+              confirm_dialog += '<button type="button" class="btn btn-success" id="return_button" data-loading-text="Wait..." onclick="ReturnAmountToCompany('+transferid+');">Return</button>';
+              
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+    confirm_dialog += '</div>';
+
+    $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+    
+    $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+  }
+
+  function ReturnAmountToCompany(transferid) {
+    var reference_id = $('#customer_ref_id').val();
+    var ajaxUrl = 'index.php?route=shopkeeper/balance_transfer_from_branch/return_amount_to_company&user_token={{ user_token }}';
+    let userData = 'transferid='+encodeURIComponent(transferid);
+    console.log(userData);
+    $.ajax({
+			url: ajaxUrl,
+      type: 'POST',
+			dataType: 'json',
+      data: userData,
+      beforeSend: function() {
+        $('#return_button').button('loading');
+      },
+      complete: function() {
+        $('#return_button').button('reset');
+        $('#modal-confirm').modal('hide');
+      },
+			success: function(json) {
+        location.reload(true);
+			},
+      error: function(msg) {
+        console.log(msg);
+      }
+		});
+  }
+
+  $('input[name=\'filter_branch_name\']').autocomplete({
+    'source': function(request, response) {
+      $.ajax({
+        url: 'index.php?route=company/branch/autocomplete&user_token={{ user_token }}&filter_branch_name=' +  encodeURIComponent(request),
+        dataType: 'json',
+        success: function(json) {
+          
+          json.unshift({
+            branch_id: 0,
+            branch_name: '{{ text_none }}'
+          });
+
+          response($.map(json, function(item) {
+            return {
+              label: item['branch_name'],
+              value: item['branch_id']
+            }
+          }));
+        }
+      });
+    },
+    'select': function(item) {
+      $('input[name=\'filter_branch_name\']').val(item['label']);
+      $('input[name=\'filter_branch_name_id\']').val(item['value']);
+    }
+  });
+
+  $('input[name=\'filter_shop_name\']').autocomplete({
+    'source': function(request, response) {
+      $.ajax({
+        url: 'index.php?route=shopkeeper/register_request_to_branch/autocomplete_shopkeeper&user_token={{ user_token }}&filter_shop_name=' +  encodeURIComponent(request),
+        dataType: 'json',
+        success: function(json) {
+          json.unshift({
+            shop_keeper_id: 0,
+            shop_name: '{{ text_none }}'
+          });
+
+          response($.map(json, function(item) {
+            return {
+              label: item['shop_name'],
+              value: item['shop_keeper_id']
+            }
+          }));
+        }
+      });
+    },
+    'select': function(item) {
+      $('input[name=\'filter_shop_name\']').val(item['label']);
+      $('input[name=\'filter_shop_keeper_id\']').val(item['value']);
+    }
+  });
+//--></script>
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+
+	var filter_branch_name_id = $('input[name=\'filter_branch_name_id\']').val();
+
+	if (filter_branch_name_id) {
+		url += '&filter_branch_name_id=' + encodeURIComponent(filter_branch_name_id);
+	}
+
+  var filter_shop_keeper_id = $('input[name=\'filter_shop_keeper_id\']').val();
+
+	if (filter_shop_keeper_id) {
+		url += '&filter_shop_keeper_id=' + encodeURIComponent(filter_shop_keeper_id);
+	}
+
+  var filter_transfer_amount = $('input[name=\'filter_transfer_amount\']').val();
+
+	if (filter_transfer_amount) {
+		url += '&filter_transfer_amount=' + encodeURIComponent(filter_transfer_amount);
+	}
+
+  var filter_transfer_from_date = $('input[name=\'filter_transfer_from_date\']').val();
+
+	if (filter_transfer_from_date) {
+		url += '&filter_transfer_from_date=' + encodeURIComponent(filter_transfer_from_date);
+	}
+
+  var filter_transfer_to_date = $('input[name=\'filter_transfer_to_date\']').val();
+
+	if (filter_transfer_to_date) {
+		url += '&filter_transfer_to_date=' + encodeURIComponent(filter_transfer_to_date);
+	}
+
+	location = 'index.php?route=shopkeeper/balance_transfer_from_branch&user_token={{ user_token }}' + url;
+});
+
+$('.date').datetimepicker({
+	language: '{{ datepicker }}',
+	pickTime: false
+});
+//--></script>
+</div>
+{{ footer }}

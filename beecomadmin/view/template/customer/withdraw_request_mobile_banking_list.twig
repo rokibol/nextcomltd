@@ -1,0 +1,465 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="button" data-toggle="tooltip" title="{{ button_filter }}" onclick="$('#filter-customer').toggleClass('hidden-sm hidden-xs');" class="btn btn-default hidden-md hidden-lg"><i class="fa fa-filter"></i></button>
+        {#<a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-customer').submit() : false;"><i class="fa fa-trash-o"></i></button>#}
+        <button type="button" data-toggle="tooltip" title="{{ button_disbursment }}" class="btn btn-success" id="btc_disbursment_start"><i class="fa fa-cog"></i>&nbsp;&nbsp;Get all to disbursment</button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">{% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-withdraw-request" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-customer_id">{{ entry_customer_id }}</label>
+              <input type="text" name="filter_customer_id" value="{{ filter_customer_id }}" placeholder="{{ entry_customer_id }}" id="input-customer_id" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-payment_method">{{ entry_payment_method }}</label>
+              <select name="filter_payment_method_id" class="form-control">
+                <option value="0">[--All--]</option>
+                {% for withdraw_method in withdraw_methods %}
+                  {% if filter_payment_method_id == withdraw_method['id'] %}
+                    <option value="{{ withdraw_method['id'] }}" selected>{{ withdraw_method['method_name'] }}</option>
+                  {% else %}
+                    <option value="{{ withdraw_method['id'] }}">{{ withdraw_method['method_name'] }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-withdraw_amount">{{ entry_withdraw_amount }}</label>
+              <input type="text" name="filter_withdraw_amount" value="{{ filter_withdraw_amount }}" placeholder="{{ entry_withdraw_amount }}" id="input-withdraw_amount" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-payment_number">{{ entry_payment_number }}</label>
+              <input type="text" name="filter_payment_number" value="{{ filter_payment_number }}" placeholder="{{ entry_payment_number }}" id="input-payment_number" class="form-control" />
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            
+              {#<button type="button" id="button-csv_export" class="btn btn-default"><i class="fa fa-filter"></i> Export CSV</button>#}
+            </div>
+          </div>
+          <div class="panel-footer">
+            <div class="form-group">
+              <label class="control-label" for="label_selected_sum">Selected Total</label>
+              <label class="form-control" id="label_selected_sum">0</label>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="label_pending_total">Pending Total:</label>
+              <label class="control-label" id="label_pending_total">0</label>
+              <button type="button" id="refresh_pending_total" value="Refresh" class="btn btn-primary pull-right"><i class="fa fa-refresh"></i></button>
+            </div>
+
+            <div class="form-group">
+              <button type="button" data-toggle="tooltip" title="Approved withdrawals" class="btn btn-success" onclick="confirm('Are you sure your approved selected?') ? $('#form-withdraw-request-list').submit() : false;"><i class="fa fa-tick"></i>Approve Selected</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <form action="{{ approved_selected_action }}" method="post" enctype="multipart/form-data" id="form-withdraw-request-list" autocomplete="off">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="" id="all_checkbox"/></td>
+                      <td class="text-left">{% if sort == 'withdraw_id' %}<a href="{{ sort_withdraw_id }}" class="{{ order|lower }}">{{ column_withdraw_id }}</a>{% else %}<a href="{{ sort_withdraw_id }}">{{ column_withdraw_id }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'WM.method_name' %}<a href="{{ sort_branch }}" class="{{ order|lower }}">{{ column_withdraw_method }}</a>{% else %}<a href="{{ sort_branch }}">{{ column_withdraw_method }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'WM.method_number' %}<a href="{{ sort_branch }}" class="{{ order|lower }}">{{ column_method_number }}</a>{% else %}<a href="{{ sort_branch }}">{{ column_method_number }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'customer_id' %}<a href="{{ sort_customer_id }}" class="{{ order|lower }}">{{ column_customer_id }}</a>{% else %}<a href="{{ sort_customer_id }}">{{ column_customer_id }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'customer_name' %}<a href="{{ sort_customer_name }}" class="{{ order|lower }}">{{ column_customer_name }}</a>{% else %}<a href="{{ sort_customer_name }}">{{ column_customer_name }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'withdraw_amount' %}<a href="{{ sort_withdraw_amount }}" class="{{ order|lower }}">{{ column_withdraw_amount }}</a>{% else %}<a href="{{ sort_withdraw_amount }}">{{ column_withdraw_amount }}</a>{% endif %}</td>
+                      <td class="text-left" style="background-color: #35cf84; color: #000000;">{% if sort == 'withdrawable' %}<a href="{{ sort_withdrawable }}" class="{{ order|lower }}">{{ column_withdrawable }}</a>{% else %}<a href="{{ sort_withdrawable }}">{{ column_withdrawable }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'service_charge' %}<a href="{{ sort_service_charge }}" class="{{ order|lower }}">{{ column_service_charge }}</a>{% else %}<a href="{{ sort_service_charge }}">{{ column_service_charge }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'created_date' %}<a href="{{ sort_withdraw_date }}" class="{{ order|lower }}">{{ column_withdraw_date }}</a>{% else %}<a href="{{ sort_withdraw_date }}">{{ column_withdraw_date }}</a>{% endif %}</td>
+                      <td class="text-right">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if withdraw_requests %}
+                    {% for withdraw_request in withdraw_requests %}
+                    <tr id="tr_withdraw_row_{{ withdraw_request.withdraw_id }}">
+                      <td class="text-center">{% if withdraw_request.id in selected %}
+                        <input type="checkbox" name="selected[]" class="select_withdraw" id="withdraw_select_{{ withdraw_request.withdraw_id }}"  value="{{ withdraw_request.withdraw_id }}" checked="checked" onclick="calculateWithColor({{ withdraw_request.withdraw_id }});" />
+                        {% else %}
+                        <input type="checkbox" name="selected[]" class="select_withdraw" id="withdraw_select_{{ withdraw_request.withdraw_id }}"  value="{{ withdraw_request.withdraw_id }}" onclick="calculateWithColor({{ withdraw_request.withdraw_id }});" />
+                        {% endif %}
+                      </td>
+                      <td class="text-left">{{ withdraw_request.withdraw_id }}</td>
+                      <td class="text-left">{{ withdraw_request.method_name }}</td>
+                      <td class="text-left">{{ withdraw_request.method_number }}</td>
+                      <td class="text-left">{{ withdraw_request.customer_id }}</td>
+                      <td class="text-left">{{ withdraw_request.customer_name }}</td>
+                      <td class="text-left">{{ withdraw_request.withdraw_amount }}</td>
+                      <td class="text-left" style="background-color: #35cf84; color: #000000;">{{ withdraw_request.withdrawable }}</td>
+                      <td class="text-left">{{ withdraw_request.service_charge }}</td>
+                      <td class="text-left">{{ withdraw_request.withdraw_date }}</td>
+                      <td class="text-right">
+                        <div class="btn-group" style="min-width: 65px;">
+                          {#<a href="{{ customer.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a>#}
+                          <button type="button" data-toggle="dropdown" class="btn btn-primary dropdown-toggle"><span class="caret"></span></button>
+                          <ul class="dropdown-menu dropdown-menu-right">
+                            <li class="dropdown-header">{{ text_option }}</li>
+                            
+                            <li><a href="#" class="btn-approve" data-id="{{ withdraw_request.withdraw_id }}"><i class="fa fa-check" aria-hidden="true" style="color:green"></i> {{ text_approve }}</a></li>
+                            
+                            <li role="separator" class="divider"></li>
+                            <li><a href="#" class="btn-deny" data-id="{{ withdraw_request.withdraw_id }}"><i class="fa fa-times" aria-hidden="true" style="color:red"></i> {{ text_deny }}</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li class="dropdown-header">{{ text_login }}</li>
+                            {% for store in withdraw_request.store %}
+                            <li><a href="{{ store.href }}" target="_blank"><i class="fa fa-lock"></i> {{ store.name }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="13">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                  <tfoot class="mobile_tfooter">
+                    <tr>
+                      <td colspan="6">Pending Total: <label id="label_pending_total_mobile">0</label><button id="refresh_pending_total_mobile" class="btn btn-primary" style="margin-left: 15px;"><i class="fa fa-refresh"></i></button></td>
+                      <td class="text-right">Selected Total:</td>
+                      <td><label class="form-control" id="label_selected_sum_mobile">0</label></td>
+                      <td colspan="3" class="text-left"><button type="button" data-toggle="tooltip" title="Approved withdrawals" class="btn btn-success" onclick="confirm('Are you sure your approved selected?') ? $('#form-withdraw-request-list').submit() : false;"><i class="fa fa-tick"></i>Approve Selected</button></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+  $('.table-responsive').on('shown.bs.dropdown', function (e) {
+    var t = $(this),
+      m = $(e.target).find('.dropdown-menu'),
+      tb = t.offset().top + t.height(),
+      mb = m.offset().top + m.outerHeight(true),
+      d = 20;
+    if (t[0].scrollWidth > t.innerWidth()) {
+      if (mb + d > tb) {
+        t.css('padding-bottom', ((mb + d) - tb));
+      }
+    } else {
+      t.css('overflow', 'visible');
+    }
+  }).on('hidden.bs.dropdown', function () {
+    $(this).css({'padding-bottom': '', 'overflow': ''});
+  });
+
+  $('#all_checkbox').click(function() {
+    var status = $(this).prop('checked');
+    if(status) {
+      //select_withdraw
+      var valueArray = $('.select_withdraw').map(function() {
+          $(this).prop('checked', true);
+          return this.value;
+      }).get();
+      
+      $.each(valueArray, function(indexOrKey, value) {
+        calculateWithColorAll(value);
+      });
+    } else {
+      calculateAmount = 0;
+      $('.select_withdraw').map(function() {
+          $(this).prop('checked', false);
+      })
+      $("#label_selected_sum").html(calculateAmount.toFixed(2));
+      $("#label_selected_sum_mobile").html(calculateAmount.toFixed(2));
+    }
+  });
+
+  var calculateAmount = 0;
+
+  function calculateWithColorAll(withdraw_id) {
+    var amount = $('#tr_withdraw_row_' + withdraw_id).find("td").eq(7).html();
+    calculateAmount += parseFloat(amount);
+    $("#label_selected_sum").html(calculateAmount.toFixed(2));
+    $("#label_selected_sum_mobile").html(calculateAmount.toFixed(2));
+  }
+
+  function calculateWithColor(withdraw_id) {
+    var checkStatus = $("#withdraw_select_" + withdraw_id).prop('checked');
+    var amount = $('#tr_withdraw_row_' + withdraw_id).find("td").eq(7).html();
+    if(checkStatus) {
+      $('#tr_withdraw_row_' + withdraw_id).children('td').addClass('withdraw_selected');
+      calculateAmount += parseFloat(amount);
+    } else {
+      $('#tr_withdraw_row_' + withdraw_id).children('td').removeClass('withdraw_selected');
+      calculateAmount -= parseFloat(amount);
+    }
+    $("#label_selected_sum").html(calculateAmount.toFixed(2));
+    $("#label_selected_sum_mobile").html(calculateAmount.toFixed(2));
+  }
+
+  $('#refresh_pending_total').on('click', function(e) {
+    e.preventDefault();
+    RefreshPendingTotal(e);
+  });
+
+  $('#refresh_pending_total_mobile').on('click', function(e) {
+    e.preventDefault();
+    RefreshPendingTotal(e);
+  });
+
+  function RefreshPendingTotal(e) {
+    var ajaxUrl = 'index.php?route=customer/withdraw_request_mobile_banking/check_withdraw_pending_total_balance&user_token={{ user_token }}';
+    
+    $.ajax({
+			url: ajaxUrl,
+			dataType: 'json',
+      beforeSend: function() {
+        $(e.target).button('loading');
+      },
+      complete: function() {
+        
+      },
+			success: function(json) {
+        if(json['total_pending_amount']) {
+          var pending_total = json['total_pending_amount']['withdraw_total'] ? json['total_pending_amount']['withdraw_total'] : '0';
+          //label_pending_total
+          $("#label_pending_total").text(formaBangladeshNumbering(parseFloat(pending_total)));
+          $("#label_pending_total_mobile").text(formaBangladeshNumbering(parseFloat(pending_total)));
+        }
+        $(e.target).button('reset');
+			},
+      error: function(msg) {
+        console.log(msg);
+      }
+		});
+  }
+
+  function formaBangladeshNumbering(number) {
+    let numStr = number.toString();
+    let lastThree = numStr.substring(numStr.length - 3);
+    let otherNumbers = numStr.substring(0, numStr.length - 3);
+
+    if (otherNumbers !== "") {
+      lastThree = "," + lastThree;
+    }
+
+    let formattedNumber = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
+
+    return formattedNumber;
+  }
+
+  $('.btn-approve').on('click', function(e) {
+    e.preventDefault();
+    
+    var id = $( this ).data( "id" );
+    
+    modalConfirmation('approve', id);
+  });
+
+  $('.btn-deny').on('click', function(e) {
+    e.preventDefault();
+    
+    var id = $( this ).data( "id" );
+    
+    modalConfirmation('deny', id);
+  });
+
+  function modalConfirmation(action, id) {
+    $('#modal-confirm').remove();
+    
+    var confirm_dialog = '';
+    confirm_dialog += '<div class="modal-dialog">';
+      confirm_dialog += '<div class="modal-content">';
+        confirm_dialog += '<div class="modal-header">';
+            confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            if(action == 'approve') {
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>Confirmation</h4>';
+            } else {
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-times" aria-hidden="true" style="color:red"></i>Confirmation</h4>';
+            }
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-body">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
+              if(action == 'approve') {
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: green;">Are you sure you want to '+action+' the selected withdraw?</span>';
+              } else {
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: red;">Are you sure you want to '+action+' the selected withdraw?</span>';
+              }
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-footer">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-left">';
+              confirm_dialog += '<button type="button" class="btn btn-success" onclick="UpdateWithdrawStatus(\''+action+'\', '+id+');">Yes</button>';
+            confirm_dialog += '</div>';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
+              confirm_dialog += '<button type="button" class="btn btn-danger" data-dismiss="modal">No</button>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+    confirm_dialog += '</div>';
+
+    $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+    
+    $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+  }
+
+  function UpdateWithdrawStatus(action, id) {
+    
+    if(action == 'approve') {
+      var ajaxUrl = 'index.php?route=customer/withdraw_request_mobile_banking/approve&user_token={{ user_token }}&withdraw_id='+encodeURIComponent(id);
+    } else {
+      var ajaxUrl = 'index.php?route=customer/withdraw_request_mobile_banking/deny&user_token={{ user_token }}&withdraw_id='+encodeURIComponent(id);
+    }
+    $.ajax({
+			url: ajaxUrl,
+			dataType: 'json',
+      beforeSend: function() {
+        
+      },
+      complete: function() {
+        $('#modal-confirm').modal('hide');
+      },
+			success: function(json) {
+        location.reload(true);
+			},
+      error: function(msg) {
+        console.log(msg);
+      }
+		});
+  }
+  //--></script>
+  <script type="text/javascript"><!--
+  $('#button-filter').on('click', function() {
+    url = 'index.php?route=customer/withdraw_request_mobile_banking&user_token={{ user_token }}';
+    var filter_customer_id = $('input[name=\'filter_customer_id\']').val();
+    if (filter_customer_id) {
+      url += '&filter_customer_id=' + encodeURIComponent(filter_customer_id);
+    }
+    var filter_withdraw_amount = $('input[name=\'filter_withdraw_amount\']').val();
+    if (filter_withdraw_amount) {
+      url += '&filter_withdraw_amount=' + encodeURIComponent(filter_withdraw_amount);
+    }
+    var filter_payment_method_id = $('select[name=\'filter_payment_method_id\']').val();
+    if (filter_payment_method_id) {
+      url += '&filter_payment_method_id=' + encodeURIComponent(filter_payment_method_id);
+    }
+    var filter_payment_number = $('input[name=\'filter_payment_number\']').val();
+    if (filter_payment_number) {
+      url += '&filter_payment_number=' + encodeURIComponent(filter_payment_number);
+    }
+    location = url;
+  });
+
+  $('#button-csv_export').on('click', function(e) {
+    e.preventDefault();
+    var ajaxUrl = 'index.php?route=customer/withdraw_request_mobile_banking/withdraw_request_csv&user_token={{ user_token }}';
+    var filter_customer_id = $('input[name=\'filter_customer_id\']').val();
+    if (filter_customer_id) {
+      ajaxUrl += '&filter_customer_id=' + encodeURIComponent(filter_customer_id);
+    }
+    var filter_withdraw_amount = $('input[name=\'filter_withdraw_amount\']').val();
+    if (filter_withdraw_amount) {
+      ajaxUrl += '&filter_withdraw_amount=' + encodeURIComponent(filter_withdraw_amount);
+    }
+    var filter_payment_method_id = $('select[name=\'filter_payment_method_id\']').val();
+    if (filter_payment_method_id) {
+      ajaxUrl += '&filter_payment_method_id=' + encodeURIComponent(filter_payment_method_id);
+    }
+    var filter_payment_number = $('input[name=\'filter_payment_number\']').val();
+    if (filter_payment_number) {
+      ajaxUrl += '&filter_payment_number=' + encodeURIComponent(filter_payment_number);
+    }
+    
+    $.ajax({
+			url: ajaxUrl,
+			dataType: 'json',
+      beforeSend: function() {
+        $(e.target).button('loading');
+      },
+      complete: function() {
+        
+      },
+			success: function(json) {
+        location = json['CSV_DOWNLOAD'];
+        $(e.target).button('reset');
+			},
+      error: function(msg) {
+        console.log(msg);
+      }
+		});
+  });
+  //--></script>
+
+  <script type="text/javascript"><!--
+  $('.date').datetimepicker({
+    language: '{{ datepicker }}',
+    pickTime: false
+  });
+
+  $('#btc_disbursment_start').on('click', function(e) {
+    e.preventDefault();
+    
+    var ajaxUrl = 'index.php?route=customer/withdraw_request_mobile_banking/disbursment_short_list&user_token={{ user_token }}';
+    var redirect_url = 'index.php?route=customer/withdraw_request_mobile_banking_disbursments&user_token={{ user_token }}';
+    var filter_payment_method_id = $('select[name=\'filter_payment_method_id\']').val();
+    
+    $.ajax({
+      url: ajaxUrl,
+      type: 'post',
+      data: { withdraw_method_id: filter_payment_method_id },
+      beforeSend: function() {
+        $(e.target).button('loading');
+      },
+      complete: function() {
+        
+      },
+      success: function(json) {
+        $(e.target).button('reset');
+        alert("Completed");
+        window.location.href = redirect_url;
+      },
+      error: function(msg) {
+        console.log(msg);
+      }
+    });
+  });
+  //--></script>
+</div>
+{{ footer }}
