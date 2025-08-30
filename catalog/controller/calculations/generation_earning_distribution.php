@@ -89,7 +89,7 @@ class ControllerCalculationsGenerationEarningDistribution extends Controller {
 			$this->model_calculations_club_bonus_income_record->addClubBonusIncomeRecord($club_bonus_income_data);
 			/*******************************************************************/
 
-			//Start distributing 2 taka to the Generation.
+			//Start distributing 1.6 taka to the Generation.
 			foreach($generation_distribution_chart as $distribution_chart)
 			{
 				foreach($reverse_generation as $generation)

@@ -34,8 +34,8 @@ class ControllerCompanyCompanyProfit extends Controller {
 		$data['income_history_link_super_shop_development'] = $this->url->link('company/company_profit_super_shop_development_income_history', 'user_token=' . $this->session->data['user_token'], true);
 		$data['withdraw_history_link_super_shop_development'] = $this->url->link('company/company_profit_super_shop_development_withdraw_history', 'user_token=' . $this->session->data['user_token'], true);
 
-		$data['income_history_link_own_building'] = $this->url->link('company/company_profit_company_own_building_income_history', 'user_token=' . $this->session->data['user_token'], true);
-		$data['withdraw_history_link_own_building'] = $this->url->link('company/company_profit_company_own_building_withdraw_history', 'user_token=' . $this->session->data['user_token'], true);
+		$data['income_history_link_own_building'] = $this->url->link('company/company_profit_own_building_development_income_history', 'user_token=' . $this->session->data['user_token'], true);
+		$data['withdraw_history_link_own_building'] = $this->url->link('company/company_profit_own_building_development_withdraw_history', 'user_token=' . $this->session->data['user_token'], true);
 
 		$data['income_history_link_training_department'] = $this->url->link('company/company_profit_training_department_income_history', 'user_token=' . $this->session->data['user_token'], true);
 		$data['withdraw_history_link_training_department'] = $this->url->link('company/company_profit_training_department_withdraw_history', 'user_token=' . $this->session->data['user_token'], true);

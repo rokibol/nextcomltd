@@ -15,6 +15,7 @@ h1, h2, h3, h4, h5, h6, p {
 
 .beecom-admin {
     background-color: #006A4E;
+    background-image: url('admin_dot.png');
 }
 
 .panel-body {
@@ -400,6 +401,20 @@ div.required .control-label:not(span):before, td.required:before {
     font-weight: bold;
 }
 
+.btn-primary {
+	color: #ffffff;
+	text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+	background-color: #006A4E;
+	background-image: linear-gradient(to bottom, #006A4E, #006A4E);
+	background-repeat: repeat-x;
+	border-color: #006A4E #006A4E #006A4E;
+}
+.btn-primary:hover, .btn-primary:active, .btn-primary.active, .btn-primary.disabled, .btn-primary[disabled] {
+	background-color: #034735;
+	background-image: linear-gradient(to bottom, #034735, #034735);
+	background-position: 0 -50px;
+}
+
 .btn-group {
     white-space: nowrap;
 }
@@ -590,12 +605,12 @@ input[type="checkbox"]:checked::after, .checkbox input[type="checkbox"]:checked:
 .tile {
     margin-bottom: 15px;
     border-radius: 3px;
-    color: #FFFFFF;
+    color: #000000;
     transition: all 1s;
 }
 
 .tile-primary {
-    background-color: #1b80c2;
+    background-color: #FFFFFF;
 }
 
 .tile-success {
@@ -615,15 +630,15 @@ input[type="checkbox"]:checked::after, .checkbox input[type="checkbox"]:checked:
 }
 
 .tile a {
-    color: #FFFFFF;
+    color: #000000;
 }
 
 .tile-heading {
     padding: 5px 8px;
     text-transform: uppercase;
-    color: #FFF;
-    text-shadow: 0 -1px 0 rgba(0, 0, 0, .4);
+    color: #000000;
     background-color: rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid #006A4E;
 }
 
 .tile .tile-heading .pull-right {
@@ -637,9 +652,8 @@ input[type="checkbox"]:checked::after, .checkbox input[type="checkbox"]:checked:
 
 .tile-body {
     padding: 15px;
-    color: #FFFFFF;
+    color: #000000;
     line-height: 48px;
-    text-shadow: 0 -1px 0 rgba(0, 0, 0, .4);
 }
 
 .tile .tile-body i {
@@ -661,6 +675,10 @@ input[type="checkbox"]:checked::after, .checkbox input[type="checkbox"]:checked:
     padding: 5px 8px;
     background-color: rgba(0, 0, 0, 0.1);
     min-height: 47px;
+}
+
+.withdraw-button {
+    margin-left: 5px;
 }
 
 #stats {

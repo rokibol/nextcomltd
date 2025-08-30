@@ -32,39 +32,6 @@ class ControllerCompanyBranchTransactions extends Controller {
 
 			$this->model_company_branch_transactions->addTransactionToQue($branch_id, $customer_id, $total_amount_inputed, $this->session->data['user_token']);
 
-			/*$btc_amount = 600;
-
-			$divided = $total_amount_inputed / $btc_amount;
-
-			$seperated_amounts = array();
-
-			$reminder = $total_amount_inputed % $btc_amount;
-
-			for($i = 1; $i <= floor($divided); $i++) {
-				$seperated_amounts[] = $btc_amount;
-			}
-
-			$seperated_amounts[] = $reminder;
-			$branch_name_info = $this->model_company_branch->getBranch($this->request->post['company_branch_id']);
-			$ref_customer_id = $branch_name_info['reference_customer_id'];
-
-			foreach ($seperated_amounts as $each_amount) {
-
-				$data_array['company_branch_id'] = $this->request->post['company_branch_id'];
-				$data_array['customer_id'] = $this->request->post['customer_id'];
-				
-				$data_array['transaction_amount'] = $each_amount;
-
-				$transaction_id = $this->model_company_branch_transactions->addBranchTransactions($data_array);
-
-				$this->model_company_branch_transactions->delayOneSec($data_array, $transaction_id);
-
-				$data_array_ref['customer_id'] = $ref_customer_id;
-				$this->model_company_branch_transactions->delayOneSec($data_array_ref, $transaction_id);
-
-				$this->model_company_branch_transactions->waitOneSec($this->request->post, $transaction_id);
-			}*/
-
 			$this->session->data['success'] = $this->language->get('text_success');
 
 			$url = '';
@@ -484,6 +451,7 @@ class ControllerCompanyBranchTransactions extends Controller {
 		} else {
 			$this->load->model('company/branch');
 			$balance = $this->model_company_branch->getBalance($this->request->post['company_branch_id']);
+			
 			$amount = $this->request->post['transaction_amount'];
 			if($amount <= 0 || $amount > $balance)
 			{

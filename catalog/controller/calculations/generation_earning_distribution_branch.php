@@ -72,14 +72,14 @@ class ControllerCalculationsGenerationEarningDistributionBranch extends Controll
 
 		$generation_counted = 0;
 
-		//Start Saving 2 taka to Community Bonus income fund
+		//Start Saving 1.6 taka to Community Bonus income fund
 		$club_bonus_income_data = array();
 		$club_bonus_income_data['transaction_id'] = $transaction_id;
 		$club_bonus_income_data['income_amount'] = $club_amount;
 		$this->model_calculations_club_bonus_income_record->addClubBonusIncomeRecord($club_bonus_income_data);
 		/*******************************************************************/
 
-		//Start distributing 2 taka to the Generation.
+		//Start distributing 1.6 taka to the Generation.
 		foreach($generation_distribution_chart as $distribution_chart)
 		{
 			foreach($reverse_generation as $generation)
@@ -108,7 +108,7 @@ class ControllerCalculationsGenerationEarningDistributionBranch extends Controll
 			}
 		}
 
-		if($generation_counted < 30)
+		if($generation_counted < 10)
 		{
 			//Start remaining generation income saving to the company generation income.
 			for($index = $generation_counted; $index < count($generation_distribution_chart); $index++)

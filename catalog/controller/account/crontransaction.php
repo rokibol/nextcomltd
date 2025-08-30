@@ -33,7 +33,6 @@ class ControllerAccountCronTransaction extends Controller {
 			if(!$isCronQueExists) {
 				$que_data = $this->model_account_shopkeeper_transaction->getTransactionQueData();
 				
-
 				if($que_data) {
 					if($que_data['is_branch_transaction'] == 1) {
 						$this->ProcessBranchTransaction($que_data);
@@ -48,6 +47,7 @@ class ControllerAccountCronTransaction extends Controller {
 	}
 
 	private function ProcessBranchTransaction($que_data) {
+		
 		//Add que data in cron transaction
 		$this->model_account_shopkeeper_transaction->addTransactionToCronQue($que_data['shop_keeper_id'], $que_data['customer_id'], $que_data['transaction_amount']);
 
@@ -78,7 +78,9 @@ class ControllerAccountCronTransaction extends Controller {
 		}
 
 		$seperated_amounts[] = $reminder;
+
 		$branch_name_info = $this->model_company_branch->getBranch($company_branch_id);
+
 		$ref_customer_id = $branch_name_info['reference_customer_id'];
 
 		$after_transaction_data_array['reference_customer_id'] = $ref_customer_id;

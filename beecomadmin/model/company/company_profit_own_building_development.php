@@ -1,5 +1,5 @@
 <?php
-class ModelCompanyCompanyProfitCompanyOwnBuilding extends Model {
+class ModelCompanyCompanyProfitOwnBuildingDevelopment extends Model {
 	public function getCompanyProfits($data = array()) {
 		$sql = "SELECT * FROM " . DB_PREFIX . "income_company_record_datewise_for_company_own_building icrd WHERE 1 = 1 ";
 
@@ -58,7 +58,7 @@ class ModelCompanyCompanyProfitCompanyOwnBuilding extends Model {
 			SELECT SUM(total) AS company_profit_total FROM (
 				SELECT SUM(income_amount) AS total FROM " . DB_PREFIX . "income_company_record_datewise_for_company_own_building
 				UNION ALL
-				SELECT 0 - SUM(withdraw_amount) AS total FROM " . DB_PREFIX . "income_company_record_datewise_for_company_own_building_withdraw
+				SELECT 0 - SUM(withdraw_amount) AS total FROM " . DB_PREFIX . "income_company_for_company_own_building_withdraw
 			) AS company_profit
 		";
 		$query = $this->db->query($sql);
@@ -67,11 +67,11 @@ class ModelCompanyCompanyProfitCompanyOwnBuilding extends Model {
 	}
 
 	public function addWithdrawAmountFromCompany($data) {
-		$this->db->query("INSERT INTO " . DB_PREFIX . "income_company_record_datewise_for_company_own_building_withdraw (withdraw_amount, withdraw_date) VALUES (" . $this->db->escape($data['withdraw_amount']) . ", NOW())");
+		$this->db->query("INSERT INTO " . DB_PREFIX . "income_company_for_company_own_building_withdraw (withdraw_amount, withdraw_date) VALUES (" . $this->db->escape($data['withdraw_amount']) . ", NOW())");
 	}
 
 	public function getCompanyWithdraws($data = array()) {
-		$sql = "SELECT * FROM " . DB_PREFIX . "income_company_record_datewise_for_company_own_building_withdraw icrd WHERE is_approved = 0 ";
+		$sql = "SELECT * FROM " . DB_PREFIX . "income_company_for_company_own_building_withdraw icrd WHERE is_approved = 0 ";
 
 		if (!empty($data['filter_withdraw_date_from']) && !empty($data['filter_withdraw_date_to'])) {
 			$sql .= " AND DATE(icrd.withdraw_date) BETWEEN DATE('" . $data['filter_withdraw_date_from'] ."') AND DATE('".$data['filter_withdraw_date_to']."')";
@@ -112,7 +112,7 @@ class ModelCompanyCompanyProfitCompanyOwnBuilding extends Model {
 	}
 
 	public function getTotalCompanyWithdraw($data = array()) {
-		$sql = "SELECT COUNT(id) AS total FROM " . DB_PREFIX . "income_company_record_datewise_for_company_own_building_withdraw icrd WHERE is_approved = 0 ";
+		$sql = "SELECT COUNT(id) AS total FROM " . DB_PREFIX . "income_company_for_company_own_building_withdraw icrd WHERE is_approved = 0 ";
 
 		if (!empty($data['filter_withdraw_date_from']) && !empty($data['filter_withdraw_date_to'])) {
 			$sql .= " AND DATE(icrd.withdraw_date) BETWEEN DATE('" . $data['filter_withdraw_date_from'] ."') AND DATE('".$data['filter_withdraw_date_to']."')";
@@ -124,7 +124,7 @@ class ModelCompanyCompanyProfitCompanyOwnBuilding extends Model {
 	}
 
 	public function approveWithdrawRequest_CompanyProfit($withdraw_id, $user_id) {
-		$sql = "UPDATE " . DB_PREFIX . "income_company_record_datewise_for_company_own_building_withdraw SET is_approved = 1, approved_by = ".$user_id.", approve_date = NOW() WHERE id = " . $withdraw_id;
+		$sql = "UPDATE " . DB_PREFIX . "income_company_for_company_own_building_withdraw SET is_approved = 1, approved_by = ".$user_id.", approve_date = NOW() WHERE id = " . $withdraw_id;
 		$this->db->query($sql);
 	}
 }

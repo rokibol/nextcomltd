@@ -3,7 +3,7 @@ class ControllerCompanyCompanyProfitAfterDeathBenefitWithdrawHistory extends Con
 	private $error = array();
 
 	public function index() {
-		$this->load->language('company/company_profit_after_death_benefit_withdraw_history');
+		$this->load->language('company/company_profit_after_death_withdraw_history');
 
 		$this->document->setTitle($this->language->get('heading_title'));
 
