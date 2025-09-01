@@ -33,7 +33,8 @@ class Response {
 	 *
  	*/
 	public function redirect($url, $status = 302) {
-		header('Location: ' . str_replace(array('&amp;', "\n", "\r"), array('&', '', ''), $url), true, $status);
+		$new_url = 'Location: ' . str_replace(array('&amp;', "\n", "\r"), array('&', '', ''), $url);
+		header($new_url, true, $status);
 		exit();
 	}
 	

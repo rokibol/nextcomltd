@@ -120,7 +120,7 @@ div.required .control-label:before {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 80px;
+	height: 50px;
 	border-radius: 25px !important;
 }
 #top .btn-link:hover, #top-links a:hover {

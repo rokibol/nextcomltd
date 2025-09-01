@@ -60,12 +60,12 @@ class ControllerAccountWithdrawMobileBanking extends Controller {
 			$data['is_eligible_for_withdraw'] = 1;
 		}*/
 
-		$this->load->model('account/upay_register');
+		/*$this->load->model('account/upay_register');
 		$my_upay_numbers = $this->model_account_upay_register->getMyValidUpayNumbers();
 
 		$data['is_upay_number_available'] = count($my_upay_numbers) > 0 ? 1 : 0;
 
-		$data['upay_numbers'] = $my_upay_numbers;
+		$data['upay_numbers'] = $my_upay_numbers;*/
 
 		$data['is_eligible_for_withdraw'] = 1;
 		
