@@ -36,7 +36,7 @@ class ModelCompanyBranch extends Model {
 	{
 		$query_sql = "
 		SELECT * FROM (
-			SELECT 0 AS branch_id, 'BEECOM' AS branch_name
+			SELECT 0 AS branch_id, 'NEXTCOM' AS branch_name
 			UNION ALL
 			SELECT B.branch_id, B.branch_name FROM " . DB_PREFIX . "branch_users BU  INNER JOIN " . DB_PREFIX . "branch B ON B.branch_id = BU.branch_id  WHERE BU.user_id = ".$user_id."
 			) AS UserBranch ORDER BY branch_id DESC LIMIT 0, 1

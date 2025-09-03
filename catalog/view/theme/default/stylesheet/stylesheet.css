@@ -1,3 +1,37 @@
+/* Define the custom font faces with multiple formats for cross-browser compatibility */
+@font-face {
+	font-family: 'CustomFont';
+	src: url('fonts/custom-font.woff2') format('woff2'),
+			url('fonts/custom-font.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap; /* Optional: controls how font is displayed while loading */
+}
+
+@font-face {
+	font-family: 'CustomFont';
+	src: url('fonts/custom-font-bold.woff2') format('woff2'),
+			url('fonts/custom-font-bold.woff') format('woff');
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'CustomFont';
+	src: url('fonts/custom-font-italic.woff2') format('woff2'),
+			url('fonts/custom-font-italic.woff') format('woff');
+	font-weight: normal;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* Base styles */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
 :root {
 	--bkash-primary-rgb: 226, 19, 110;
 }
@@ -390,7 +424,7 @@ div.required .control-label:before {
 footer {
 	margin-top: 30px;
 	padding-top: 30px;
-	background-color: #006A4E;
+	background-color: #025d6f;
 	border-top: 1px solid #ddd;
 	color: #FFFFFF;
 }
@@ -970,7 +1004,7 @@ h3.club-member::after {
 }
 .menu_section {
 	/*background-color: #802420;*/
-	background-color: #006A4E;
+	background-color: #025d6f;
 	margin-bottom: 15px;
 }
 .navbar {

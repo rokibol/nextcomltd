@@ -14,7 +14,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .beecom-admin {
-    background-color: #006A4E;
+    background-color: #025d6f;
     background-image: url('admin_dot.png');
 }
 
@@ -181,7 +181,7 @@ a:hover, a:focus {
     width: 235px;
     height: 100%;
     overflow: auto;
-    background-color: #006A4E;
+    background-color: #025d6f;
     position: absolute;
     top: 0px;
     left: -235px;
@@ -404,10 +404,10 @@ div.required .control-label:not(span):before, td.required:before {
 .btn-primary {
 	color: #ffffff;
 	text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
-	background-color: #006A4E;
-	background-image: linear-gradient(to bottom, #006A4E, #006A4E);
+	background-color: #025d6f;
+	background-image: linear-gradient(to bottom, #025d6f, #025d6f);
 	background-repeat: repeat-x;
-	border-color: #006A4E #006A4E #006A4E;
+	border-color: #025d6f #025d6f #025d6f;
 }
 .btn-primary:hover, .btn-primary:active, .btn-primary.active, .btn-primary.disabled, .btn-primary[disabled] {
 	background-color: #034735;
