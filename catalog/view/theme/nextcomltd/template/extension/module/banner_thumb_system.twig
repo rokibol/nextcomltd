@@ -1,0 +1,79 @@
+{% if columns %}
+<h2 class="text-center title-line">{{ module_title }}</h2>
+<div id="banners" class="row">
+	{% for column in columns %}
+	<div class="{{ column.size }}">
+		{% for column_value in column.column_value %}
+            {% if column_value.link %}
+                {#<a href="{{ column_value.link }}">
+                    <img class="img-responsive" src="{{ column_value.image }}" />
+                </a>#}
+                <a href="{{ column_value.link }}" class="card shadow-sm h-100 text-center service-card text-body">
+					<div class="px-2 pt-1 pt-md-2 pb-1 m-half mx-auto">
+						<img data-src="{{ column_value.image }}" src="{{ column_value.image }}" class="img-fluid aspect-1x1" alt="পেমেন্ট" width="150">
+					</div>
+					<div class="card-body pt-0 px-1 mx-half pb-0 mb-half">
+						<h3 class="card-title fw-normal mb-0 mb-md-1">{{ column_value.thumb_title }}</h3>
+						<p class="card-text d-none d-md-block">{{ column_value.thumb_text }}</p>
+					</div>
+					<div class="card-footer bg-transparent border-0 mb-0 mb-md-half py-1">
+						<p class="mb-0 text-primary">
+							More Details
+						</p>
+					</div>
+				</a>
+            {% else %}
+                <a>
+                    <img class="img-responsive" src="{{ column_value.image }}" alt="{{ column_value.title }}" />
+                </a>
+            {% endif %}
+		{% endfor %}
+	</div>
+	{% endfor %}
+</div>
+{% endif %}
+<style>
+#banners a {
+	position: relative;
+	overflow: hidden;
+	display: inline-block;
+}
+#banners a:before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    height: 100%;
+    background: rgba(255,255,255,.2);
+    content: '';
+    transition: transform 0.6s;
+    -webkit-transition: -webkit-transform 0.6s;
+    -ms-transition: -ms-transform 0.6s;
+    -moz-transition: -moz-transform 0.6s;
+    -o-transition: -o-transform 0.6s;
+    transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,-150%,0);
+    -webkit-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,-150%,0);
+    -ms-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,-150%,0);
+    -moz-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,-150%,0);
+    -o-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,-150%,0);
+}
+#banners a:hover:before {
+    transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,150%,0);
+    -webkit-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,150%,0);
+    -ms-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,150%,0);
+    -moz-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,150%,0);
+    -o-transform: scale3d(1.9,1.4,1) rotate3d(0,0,1,45deg) translate3d(0,150%,0);
+}
+@media(min-width: 980px){
+	#banners img {
+		margin-bottom: 30px;
+	}
+}
+
+@media(max-width: 767px){
+	#banners img {
+		margin-bottom: 10px;
+	}
+}
+</style>

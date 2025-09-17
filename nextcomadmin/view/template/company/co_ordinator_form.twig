@@ -1,0 +1,153 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_co_ordinator_name }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="co_ordinator_name" value="{{ co_ordinator_name }}" placeholder="{{ entry_co_ordinator_name }}" class="form-control" />
+              {% if error_co_ordinator_name %}
+                <div class="text-danger">{{ error_co_ordinator_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ entry_address }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="address" value="{{ address }}" placeholder="{{ entry_address }}" class="form-control" />
+              {% if error_address %}
+                <div class="text-danger">{{ error_address }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ entry_picture }}</label>
+            <div class="col-sm-10"><a href="" id="thumb-image" data-toggle="image" class="img-thumbnail"><img src="{{ picture_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}" /></a>
+              <input type="hidden" name="picture" value="{{ picture }}" id="input-image" />
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_phone }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="phone" value="{{ phone }}" placeholder="{{ entry_phone }}" class="form-control" />
+              {% if error_phone %}
+                <div class="text-danger">{{ error_phone }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-password">{{ entry_password }}</label>
+            <div class="col-sm-10">
+              <input type="password" name="password" value="{{ password }}" placeholder="{{ entry_password }}" id="input-password" class="form-control" autocomplete="off" />
+              {% if error_password %}
+              <div class="text-danger">{{ error_password }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-confirm">{{ entry_confirm }}</label>
+            <div class="col-sm-10">
+              <input type="password" name="confirm" value="{{ confirm }}" placeholder="{{ entry_confirm }}" id="input-confirm" class="form-control" />
+              {% if error_confirm %}
+              <div class="text-danger">{{ error_confirm }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-co_ordinator_category">{{ entry_co_ordinator_category }}</label>
+            <div class="col-sm-10">
+              <select name="co_ordinator_category_id" id="input-co_ordinator_category" class="form-control js-co_ordinator_category">
+                <option value="0"></option>
+                {% for co_ordinator_category in co_ordinator_categories %}
+                {% if co_ordinator_category.id == co_ordinator_category_id %}
+                  <option value="{{ co_ordinator_category.id }}" selected="true">{{ co_ordinator_category.category_name }}</option>
+                {% else %}
+                  <option value="{{ co_ordinator_category.id }}">{{ co_ordinator_category.category_name }}</option>
+                {% endif %}
+                {% endfor %}
+              </select>
+              {% if error_co_ordinator_category %}
+              <div class="text-danger">{{ error_co_ordinator_category }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <select name="status" id="input-status" class="form-control">
+                {% if status %}
+                <option value="0">{{ text_disabled }}</option>
+                <option value="1" selected="selected">{{ text_enabled }}</option>
+                {% else %}
+                <option value="0" selected="selected">{{ text_disabled }}</option>
+                <option value="1">{{ text_enabled }}</option>
+                {% endif %}
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+  $(document).ready(function() {
+    
+    /*$("#input-co_ordinator_category option").remove();
+    $("#input-co_ordinator_category").append('<option value="" >--None--</option>');
+    $.ajax({
+			url: 'index.php?route=company/co_ordinator/co_ordinator_category_autocomplete&user_token={{ user_token }}',
+			dataType: 'json',
+			success: function(json) {
+        var present_co_id = $("#co_ordinator_category_id").val();
+        
+				$.each(json, function (i, item) {
+          if(parseInt(item.id) == parseInt(present_co_id)) {
+            $('#input-co_ordinator_category').append($('<option selected="selected">', {
+                value: item.id,
+                text : item.category_name
+            }));
+          } else {
+            $('#input-co_ordinator_category').append($('<option>', {
+                value: item.id,
+                text : item.category_name
+            }));
+          }
+        });
+        var $eventSelect = $(".js-co_ordinator_category");
+        $eventSelect.select2();
+        //$eventSelect.select2('data', {id:3, text:'District Co-Ordinator'});
+        //$eventSelect.select2('val', 3, true);
+
+        $eventSelect.on("select2:select", function (e) { onChangeCoOrdinatorCategory(e); });
+			}
+		});
+    
+    });
+
+    function onChangeCoOrdinatorCategory(evt) {
+      $("#input-co_ordinator_category").val(evt.params.data.id);
+      $("#co_ordinator_category_id").val(evt.params.data.id);
+    }*/
+//--></script>
+</div>
+{{ footer }}

@@ -1,0 +1,286 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="button" data-toggle="tooltip" title="{{ button_filter }}" onclick="$('#filter-customer').toggleClass('hidden-sm hidden-xs');" class="btn btn-default hidden-md hidden-lg"><i class="fa fa-filter"></i></button>
+        {#<a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-customer').submit() : false;"><i class="fa fa-trash-o"></i></button>#}
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">{% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-withdraw-request" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-co_ordinator">{{ entry_co_ordinator }}</label>
+              <select name="filter_co_ordinator_id" class="form-control">
+                <option value="0">[ALL]</option>
+                {% for co_ordinator in co_ordinators %}
+                  {% if filter_co_ordinator_id == co_ordinator['co_ordinator_id'] %}
+                    <option value="{{ co_ordinator['co_ordinator_id'] }}" selected>{{ co_ordinator['co_ordinator_name'] }}</option>
+                  {% else %}
+                    <option value="{{ co_ordinator['co_ordinator_id'] }}">{{ co_ordinator['co_ordinator_name'] }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-withdraw_amount">{{ entry_withdraw_amount }}</label>
+              <input type="text" name="filter_withdraw_amount" value="{{ filter_withdraw_amount }}" placeholder="{{ entry_withdraw_amount }}" id="input-withdraw_amount" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-withdraw_date">{{ entry_withdraw_date }}</label>
+              <div class="input-group date">
+                <input type="text" name="filter_withdraw_date" value="{{ filter_withdraw_date }}" placeholder="{{ entry_withdraw_date }}" data-date-format="YYYY-MM-DD" id="input-withdraw_date" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span> </div>
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <div class="form-group">
+              <label class="control-label" for="label_selected_sum">Selected Total</label>
+              <label class="form-control" id="label_selected_sum">0</label>
+            </div>
+
+            <div class="form-group">
+              <button type="button" data-toggle="tooltip" title="Approved withdrawals" class="btn btn-success" onclick="confirm('Are you sure your approved selected?') ? $('#form-withdraw-request-list').submit() : false;"><i class="fa fa-tick"></i>Approve Selected</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <form action="{{ approved_selected_action }}" method="post" enctype="multipart/form-data" id="form-withdraw-request-list" autocomplete="off">
+                <table class="table table-bordered table-hover" id="withdraw_table">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox"/></td>
+                      <td class="text-left">{% if sort == 'id' %}<a href="{{ sort_withdraw_id }}" class="{{ order|lower }}">{{ column_withdraw_id }}</a>{% else %}<a href="{{ sort_withdraw_id }}">{{ column_withdraw_id }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'co_ordinator_name' %}<a href="{{ sort_co_ordinator_name }}" class="{{ order|lower }}">{{ column_co_ordinator_name }}</a>{% else %}<a href="{{ sort_co_ordinator_name }}">{{ column_co_ordinator_name }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'withdraw_amount' %}<a href="{{ sort_withdraw_amount }}" class="{{ order|lower }}">{{ column_withdraw_amount }}</a>{% else %}<a href="{{ sort_withdraw_amount }}">{{ column_withdraw_amount }}</a>{% endif %}</td>
+                      <td class="text-left">{% if sort == 'date_added' %}<a href="{{ sort_withdraw_date }}" class="{{ order|lower }}">{{ column_withdraw_date }}</a>{% else %}<a href="{{ sort_withdraw_date }}">{{ column_withdraw_date }}</a>{% endif %}</td>
+                      <td class="text-right">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  {% if withdraw_requests %}
+                  {% for withdraw_request in withdraw_requests %}
+                  <tr id="tr_withdraw_row_{{ withdraw_request.id }}">
+                    <td class="text-center">{% if withdraw_request.id in selected %}
+                      <input type="checkbox" name="selected[]" class="select_withdraw" id="withdraw_select_{{ withdraw_request.id }}" value="{{ withdraw_request.id }}" checked="checked" onclick="calculateWithColor({{ withdraw_request.id }});"/>
+                      {% else %}
+                      <input type="checkbox" name="selected[]" class="select_withdraw" id="withdraw_select_{{ withdraw_request.id }}" value="{{ withdraw_request.id }}"  onclick="calculateWithColor({{ withdraw_request.id }});"/>
+                      {% endif %}
+                    </td>
+                    <td class="text-left">{{ withdraw_request.id }}</td>
+                    <td class="text-left">{{ withdraw_request.co_ordinator_name }}</td>
+                    <td class="text-left">{{ withdraw_request.withdraw_amount }}</td>
+                    <td class="text-left">{{ withdraw_request.withdraw_date }}</td>
+                    <td class="text-right">
+                      <div class="btn-group" style="min-width: 65px;">
+                        {#<a href="{{ customer.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a>#}
+                        <button type="button" data-toggle="dropdown" class="btn btn-primary dropdown-toggle"><span class="caret"></span></button>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                          <li class="dropdown-header">{{ text_option }}</li>
+                          
+                          <li><a href="#" class="btn-approve" data-id="{{ withdraw_request.id }}"><i class="fa fa-check" aria-hidden="true" style="color:green"></i> {{ text_approve }}</a></li>
+                          
+                          <li role="separator" class="divider"></li>
+                          <li><a href="#" class="btn-deny" data-id="{{ withdraw_request.id }}"><i class="fa fa-times" aria-hidden="true" style="color:red"></i> {{ text_deny }}</a></li>
+                          
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                  {% else %}
+                  <tr>
+                    <td class="text-center" colspan="6">{{ text_no_results }}</td>
+                  </tr>
+                  {% endif %}
+                    </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+  $('.table-responsive').on('shown.bs.dropdown', function (e) {
+    var t = $(this),
+      m = $(e.target).find('.dropdown-menu'),
+      tb = t.offset().top + t.height(),
+      mb = m.offset().top + m.outerHeight(true),
+      d = 20;
+    if (t[0].scrollWidth > t.innerWidth()) {
+      if (mb + d > tb) {
+        t.css('padding-bottom', ((mb + d) - tb));
+      }
+    } else {
+      t.css('overflow', 'visible');
+    }
+  }).on('hidden.bs.dropdown', function () {
+    $(this).css({'padding-bottom': '', 'overflow': ''});
+  });
+
+  var calculateAmount = 0;
+
+  function calculateWithColor(withdraw_id) {
+    var checkStatus = $("#withdraw_select_" + withdraw_id).prop('checked');
+    var amount = $('#tr_withdraw_row_' + withdraw_id).find("td").eq(3).html();
+    if(checkStatus) {
+      $('#tr_withdraw_row_' + withdraw_id).children('td').addClass('withdraw_selected');
+      calculateAmount += parseFloat(amount);
+    } else {
+      $('#tr_withdraw_row_' + withdraw_id).children('td').removeClass('withdraw_selected');
+      calculateAmount -= parseFloat(amount);
+    }
+    $("#label_selected_sum").html(calculateAmount.toFixed(2));
+  }
+
+  $('.btn-approve').on('click', function(e) {
+    e.preventDefault();
+    
+    var id = $( this ).data( "id" );
+    
+    modalConfirmation('approve', id);
+  });
+
+  $('.btn-deny').on('click', function(e) {
+    e.preventDefault();
+    
+    var id = $( this ).data( "id" );
+    
+    modalConfirmation('deny', id);
+  });
+
+  function modalConfirmation(action, id) {
+    $('#modal-confirm').remove();
+    
+    var confirm_dialog = '';
+    confirm_dialog += '<div class="modal-dialog">';
+      confirm_dialog += '<div class="modal-content">';
+        confirm_dialog += '<div class="modal-header">';
+            confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            if(action == 'approve') {
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>Confirmation</h4>';
+            } else {
+              confirm_dialog += '<h4 class="modal-title"><i class="fa fa-times" aria-hidden="true" style="color:red"></i>Confirmation</h4>';
+            }
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-body">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
+              if(action == 'approve') {
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: green;">Are you sure you want to '+action+' the selected withdraw?</span>';
+              } else {
+                confirm_dialog += '<span style="font-size: 16px; font-weight: bold; color: red;">Are you sure you want to '+action+' the selected withdraw?</span>';
+              }
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+        confirm_dialog += '<div class="modal-footer">';
+          confirm_dialog += '<div class="row">';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-left">';
+              confirm_dialog += '<button type="button" class="btn btn-success" onclick="UpdateWithdrawStatus(\''+action+'\', '+id+');">Yes</button>';
+            confirm_dialog += '</div>';
+            confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
+              confirm_dialog += '<button type="button" class="btn btn-danger" data-dismiss="modal">No</button>';
+            confirm_dialog += '</div>';
+          confirm_dialog += '</div>';
+        confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+    confirm_dialog += '</div>';
+
+    $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+    
+    $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+  }
+
+  function UpdateWithdrawStatus(action, id) {
+    
+    if(action == 'approve') {
+      var ajaxUrl = 'index.php?route=coordinator/withdraw_request_district/approve&user_token={{ user_token }}&withdraw_id='+encodeURIComponent(id);
+    } else {
+      var ajaxUrl = 'index.php?route=coordinator/withdraw_request_district/deny&user_token={{ user_token }}&withdraw_id='+encodeURIComponent(id);
+    }
+    $.ajax({
+			url: ajaxUrl,
+			dataType: 'json',
+      beforeSend: function() {
+        
+      },
+      complete: function() {
+        $('#modal-confirm').modal('hide');
+      },
+			success: function(json) {
+        location.reload(true);
+			},
+      error: function(msg) {
+        console.log(msg);
+      }
+		});
+  }
+  //--></script>
+  <script type="text/javascript"><!--
+  $('#button-filter').on('click', function() {
+    url = 'index.php?route=coordinator/withdraw_request_district&user_token={{ user_token }}';
+    var filter_co_ordinator_id = $('select[name=\'filter_co_ordinator_id\']').val();
+    
+    if (filter_co_ordinator_id) {
+      url += '&filter_co_ordinator_id=' + encodeURIComponent(filter_co_ordinator_id);
+    }
+   
+    var filter_withdraw_amount = $('input[name=\'filter_withdraw_amount\']').val();
+    if (filter_withdraw_amount) {
+      url += '&filter_withdraw_amount=' + encodeURIComponent(filter_withdraw_amount);
+    }
+    var filter_withdraw_date = $('input[name=\'filter_withdraw_date\']').val();
+    if (filter_withdraw_date) {
+      url += '&filter_withdraw_date=' + encodeURIComponent(filter_withdraw_date);
+    }
+    
+    location = url;
+  });
+  //--></script>
+
+  <script type="text/javascript"><!--
+  $('.date').datetimepicker({
+    language: '{{ datepicker }}',
+    pickTime: false
+  });
+  //--></script>
+</div>
+{{ footer }}

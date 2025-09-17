@@ -1,0 +1,300 @@
+{{ header }}
+<div id="account-login" class="container">
+  {% if not mobile_session %}
+    <ul class="breadcrumb">
+      {% for breadcrumb in breadcrumbs %}
+      <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if success %}
+  <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}</div>
+  {% endif %}
+  {% if error_warning %}
+  <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <div class="row">
+        {#<div class="col-sm-6">
+          <div class="well">
+            <h2>{{ text_new_customer }}</h2>
+            <p><strong>{{ text_register }}</strong></p>
+            <p>{{ text_register_account }}</p>
+            <a href="{{ register }}" class="btn btn-primary">{{ button_continue }}</a></div>
+          <div class="well">
+            <h2>{{ text_new_shooper }}</h2>
+            <p><strong>{{ text_shooper }}</strong></p>
+            <p>{{ text_shooper_account }}</p>
+            <a href="{{ shooper }}" class="btn btn-primary">{{ button_continue }}</a></div>
+        </div>#}
+        <div class="col-sm-12 col-xs-12">
+          <div class="well col-sm-6 col-md-offset-3">
+            <h2>{{ text_returning_customer }}</h2>
+            <p><strong>{{ text_i_am_returning_customer }}</strong></p>
+            {% set email_active_class = '' %}
+            <ul class="nav nav-tabs">
+              {% if mainstatus == 1 %}
+                {% if beetc_sms_loginbtnstatus == 1 %}
+                  <li class="active"><a href="#tab-mobile_otp" data-toggle="tab">{{ tab_mobile_otp }}</a></li>
+                  {% set active_class = '' %}
+                {% endif %}
+              {% endif %}
+              {% if mainstatus == 0 or beetc_sms_loginbtnstatus == 0 %}
+                {% set active_class = 'active' %}
+              {% endif %}
+              <li class="{{ active_class }}"><a href="#tab-email_or_phone_password" data-toggle="tab">{{ tab_email_or_phone_password }}</a></li>
+            </ul>
+            <div class="tab-content">
+              {% if mainstatus == 1 %}
+                {% if beetc_sms_loginbtnstatus == 1 %}
+                  <div class="tab-pane active" id="tab-mobile_otp">
+                    <button type="button" id="hide_membership" class="btn btn-primary hide membership" data-toggle="modal" data-target=".membershipModal">{{ entry_loginotp }}</button>
+                      
+                      <div class="form-group inputotp" id="beetc_otpbox">
+                        <div class="input-group telephoneerror" >
+                          <input type="tel" maxlength="11" name="telephone" value="{{ telephone }}" placeholder="{{ entry_telephone }}" id="input-telephone-otp" class="form-control " />
+                          <span class="input-group-btn"><button type="button" id="verify" class="btn btn-danger btnverify"><i class="fa fa-check" aria-hidden="true"></i> Verify</button></span>
+                        </div>
+                      </div>
+                      
+                      <div class="form-group inputotp" id="otpverify" style="display:none;">
+                        <div class="form-group otperror" id="successmsg"></div>
+                        <div class="text-center">
+                          <input name="otp" maxlength="6" id="myInput" class="otpinput">
+                          <div id="loadtelephone"></div><br>
+                          <div style="color:#229dcc; font-size:15px; font-weight: bold;" id="counter"></div>
+                          <br><button type="button" id="resendotp" style="display:none;" class="btn btn-info"><strong>Didn't get a security code? We can <i class="fa fa-repeat"></i> Resend it.</strong></button>
+                        </div>
+                      </div>
+                  </div>
+                {% endif %}
+              {% endif %}
+
+              <div class="tab-pane {{ active_class }}" id="tab-email_or_phone_password">
+                <form action="{{ action }}" method="post" enctype="multipart/form-data">
+                  <div class="form-group">
+                    <label class="control-label" for="input-email">{{ entry_email }}</label>
+                    <input type="text" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="control-label" for="input-password">{{ entry_password }}</label>
+                    <input type="password" name="password" value="{{ password }}" placeholder="{{ entry_password }}" id="input-password" class="form-control" />
+                    {% if mobile_session %}
+                      <a href="{{ forgotten }}&mobile_session=1">{{ text_forgotten }}</a></div>
+                    {% else %}
+                      <a href="{{ forgotten }}">{{ text_forgotten }}</a></div>
+                    {% endif %}
+                  <input type="submit" value="{{ button_login }}" class="btn btn-primary" />
+                  {% if redirect %}
+                  <input type="hidden" name="redirect" value="{{ redirect }}" />
+                  {% endif %}
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+
+<script>
+$('.btnloginotp').bind('click', function() {
+	$('#beetc_otpbox').stop().fadeIn(1000).delay(3000);
+});
+</script>
+<script type="text/javascript"><!--
+//setup before functions
+var typingTimer;
+var doneTypingInterval = 900;
+var $input = $('#myInput');
+
+$input.on('keyup', function () {
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(doneTyping, doneTypingInterval);
+});
+
+$input.on('keydown', function () {
+  clearTimeout(typingTimer);
+});
+
+function doneTyping () {
+	var inputValue = $input.val();
+  if(inputValue.length == 6)
+  {
+    $.ajax({
+      url: 'index.php?route=extension/beetcsms/beetc_otplogin/addotp',
+      type: 'post',
+      data: $('#otpverify input[name=\'otp\'], #beetc_otpbox input[type=\'tel\']'),
+      dataType: 'json',
+      beforeSend: function() {
+        
+      },
+      complete: function() {
+        
+      },
+      success: function(json) {
+        
+        $('.alert, .alert-success, .text-danger').remove();
+        if (json['error']) {
+          $('.otperror').after('<div class="form-group"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-danger">'+ json['error'] +'</div> </div></div>');
+        }
+        if (json['success']) {
+          $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> <img src="image/catalog/verifyload.gif" style="position:relative;left:33%; height:100px; "/></div></div>');
+          $(".continue").prop("disabled",false);
+          $('#otpverify').stop().fadeOut(5850).delay(5000);
+          $('.verifyacc').stop().fadeOut(5850).delay(5000);
+          $("#verify").prop("disabled",false);
+          $("#input-telephone-otp").prop("readonly",true);
+          $("#verify").removeClass("btn btn-danger").addClass("btn btn-success");
+          location = json['redirect'];
+        }
+      },
+      error: function(errResp) {
+        
+      }
+    });
+  }
+}
+
+$(document).ready(function() {
+	$(".continue").prop("disabled",true);
+	
+});
+
+function countdown() {
+	var seconds = 60;
+	function tick() {
+		var counter = document.getElementById("counter");
+		seconds--;
+		counter.innerHTML = "Please wait " + (seconds < 10 ? "0" : "") + String(seconds) + " second(s) before requesting a new One Time Password (OTP).";
+		if( seconds > 0 ) {
+			setTimeout(tick, 1000);
+			$("#verify").prop("disabled",true);
+		} else {
+			$('#resendotp').stop().fadeIn(1000).delay(3000);
+			//resendotp();
+		}
+	}
+	tick();
+}
+
+$('#verify').bind('click', function() {
+	$.ajax({
+		url: 'index.php?route=extension/beetcsms/beetc_otplogin/chkphonenumber',
+		type: 'post',
+		data: $('#beetc_otpbox input[type=\'tel\']'),
+		dataType: 'json',
+		beforeSend: function() {
+			$('#verify').button('loading');
+		},
+		complete: function() {
+			$('#verify').button('reset');
+			
+		},
+		success: function(json) {
+      
+			$('.errordiv').remove();
+			if (json['error']) {
+				$('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+			}
+			
+			if (json['success']) {
+				$('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+				$('#loadtelephone').after('<div class="text-info"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
+				$('#otpverify').stop().fadeIn(1000).delay(3000);
+				setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+				countdown();
+			}
+		},
+    error: function(errorRsp) {
+      
+    }
+	});
+});
+
+
+
+$('#resendotp').bind('click', function() {
+	countdown();
+	resendotp();
+});
+function resendotp(){
+	$.ajax({
+		url: 'index.php?route=extension/beetcsms/beetc_otplogin/resendotp',
+		type: 'post',
+		data: $('#beetc_otpbox input[type=\'tel\']'),
+		dataType: 'json',
+		beforeSend: function() {
+			$('#resendotp').button('loading');
+		},
+		complete: function() {
+			$('#resendotp').button('reset');
+		},
+		success: function(json) {
+      $('.alert, .alert-success, .text-danger .success-box').remove();
+      $('.errordiv').remove();
+      $('#loadtelephone').next('div').remove();
+      if (json['error']) {
+        $('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
+        $('#myInput').hide();
+        $('#myInput').val('');
+        $('#loadtelephone').hide();
+        
+        $('#telephone_hints').hide();
+        $('#counter').hide();
+      }
+
+      if (json['success']) {
+        $('#resendotp').hide();
+        $('#myInput').show();
+        $('#myInput').val('');
+        $('#loadtelephone').show();
+        $('#telephone_hints').show();
+        $('#counter').show();
+        $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
+        $('#loadtelephone').after('<div class="text-info"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
+        setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
+
+        $input.on('keyup', function () {
+          clearTimeout(typingTimer);
+          typingTimer = setTimeout(doneTyping, doneTypingInterval);
+        });
+
+        $input.on('keydown', function () {
+          clearTimeout(typingTimer);
+        });
+      }
+		}
+	});
+}
+</script>
+<style>
+.otpinput {
+  border: none;
+  width: 9.0ch;
+  background: 
+    repeating-linear-gradient(90deg, 
+        dimgrey 0, 
+        dimgrey 1ch, 
+        transparent 0, 
+        transparent 1.5ch) 
+      0 100%/100% 2px no-repeat;
+  color: dimgrey;
+  font: 5ch consolas, monospace;
+  letter-spacing: .5ch;
+}
+.otpinput:focus {
+  outline: none;
+  color: dodgerblue;
+}
+</style>
+{{ footer }}

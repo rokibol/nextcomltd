@@ -1,0 +1,95 @@
+{{ header }}
+<div id="customer-transaction" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      <div class="row">
+        <div class="col-sm-12 text-left"><button class="btn btn-primary" id="btn_transaction_history">{{ btn_transaction_history }}</button></div>
+        <div class="col-sm-12 text-left" id="spinner_container">
+          <div class="loader"></div>
+        </div>
+      </div>
+      <hr/>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover" id="tbl_transaction_history">
+          <thead>
+            <tr>
+              <td class="text-right">{{ column_serial }}</td>
+              <td class="text-right">{{ column_shopper_id }}</td>
+              <td class="text-left">{{ column_shop_name }}</td>
+              <td class="text-left">{{ column_shopping_amount }}</td>
+              <td class="text-right">{{ entry_transaction_amount }}</td>
+              <td class="text-right">{{ entry_earned_point }}</td>
+              <td class="text-left">{{ entry_transaction_date }}</td>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+      <div class="row">
+        <div class="col-sm-6 text-left">{{ pagination }}</div>
+        <div class="col-sm-6 text-right">{{ results }}</div>
+      </div>
+      <div class="buttons clearfix">
+        <div class="pull-left">
+          <a href="{{ back }}" class="btn btn-default">{{ button_back }}</a>
+        </div>
+      </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script type="text/javascript"><!--
+  $(document).ready(function() {
+      $("#tbl_transaction_history").hide();
+      $("#spinner_container").hide();
+      $('#btn_transaction_history').trigger('click');
+  });
+  $(document).delegate('#btn_transaction_history', 'click', function() {
+    $.ajax({
+          url: 'index.php?route=account/customer_transaction_history/transaction_history',
+          type: 'get',
+          dataType: 'json',
+          beforeSend: function() {
+            $("#spinner_container").show();
+            $("#tbl_transaction_history").hide();
+          },
+          success: function(json) {
+            var table_row = '';
+            $(json).each(function(index, value) {
+              table_row += '<tr>';
+                table_row += '<td class="text-right">'+value['serial']+'</td>';
+                table_row += '<td class="text-right">'+value['shop_keeper_id']+'</td>';
+                table_row += '<td class="text-left">'+value['shop_name']+'</td>';
+                table_row += '<td class="text-left">'+value['shopping_amount']+'</td>';
+                table_row += '<td class="text-right">'+value['transaction_amount']+'</td>';
+                table_row += '<td class="text-right">'+value['earned_point']+'</td>';
+                table_row += '<td class="text-left">'+value['transaction_date']+'</td>';
+              table_row += '</tr>';
+            });
+            
+            $("#tbl_transaction_history tbody").empty().append(table_row);
+            $("#tbl_transaction_history").show();
+            $("#spinner_container").hide();
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+              alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+      });
+  });
+//--></script>
+{{ footer }}

@@ -1,0 +1,42 @@
+<?php
+// Heading
+$_['heading_title']          = 'Shop Categories';
+
+// Text
+$_['text_success']           = 'Success: You have modified shop categories!';
+$_['text_list']              = 'ShopCategory List';
+$_['text_add']               = 'Add ShopCategory';
+$_['text_edit']              = 'Edit ShopCategory';
+$_['text_default']           = 'Default';
+$_['text_keyword']           = 'Do not use spaces, instead replace spaces with - and make sure the SEO URL is globally unique.';
+
+// Column
+$_['column_name']            = 'ShopCategory Name';
+$_['column_sort_order']      = 'Sort Order';
+$_['column_action']          = 'Action';
+
+// Entry
+$_['entry_name']             = 'ShopCategory Name';
+$_['entry_description']      = 'Description';
+$_['entry_store']            = 'Stores';
+$_['entry_keyword']          = 'Keyword';
+$_['entry_parent']           = 'Parent';
+$_['entry_filter']           = 'Filters';
+$_['entry_image']            = 'Image';
+$_['entry_top']              = 'Top';
+$_['entry_column']           = 'Columns';
+$_['entry_sort_order']       = 'Sort Order';
+$_['entry_status']           = 'Status';
+$_['entry_layout']           = 'Layout Override';
+
+// Help
+$_['help_filter']            = '(Autocomplete)';
+$_['help_top']               = 'Display in the top menu bar. Only works for the top parent shop categories.';
+$_['help_column']            = 'Number of columns to use for the bottom 3 shop categories. Only works for the top parent shop categories.';
+
+// Error
+$_['error_warning']          = 'Warning: Please check the form carefully for errors!';
+$_['error_permission']       = 'Warning: You do not have permission to modify shop categories!';
+$_['error_name']             = 'Shop Category Name must be between 1 and 255 characters!';
+$_['error_unique']           = 'SEO URL must be unique!';
+$_['error_parent']           = 'The parent shop category you have chosen is a child of the current one!';

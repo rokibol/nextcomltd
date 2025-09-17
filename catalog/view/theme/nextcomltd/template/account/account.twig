@@ -1,0 +1,117 @@
+{{ header }}
+<div class="container">
+  <div class="customer-status">
+      <div class="status-row">
+          <div class="customer-id">
+              <span class="label">Customer ID</span>
+              <span class="value">ID-{{ my_id }}</span>
+          </div>
+          <button class="copy-btn">
+              <i class="far fa-copy"></i>
+          </button>
+      </div>
+      {% if IsClubMember %}
+      <a href="{{ myclubs }}"><div class="loyalty-badge">
+          <i class="fas fa-crown"></i>
+          <span>Loyalty Member</span>
+      </div></a>
+      {% endif %}
+      {% if RankInfo %}
+      <br/>
+      <div class="rank-badge">
+          <img src="{{ ImageDIR }}{{ RankInfo.badge }}" alt="Ranks" class="img img-responsive" style="max-width: 30px; height: 30px;"/>
+          <span>{{ RankInfo.rank_name }}</span>
+      </div>
+      {% endif %}
+  </div>
+  <div class="customer-points">
+      <div class="status-row">
+          <div class="customer-id">
+              <span class="label">My Point</span>
+              <span class="value">{{ total_point }}</span>
+          </div>
+          <button class="community-point-btn link-button" type="button" data-link="{{ team_point }}">
+              <i class="fas fa-users"></i>&nbsp;Community Point
+          </button>
+      </div>
+  </div>
+
+  <div class="action-buttons">
+      
+      <button class="action-btn balance link-button" data-link="{{ balance }}" type="button">
+          <div class="action-icon">
+              <i class="fas fa-wallet"></i>
+          </div>
+          <span class="action-name">Balance</span>
+      </button>
+
+      <button class="action-btn transactions link-button" data-link="{{ transaction_history }}" type="button">
+          <div class="action-icon">
+              <i class="fas fa-history"></i>
+          </div>
+          <span class="action-name">Shopping History</span>
+      </button>
+
+      <button class="action-btn edit-account link-button" data-link="{{ edit }}" type="button">
+          <div class="action-icon">
+              <i class="fas fa-user-edit"></i>
+          </div>
+          <span class="action-name">Edit Account</span>
+      </button>
+
+      <button class="action-btn password link-button" data-link="{{ password }}" type="button">
+          <div class="action-icon">
+              <i class="fas fa-key"></i>
+          </div>
+          <span class="action-name">Change Password</span>
+      </button>
+
+      <button class="action-btn card-reg link-button" data-link="{{ card_registration }}" type="button">
+          <div class="action-icon">
+              <i class="far fa-credit-card"></i>
+          </div>
+          <span class="action-name">Card Registration</span>
+      </button>
+
+      <button class="action-btn community link-button" data-link="{{ my_generation }}" type="button">
+          <div class="action-icon">
+              <i class="fas fa-users"></i>
+          </div>
+          <span class="action-name">My Community</span>
+      </button>
+  </div>
+
+  {#<div class="secondary-buttons">
+      <button class="secondary-btn home">
+          <div class="secondary-icon">
+              <i class="fas fa-home"></i>
+          </div>
+          <span class="secondary-text">Home</span>
+      </button>
+
+      <button class="secondary-btn exit">
+          <div class="secondary-icon">
+              <i class="fas fa-sign-out-alt"></i>
+          </div>
+          <span class="secondary-text">Exit</span>
+      </button>
+  </div>#}
+</div>
+<script>
+    // Add feedback for button presses
+    document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', function() {
+            this.style.opacity = '0.8';
+            setTimeout(() => {
+                this.style.opacity = '1';
+            }, 150);
+        });
+    });
+
+    //Link Button click to redirect.
+    $('.link-button').click(function() {
+        var link = $(this).data('link');
+        window.location = link;
+    });
+</script>
+{{ footer }}

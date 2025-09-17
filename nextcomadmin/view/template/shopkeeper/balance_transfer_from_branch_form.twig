@@ -1,0 +1,191 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_shopper_id }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="shop_keeper_id" value="{{ shopper_id }}" placeholder="{{ entry_shopper_id }}" class="form-control" id="shopper_id"/>
+              {% if error_shopper_id %}
+                <div class="text-danger">{{ error_shopper_id }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="lbl_branch_name">{{ entry_branch_name }}</label>
+            <div class="col-sm-10">
+              <label class="control-label" id="lbl_branch_name"></label>
+              <input type="hidden" name="company_branch_id" id="company_branch_id" value=""/>
+              {% if error_company_branch %}
+              <div class="text-danger">{{ error_company_branch }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="lbl_shop_name">{{ entry_shop_name }}</label>
+            <div class="col-sm-10">
+              <label class="control-label" id="lbl_shop_name"></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="lbl_owner_name">{{ entry_shopper_name }}</label>
+            <div class="col-sm-10">
+              <label class="control-label" id="lbl_owner_name"></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="lbl_mobile_number">{{ entry_mobile_number }}</label>
+            <div class="col-sm-10">
+              <label class="control-label" id="lbl_mobile_number"></label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_transfer_amount }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="transfer_amount" value="{{ transfer_amount }}" placeholder="{{ entry_transfer_amount }}" class="form-control" />
+              {% if error_invalid_amount %}
+                <div class="text-danger">{{ error_invalid_amount }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-transfer_date">{{ entry_transfer_date }}</label>
+            <div class="col-sm-3">
+              <div class="input-group date">
+                <input type="text" name="transfer_date" value="{{ transfer_date }}" placeholder="{{ entry_transfer_date }}" data-date-format="YYYY-MM-DD" id="input-transfer_date" class="form-control"/> <span class="input-group-btn">
+                <button class="btn btn-default" type="button"><i class="fa fa-calendar"></i></button>
+                </span></div>
+              {% if error_transfer_date %}
+                <div class="text-danger">{{ error_transfer_date }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="panel-footer">
+        <div class="container-fluid">
+          <div class="pull-right">
+            <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-paper-plane" aria-hidden="true"></i>&nbsp;&nbsp;{{ button_send }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+    // jQuery plugin to prevent double submission of forms
+      jQuery.fn.preventDoubleSubmission = function() {
+        $(this).on('submit',function(e){
+          var $form = $(this);
+
+          if ($form.data('submitted') === true) {
+            // Previously submitted - don't submit again
+            e.preventDefault();
+          } else {
+            // Mark it so that the next submit can be ignored
+            $form.data('submitted', true);
+          }
+        });
+
+        // Keep chainability
+        return this;
+      };
+
+      $(document).ready(function() {
+        $('.company-branch-select2').select2({
+          placeholder: 'Select an option'
+        });
+        $('.company-shopkeeper-select2').select2(
+          {
+            placeholder: 'Select an option'
+          }
+        );
+
+        $('form').preventDoubleSubmission();
+      });
+      $('.company-branch-select2').on('select2:select', function (e) {
+          var data = e.params.data;
+          $('.company-shopkeeper-select2').children().remove();
+          
+          $.ajax({
+            url: 'index.php?route=shopkeeper/register_request_to_branch/autocomplete_shopkeeper&user_token={{ user_token }}&filter_requested_branch_id=' +  encodeURIComponent(data.id),
+            dataType: 'json',
+            success: function(json) {
+              $('.company-shopkeeper-select2').append('<option value="0">[Please Select]</option>');
+              $.each(json, function( index, value ) {
+                $('.company-shopkeeper-select2').append('<option value="'+value.shop_keeper_id+'">'+value.shop_name+'</option>');
+              });
+            }
+          });
+      });
+
+      $('#shopper_id').on("keypress", function(e) {
+              if (e.keyCode == 13) {
+                  e.preventDefault();
+                  getShopKepperInfo();
+                  return false; // prevent the button click from happening
+              }
+      });
+      $("#shopper_id").blur(function(){
+        getShopKepperInfo();
+      });
+
+      function getShopKepperInfo() {
+        var shop_keeper_id = $("#shopper_id").val();
+        $(".text-danger").remove();
+        $("div").removeClass("has-error");
+        $.ajax({
+          url: 'index.php?route=shopkeeper/register_request_to_branch/autocomplete_shopkeeper_information&user_token={{ user_token }}&filter_shopper_id=' +  encodeURIComponent(shop_keeper_id),
+          dataType: 'json',
+
+          success: function(json) {
+            
+            if(json.shop_keeper_id > 0) {
+              $("#lbl_branch_name").text(json.branch_name);
+              $("#lbl_shop_name").text(json.shop_name);
+              $("#lbl_owner_name").text(json.owner_name);
+              $("#lbl_mobile_number").text(json.mobile_number);
+              $("input[id=company_branch_id]").val(json.branch_id);
+            } else {
+              $("#lbl_branch_name").text("");
+              $("#lbl_shop_name").text("");
+              $("#lbl_owner_name").text("");
+              $("#lbl_mobile_number").text("");
+              $("input[id=company_branch_id]").val(0);
+            }
+          }
+        });
+      }
+      function getParameterByName(name, url = window.location.href) {
+          name = name.replace(/[\[\]]/g, '\\$&');
+          var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+              results = regex.exec(url);
+          if (!results) return null;
+          if (!results[2]) return '';
+          return decodeURIComponent(results[2].replace(/\+/g, ' '));
+      }
+
+      $('.date').datetimepicker({
+        language: '{{ datepicker }}',
+        pickTime: false,
+        defaultDate: moment()
+      });
+//--></script>
+</div>
+{{ footer }}

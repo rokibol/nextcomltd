@@ -1,0 +1,233 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-attribute-group').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-branch" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-receive_method_name">{{ entry_receive_method_name }}</label>
+              <input type="text" name="filter_receive_method_name" value="{{ filter_receive_method_name }}" placeholder="{{ entry_receive_method_name }}" id="input-receive_method_name" class="form-control" />
+              {% if error_filter_receive_method_name %}
+                <div class="text-danger">{{ error_filter_receive_method_name }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-account_number">{{ entry_account_number }}</label>
+              <input type="text" name="filter_account_number" value="{{ filter_account_number }}" placeholder="{{ entry_account_number }}" id="input-account_number" class="form-control" />
+              {% if error_filter_account_number %}
+                <div class="text-danger">{{ error_filter_account_number }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-account_name">{{ entry_account_name }}</label>
+              <input type="text" name="filter_account_name" value="{{ filter_account_name }}" placeholder="{{ entry_account_number }}" id="input-account_name" class="form-control" />
+              {% if error_filter_account_name %}
+                <div class="text-danger">{{ error_filter_account_name }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-branch_name">{{ entry_branch_name }}</label>
+              <input type="text" name="filter_branch_name" value="{{ filter_branch_name }}" placeholder="{{ entry_branch_name }}" id="input-branch_name" class="form-control" />
+              {% if error_filter_branch_name %}
+                <div class="text-danger">{{ error_filter_branch_name }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-routing_number">{{ entry_routing_number }}</label>
+              <input type="text" name="filter_routing_number" value="{{ filter_routing_number }}" placeholder="{{ entry_routing_number }}" id="input-routing_number" class="form-control" />
+              {% if error_filter_routing_number %}
+                <div class="text-danger">{{ error_filter_routing_number }}</div>
+              {% endif %}
+            </div>
+            {% if is_branch_manager == false  %}
+            <div class="form-group">
+              <label class="control-label" for="input-branch_name">{{ entry_company_branch }}</label>
+              <select name="filter_company_branch_id" class="form-control">
+                <option value="0">{{ company_branch['branch_name'] }}</option>
+                {% for company_branch in company_branches %}
+                  {% if filter_company_branch_id == company_branch['branch_id'] %}
+                    <option value="{{ company_branch['branch_id'] }}" selected>{{ company_branch['branch_name'] }}</option>
+                  {% else %}
+                    <option value="{{ company_branch['branch_id'] }}">{{ company_branch['branch_name'] }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+            {% endif %}
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+        </div>
+        <div class="panel-body">
+          <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-attribute-group">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover">
+                <thead>
+                  <tr>
+                    <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                    <td class="text-left">{% if sort == 'br.receive_method_name' %}
+                      <a href="{{ sort_receive_method_name }}" class="{{ order|lower }}">{{ column_receive_method_name }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_receive_method_name }}">{{ column_receive_method_name }}</a>
+                      {% endif %}</td>
+                    <td class="text-left">{% if sort == 'br.account_number' %}
+                      <a href="{{ sort_account_number }}" class="{{ order|lower }}">{{ column_account_number }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_account_number }}">{{ column_account_number }}</a>
+                      {% endif %}</td>
+                    <td class="text-left">{% if sort == 'br.account_name' %}
+                      <a href="{{ sort_account_name }}" class="{{ order|lower }}">{{ column_account_name }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_account_name }}">{{ column_account_name }}</a>
+                      {% endif %}</td>
+                    <td class="text-left">{% if sort == 'br.branch_name' %}
+                      <a href="{{ sort_branch_name }}" class="{{ order|lower }}">{{ column_branch_name }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_branch_name }}">{{ column_branch_name }}</a>
+                      {% endif %}</td>
+                    <td class="text-left">{% if sort == 'br.routing_number' %}
+                      <a href="{{ sort_routing_number }}" class="{{ order|lower }}">{{ column_routing_number }}&nbsp;({{ order_direction }})</a>
+                      {% else %}
+                      <a href="{{ sort_routing_number }}">{{ column_routing_number }}</a>
+                      {% endif %}</td>
+                    {% if is_branch_manager == false  %}
+                      <td class="text-left">{% if sort == 'B.branch_name' %}
+                        <a href="{{ sort_company_branch_name }}" class="{{ order|lower }}">{{ column_company_branch_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_company_branch_name }}">{{ column_company_branch_name }}</a>
+                        {% endif %}</td>
+                    {% endif %}
+                    <td class="text-right">{{ column_action }}</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% if receive_methods %}
+                  {% for receive_method in receive_methods %}
+                  <tr>
+                    <td class="text-center">{% if receive_method.receive_method_id in selected %}
+                      <input type="checkbox" name="selected[]" value="{{ receive_method.receive_method_id }}" checked="checked" />
+                      {% else %}
+                      <input type="checkbox" name="selected[]" value="{{ receive_method.receive_method_id }}" />
+                      {% endif %}</td>
+                    <td class="text-left">{{ receive_method.receive_method_name }}</td>
+                    <td class="text-left">{{ receive_method.account_number }}</td>
+                    <td class="text-left">{{ receive_method.account_name }}</td>
+                    <td class="text-left">{{ receive_method.branch_name }}</td>
+                    <td class="text-left">{{ receive_method.routing_number }}</td>
+                    {% if is_branch_manager == false  %}
+                    <td class="text-left">{{ receive_method.company_branch_name }}</td>
+                    {% endif %}
+                    <td class="text-right"><a href="{{ receive_method.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a></td>
+                  </tr>
+                  {% endfor %}
+                  {% else %}
+                  <tr>
+                    {% if is_branch_manager == false  %}
+                    <td class="text-center" colspan="6">{{ text_no_results }}</td>
+                    {% else %}
+                    <td class="text-center" colspan="7">{{ text_no_results }}</td>
+                    {% endif %}
+                  </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </form>
+          <div class="row">
+            <div class="col-sm-6 text-left">{{ pagination }}</div>
+            <div class="col-sm-6 text-right">{{ results }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript"><!--
+$('input[name=\'filter_geo_zone\']').autocomplete({
+	'source': function(request, response) {
+		$.ajax({
+			url: 'index.php?route=company/area_zone/autocomplete&user_token={{ user_token }}&filter_name=' +  encodeURIComponent(request),
+			dataType: 'json',
+			success: function(json) {
+				json.unshift({
+					area_zone_id: 0,
+					area_zone_name: '{{ text_none }}'
+				});
+
+				response($.map(json, function(item) {
+					return {
+						label: item['area_zone_name'],
+						value: item['area_zone_id']
+					}
+				}));
+			}
+		});
+	},
+	'select': function(item) {
+		$('input[name=\'filter_geo_zone\']').val(item['label']);
+		$('input[name=\'filter_geo_zone_id\']').val(item['value']);
+	}
+});
+//--></script>
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+
+	var filter_receive_method_name = $('input[name=\'filter_receive_method_name\']').val();
+
+	if (filter_receive_method_name) {
+		url += '&filter_receive_method_name=' + encodeURIComponent(filter_receive_method_name);
+	}
+
+  var filter_account_number = $('input[name=\'filter_account_number\']').val();
+
+	if (filter_account_number) {
+		url += '&filter_account_number=' + encodeURIComponent(filter_account_number);
+	}
+
+  var filter_branch_name = $('input[name=\'filter_branch_name\']').val();
+
+	if (filter_branch_name) {
+		url += '&filter_branch_name=' + encodeURIComponent(filter_branch_name);
+	}
+
+  var filter_company_branch_id = $('select[name=filter_company_branch_id]').find(':selected').val();
+
+	if (filter_company_branch_id) {
+		url += '&filter_company_branch_id=' + encodeURIComponent(filter_company_branch_id);
+	}
+  
+	location = 'index.php?route=company/receive_method&user_token={{ user_token }}' + url;
+});
+//--></script>
+</div>
+{{ footer }}

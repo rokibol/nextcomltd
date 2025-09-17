@@ -1,0 +1,104 @@
+{{ header }}
+<div id="shopkeeper-transaction" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+        <div class="row">
+          {% if mobile_session %}
+          <ul class="list-thumb-buttons">
+            {% for payment_extension in payment_extensions %}
+            <li>
+              <a href="{{ payment_extension.action }}" class="btn btn-primary thumb-link-button btn-grad-shop-info recharge-link">
+                <div class="thumb-button-container">
+                  <div class="thumb-icon">
+                    <img src="{{ payment_extension.logo }}" alt="{{ payment_extension.code }}" class="img img-responsive"/>
+                  </div>
+                </div>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <ul class="list-thumb-buttons">
+            {% for payment_extension in payment_extensions %}
+            <li>
+              <a href="{{ payment_extension.action }}" class="btn btn-primary thumb-link-button recharge-link">
+                <div class="thumb-button-container">
+                  <div class="thumb-icon">
+                    <img src="{{ payment_extension.logo }}" alt="{{ payment_extension.code }}" class="img img-responsive"/>
+                  </div>
+                </div>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        
+      <div class="buttons clearfix">
+        <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
+      </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+    <script type="text/javascript"><!--
+      $(document).ready(function() {
+          $('.recharge-link').click(function(event) {
+              event.preventDefault();
+              var href = $(this).attr('href');
+              $('#modal-balance_recharge_amount_form').remove();
+
+              var html = '';
+              html += '<div class="modal-dialog">';
+                html += '<div class="modal-content">';
+                  html += '<div class="modal-header">';
+                    html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+                    html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Balance Recharge</h4>';
+                  html += '</div>';
+                  html += '<div class="modal-body">';
+                    html += '<form action="'+href+'" method="post" enctype="multipart/form-data" id="form-balance_recharge_amount_form" class="form-horizontal">';
+                      
+                      html += '<div class="form-group">';
+                        html += '<label class="col-sm-2 control-label">Amount</label>';
+                        html += '<div class="col-sm-10">';
+                          html += '<input type="text" name="recharge_amount" class="form-control" placeholder="Recharge Amount" id="input-recharge_amount"/>';
+                        html += '</div>';
+                      html += '</div>';
+                      html += '<div class="form-group">';
+                        html += '<div class="col-sm-6 pull-left">';
+                          html += '<div class="text-left">';
+                            html += '<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Go</button>';
+                          html += '</div>';
+                        html += '</div>';
+                        html += '<div class="col-sm-6 pull-right">';
+                          html += '<div class="text-right">';
+                            html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                          html += '</div>';
+                        html += '</div>';
+                      html += '</div>';
+                    html += '</form>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+              
+              $('body').prepend('<div id="modal-balance_recharge_amount_form" class="modal">' + html + '</div>');
+              
+              $('#modal-balance_recharge_amount_form').modal('show');
+          });
+      });
+    //--></script>
+</div>
+{{ footer }}

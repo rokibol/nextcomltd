@@ -1,0 +1,133 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-rank" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-attribute-group">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td class="text-right">{{ column_serial }}</td>
+                      <td class="text-center">{{ column_rank_code }}</td>
+                      <td class="text-left">{{ column_rank_name }}</td>
+                      <td class="text-right">{{ column_rank_value }}</td>
+                      <td class="text-center">{{ column_rank_badge }}</td>
+                      <td class="text-center">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if rankses %}
+                    {% for rank in rankses %}
+                    <tr>
+                      <td class="text-right">{{ loop.index }}</td>
+                      <td class="text-center">{{ rank.rank_code }}</td>
+                      <td class="text-left">{{ rank.rank_name }}</td>
+                      <td class="text-right">{{ rank.rank_value }}</td>
+                      <td class="text-center">{% if rank.badge %} <img src="{{ rank.badge }}" alt="{{ rank.rank_name }}" class="img-thumbnail" /> {% else %} <span class="img-thumbnail list"><i class="fa fa-camera fa-2x"></i></span> {% endif %}</td>
+                      <td class="text-center"><a href="{{ rank.edit_badge }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="8">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script type="text/javascript"><!--
+$('input[name=\'filter_geo_zone\']').autocomplete({
+	'source': function(request, response) {
+		$.ajax({
+			url: 'index.php?route=company/area_zone/autocomplete&user_token={{ user_token }}&filter_name=' +  encodeURIComponent(request),
+			dataType: 'json',
+			success: function(json) {
+				json.unshift({
+					area_zone_id: 0,
+					area_zone_name: '{{ text_none }}'
+				});
+
+				response($.map(json, function(item) {
+					return {
+						label: item['area_zone_name'],
+						value: item['area_zone_id']
+					}
+				}));
+			}
+		});
+	},
+	'select': function(item) {
+		$('input[name=\'filter_geo_zone\']').val(item['label']);
+		$('input[name=\'filter_geo_zone_id\']').val(item['value']);
+    console.log(item);
+	}
+});
+//--></script>
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+
+	var filter_branch_name = $('input[name=\'filter_branch_name\']').val();
+
+	if (filter_branch_name) {
+		url += '&filter_branch_name=' + encodeURIComponent(filter_branch_name);
+	}
+
+  var filter_branch_owner = $('input[name=\'filter_branch_owner\']').val();
+
+	if (filter_branch_owner) {
+		url += '&filter_branch_owner=' + encodeURIComponent(filter_branch_owner);
+	}
+
+  var filter_owner_phone = $('input[name=\'filter_owner_phone\']').val();
+
+	if (filter_owner_phone) {
+		url += '&filter_owner_phone=' + encodeURIComponent(filter_owner_phone);
+	}
+
+  var filter_geo_zone_id = $('input[name=\'filter_geo_zone_id\']').val();
+
+	if (filter_geo_zone_id) {
+		url += '&filter_geo_zone_id=' + encodeURIComponent(filter_geo_zone_id);
+	}
+
+	location = 'index.php?route=company/branch&user_token={{ user_token }}' + url;
+});
+//--></script>
+</div>
+{{ footer }}

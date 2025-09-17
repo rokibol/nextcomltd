@@ -1,0 +1,69 @@
+{{ header }}
+<div class="container">
+  <div class="data-table-container" id="loyalty_data_container">
+    <div class="status-row">
+      <div class="customer-id">
+        <h3>{{ heading_title }}</h3>
+      </div>
+    </div>
+    <table class="data-table" id="tbl_transaction_history">
+      <thead>
+        <tr>
+          <td class="text-right">{{ column_serial }}</td>
+          <td class="text-right">{{ column_shopper_id }}</td>
+          <td class="text-left">{{ column_shop_name }}</td>
+          <td class="text-left">{{ column_shopping_amount }}</td>
+          <td class="text-right">{{ entry_transaction_amount }}</td>
+          <td class="text-right">{{ entry_earned_point }}</td>
+          <td class="text-left">{{ entry_transaction_date }}</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="spinner_container">
+          <td colspan="7" style="text-align: center;">
+            <div class="loader" style="margin: auto;"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script type="text/javascript"><!--
+  $(document).ready(function() {
+      $("#tbl_transaction_history").hide();
+      $(".spinner_container").hide();
+      $('#btn_transaction_history').trigger('click');
+  
+    $.ajax({
+          url: 'index.php?route=account/customer_transaction_history/transaction_history',
+          type: 'get',
+          dataType: 'json',
+          beforeSend: function() {
+            $("#spinner_container").show();
+            $("#tbl_transaction_history").hide();
+          },
+          success: function(json) {
+            var table_row = '';
+            $(json).each(function(index, value) {
+              table_row += '<tr>';
+                table_row += '<td class="text-right">'+value['serial']+'</td>';
+                table_row += '<td class="text-right">'+value['shop_keeper_id']+'</td>';
+                table_row += '<td class="text-left">'+value['shop_name']+'</td>';
+                table_row += '<td class="text-left">'+value['shopping_amount']+'</td>';
+                table_row += '<td class="text-right">'+value['transaction_amount']+'</td>';
+                table_row += '<td class="text-right">'+value['earned_point']+'</td>';
+                table_row += '<td class="text-left">'+value['transaction_date']+'</td>';
+              table_row += '</tr>';
+            });
+            
+            $("#tbl_transaction_history tbody").empty().append(table_row);
+            $("#tbl_transaction_history").show();
+            $(".spinner_container").hide();
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+              alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          }
+      });
+  });
+//--></script>
+{{ footer }}

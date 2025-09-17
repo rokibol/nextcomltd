@@ -1,0 +1,288 @@
+<div class="tile tile-primary">
+  <div class="tile-heading">{{ heading_title }} </div>
+  <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+    <h2 class="pull-right" id="h2_branch_transaction_balance">{{ balance }}</h2>
+  </div>
+  <div class="tile-footer">
+    {#<a href="{{ withdraw_link }}" class="btn btn-primary pull-left">Withdraw</a>#}
+    {#<button type="button" data-toggle="dropdown" class="btn btn-primary dropdown-toggle pull-left">Withdraw<span class="caret"></span></button>
+    <ul class="dropdown-menu dropdown-menu-left" style="top: 88%; left: 25px;">
+      <li class="dropdown-header">Withdraw Option</li>
+      <li><a href="#" class="btn-reference"><i class="fa fa-user"></i> From Company</a></li>
+      <li><a href="#" class="btn-introducer"><i class="fa fa-user"></i> Bank Deposit</a></li>
+    </ul>#}
+    <div class="dropdown pull-left">
+      <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      Withdraw
+      <span class="caret"></span>
+      </button>
+      <ul class="dropdown-menu" aria-labelledby="withdraw">
+        <li><a href="#" id="withdraw_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+        <li><a href="#" id="withdraw_bank_deposit"><i class="fa fa-university" aria-hidden="true"></i> Bank Deposit</a></li>
+        <li><a href="#"></a></li>
+      </ul>
+    </div>
+
+    <button id="add_balance" class="btn btn-primary pull-right"><i class="fa fa-plus" aria-hidden="true"></i> Recharge</button>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $.ajax({
+        url: 'index.php?route=extension/dashboard/branch_transaction_balance/branch_transaction_balance_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_branch_transaction_balance").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_branch_transaction_balance").text(json['balance']);
+        },
+        error: function (request, status, error) {
+          $("#h2_branch_transaction_balance").text("0");
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+    });
+
+    $('#add_balance').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-recharge_balance').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Recharge Balance</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-recharge_balance" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Recharge Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="recharge_amount" class="form-control" placeholder="Recharge Amount" id="input-recharge_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="RechargeBalanceRequest();"><i class="fa fa-check"></i> Recharge</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-recharge_balance" class="modal">' + html + '</div>');
+			
+			$('#modal-recharge_balance').modal('show');
+    });
+
+    function RechargeBalanceRequest() {
+      var form = $('#form-recharge_balance')[0];
+      var data = new FormData(form);
+      console.log(data);
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=extension/dashboard/branch_transaction_balance/recharge_balance&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-recharge_amount').next('div').remove();
+            $("#input-recharge_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-recharge_balance").modal('hide');
+            $("#h2_branch_transaction_balance").text(response['New_Balance']);
+            $("#h2_balance").text(response['Branch_New_Balance']);
+          }
+        },
+        error: function(response) {
+          console.log(response)
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest() {
+      console.log("Withdraw button");
+      var form = $('#form-withdraw_from_company')[0];
+      var data = new FormData(form);
+      console.log(data);
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=extension/dashboard/branch_transaction_balance/withdraw_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_from_company").modal('hide');
+            $("#h2_branch_transaction_balance").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          console.log(response)
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_bank_deposit').on('click', function(e) {
+      e.preventDefault();
+
+      $('#modal-withdraw_bank_deposit').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw (Bank Deposit)</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_bank_deposit" class="form-horizontal">';
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Receive Method</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<select name="receive_method" class="form-control">';
+                    html += '<option value="0">[SELECT]</option>';
+                    {% for receive_method in receive_methods %}
+                      html += '<option value="{{ receive_method.receive_method_id}}">{{receive_method.receive_method_name }}</option>';
+                    {% endfor %}
+                  html += '</select>';
+                html += '</div>';
+              html += '</div>';
+
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="BankDepositWithdrawRequest();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_bank_deposit" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_bank_deposit').modal('show');
+    });
+
+    function BankDepositWithdrawRequest() {
+      var form = $('#form-withdraw_bank_deposit')[0];
+      var data = new FormData(form);
+      console.log(data);
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=extension/dashboard/branch_transaction_balance/withdraw_bank_deposit&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_bank_deposit").modal('hide');
+            $("#h2_branch_transaction_balance").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          console.log(response)
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+  </script>

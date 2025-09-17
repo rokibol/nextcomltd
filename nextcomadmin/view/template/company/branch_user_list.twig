@@ -1,0 +1,104 @@
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <td class="text-center">{{ column_image }}</td>
+        <td class="text-left">{{ column_username }}</td>
+        <td class="text-left">{{ column_firstname }}</td>
+        <td class="text-left">{{ column_lastname }}</td>
+        <td class="text-left">{{ column_email }}</td>
+        <td class="text-center">{{ column_user_action }}</td>
+      </tr>
+    </thead>
+    <tbody>
+      {% if branch_users %}
+      {% for branch_user in branch_users %}
+      <tr>
+        <td class="text-center" align="center"><img src="{{ branch_user.image }}" alt="" title="" data-placeholder="{{ placeholder }}" class="img img-responsive"/></td>
+        <td class="text-left">{{ branch_user.username }}</td>
+        <td class="text-left">{{ branch_user.firstname }}</td>
+        <td class="text-left">{{ branch_user.lastname }}</td>
+        <td class="text-left">{{ branch_user.email }}</td>
+        <td class="text-center"><button type="button" class="btn btn-danger" onclick="RemoveUserFromBranch({{ branch_user.user_id }});" alt="Remove user from branch">X</button></td>
+      </tr>
+      {% endfor %}
+      {% else %}
+      <tr>
+        <td class="text-center" colspan="6">{{ text_no_results }}</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+<div class="row">
+  <div class="col-sm-6 text-left">{{ pagination }}</div>
+  <div class="col-sm-6 text-right">{{ results }}</div>
+</div>
+<script type="text/javascript"><!--
+  function RemoveUserFromBranch(user_id)
+  {
+    if(confirm("Are you sure?"))
+    {
+      let userData = 'branch_id={{ branch_id }}&user_id=' + user_id;
+      
+      $.ajax({
+        url: 'index.php?route=user/user/deleteBrunchUser&branch_id={{ branch_id }}&user_token={{ user_token }}',
+        type: 'post',
+        dataType: 'json',
+        data: userData,
+        beforeSend: function() {
+          $('#save_brunch_user').button('loading');
+        },
+        complete: function() {
+          $('#save_brunch_user').button('reset');
+        },
+        success: function(json) {
+          
+          $('.alert-dismissible').remove();
+          $('.text-danger').remove();
+
+          if (!json['success']) {
+            if(json['error']['warning'])
+            {
+              $('#users_div').before('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error']['warning'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+            }
+            else
+            {
+              $('#users_div').before('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error_msg'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+            }
+          }
+
+          if (json['success']) {
+            var page = getParameterByName('page');
+            $('#branch_users').load('index.php?route=company/branch/branch_users&user_token={{ user_token }}&branch_id={{ branch_id }}&page='+page);
+
+            $('#users_div').before('<div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> ' + json['success'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+
+            var container = $('body');
+            var scrollTo = $('#users_div');
+      
+            // Calculating new position of scrollbar
+            var position = scrollTo.offset().top 
+                    - container.offset().top 
+                    + container.scrollTop();
+      
+            $(window).scrollTop(position);
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+          console.log(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+      });
+    }
+  }
+
+  function getParameterByName(name, url = window.location.href) {
+      name = name.replace(/[\[\]]/g, '\\$&');
+      var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+          results = regex.exec(url);
+      if (!results) return null;
+      if (!results[2]) return '';
+      return decodeURIComponent(results[2].replace(/\+/g, ' '));
+  }
+//--></script>

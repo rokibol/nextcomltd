@@ -1,0 +1,58 @@
+#clubtree {
+   display: none;
+}
+div#left {
+    font-size        : small;
+    position         : fixed;
+    left             : 0;
+    top              : 0;
+    width            : 300px;
+}
+div.orgChart h2 {
+    margin-top: 5px !important;
+}
+div.tree_content {
+    width: 100%;
+}
+div.main {
+    overflow-x: scroll;
+}
+div.orgChart {
+    border: 1px solid #cccccc;
+    background-color: #ffffe8;
+    margin: 10px;
+    padding: 20px;
+    width: fit-content;
+}
+div.orgChart div.node {
+	cursor: pointer !important;
+}
+div.orgChart div.node {
+	width: auto;
+	height: 30px !important;
+}
+div.orgChart div.node {
+	display: block;
+}
+div.text {
+    padding          : 10px;
+}
+
+div#left a {
+    color            : #0000a0;
+}
+
+div.orgChart a {
+    color            : black;
+    text-decoration  : none;
+}
+
+div.orgChart a:hover {
+    color            : black;
+    text-decoration  : underline;
+}
+
+img.star {
+    width            : 16px;
+    height           : 16px;
+}

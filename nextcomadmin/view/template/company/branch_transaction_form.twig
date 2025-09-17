@@ -1,0 +1,86 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          {% if is_branch_manager == false %}
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_branch_name }}</label>
+            <div class="col-sm-10">
+                <select name="company_branch_id" id="company_branch_id" class="form-control">
+                </select>
+              {% if error_company_branch %}
+                <div class="text-danger">{{ error_company_branch }}</div>
+              {% endif %}
+            </div>
+          </div>
+          {% else %}
+            <input type="hidden" name="company_branch_id" value="{{ company_branch_id }}"/>
+          {% endif %}
+
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_customer_id }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="customer_id" value="{{ customer_id }}" placeholder="{{ entry_customer_id }}" class="form-control" />
+              {% if error_customer_id %}
+                <div class="text-danger">{{ error_customer_id }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_transaction_amount }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="transaction_amount" value="{{ transaction_amount }}" placeholder="{{ entry_transaction_amount }}" class="form-control" />
+              {% if error_transaction_amount %}
+                <div class="text-danger">{{ error_transaction_amount }}</div>
+              {% elseif error_invalid_amount %}
+                <div class="text-danger">{{ error_invalid_amount }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function() {
+    $.ajax({
+        url: 'index.php?route=company/branch/autocomplete&user_token={{ user_token }}',
+        dataType: 'json',
+        success: function(json) {
+          $('#company_branch_id').append('<option value="0">[Please Select]</option>');
+          $.each(json, function( index, value ) {
+            $('#company_branch_id').append('<option value="'+value.branch_id+'">'+value.branch_name+'</option>');
+          });
+        }
+      }).then(function()
+        {
+          $('#company_branch_id').select2(
+            {
+              placeholder: 'Select an option'
+            }
+          );
+        }
+      );
+    });
+  </script>
+</div>
+{{ footer }}

@@ -1,0 +1,249 @@
+{{ header }}
+<div id="account-edit" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if error_warning %}
+  <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal" id="shopper_form">
+        <fieldset>
+          <legend>{{ text_your_details }}</legend>
+          
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-mentioned_area">{{ entry_mentioned_area }}</label>
+            <div class="col-sm-10">
+              {% if shop_area_path %}
+              <div id="crumbs">
+                <ul class="crumbs-list">
+                  {% for area_path in shop_area_path %}
+                  <li><a href="#">{{ area_path.shopper_area_zone_name }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% else %}
+                <span>No Area Selected</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-group required" id="shop_area_container">
+            <input type="hidden" name="hidden_shop_area_id" value="{{ shop_area_id }}" id="input_hidden_shop_area_id"/>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-mentioned_category">{{ entry_mentioned_category }}</label>
+            <div class="col-sm-10">
+              {% if shop_category_path %}
+              <div id="crumbs">
+                <ul class="crumbs-list">
+                  {% for category_path in shop_category_path %}
+                  <li><a href="#">{{ category_path.category_name }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% else %}
+                <span>No Category Selected</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-group required" id="shop_category_container">
+            <input type="hidden" name="hidden_shop_category_id" value="{{ shop_category_id }}" id="input_hidden_shop_category_id"/>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-google_map_location">{{ entry_google_map_location }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="google_map_location" value="{{ google_map_location }}" placeholder="{{ entry_google_map_location }}" id="input-google_map_location" class="form-control"/>
+              {% if error_google_map_location %}
+              <div class="text-danger">{{ error_google_map_location }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </fieldset>
+        <div class="buttons clearfix">
+          <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
+          <div class="pull-right">
+            <input type="submit" value="{{ button_save }}" class="btn btn-primary" />
+          </div>
+        </div>
+      </form>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script type="text/javascript"><!--
+// Sort the custom fields
+$('.form-group[data-sort]').detach().each(function() {
+	if ($(this).attr('data-sort') >= 0 && $(this).attr('data-sort') <= $('.form-group').length) {
+		$('.form-group').eq($(this).attr('data-sort')).before(this);
+	}
+
+	if ($(this).attr('data-sort') > $('.form-group').length) {
+		$('.form-group:last').after(this);
+	}
+
+	if ($(this).attr('data-sort') == $('.form-group').length) {
+		$('.form-group:last').after(this);
+	}
+
+	if ($(this).attr('data-sort') < -$('.form-group').length) {
+		$('.form-group:first').before(this);
+	}
+});
+//--></script>
+<script type="text/javascript"><!--
+$(document).ready(function() {
+    LoadShopArea(0, 0);
+    LoadShopCategory(0, 0);
+});
+
+function LoadShopArea(input_parent_id, controll_id) {
+  $.ajax({
+      url: 'index.php?route=account/shooper/shoparea',
+      type: 'post',
+      dataType: 'json',
+      data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
+      success: function(json) {
+        $('#control_container_' + controll_id + '').nextAll().remove();
+        $('#shop_area_container').find('.text-danger').remove();
+        if(json.length > 0) {
+          
+          var select_2_html = '<div id="control_container_'+input_parent_id+'" style="padding-top: 10px;">';
+          if(input_parent_id == 0)
+          {
+            select_2_html += '<label class="col-sm-2 control-label" for="input-shop_area">{{ entry_shop_area }}</label>';
+          } 
+          else
+          {
+            select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
+          }
+          select_2_html += '<div class="col-sm-10">';
+            select_2_html += '<select name="shop_area_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '" class="form-control">';
+            select_2_html += '</select>';
+          select_2_html += '</div>';
+          select_2_html += '</div>';
+          $('#shop_area_container').append(select_2_html);
+
+          $('#shop_area_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+          $.each(json, function( index, value ) {
+            $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'">'+value.shopper_area_zone_name+'</option>');
+          });
+        }
+      }
+    }).then(function()
+      {
+        $('#shop_area_id' + input_parent_id).select2(
+          {
+            placeholder: 'Select an option'
+          }
+          ).on("select2:select", function(e) {
+              var select_val = $(e.currentTarget).val();
+              var controll_id = $(e.currentTarget).data("controll_id");
+              $("#input_hidden_shop_area_id").val(select_val);
+              LoadShopArea(select_val, controll_id);
+          });
+      }
+    );
+}
+
+function LoadShopCategory(input_parent_id, controll_id) {
+  $.ajax({
+      url: 'index.php?route=account/shooper/shopcategory',
+      type: 'post',
+      dataType: 'json',
+      data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
+      success: function(json) {
+        $('#control_category_container_' + controll_id + '').nextAll().remove();
+        $('#shop_category_container').find('.text-danger').remove();
+        if(json.length > 0) {
+          
+          var select_2_html = '<div id="control_category_container_'+input_parent_id+'" style="padding-top: 10px;">';
+          if(input_parent_id == 0)
+          {
+            select_2_html += '<label class="col-sm-2 control-label" for="input-shop_category">{{ entry_shop_category }}</label>';
+          } 
+          else
+          {
+            select_2_html += '<label class="col-sm-2" for="input-shop_category"></label>';
+          }
+          select_2_html += '<div class="col-sm-10">';
+            select_2_html += '<select name="shop_category_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_category_id' + input_parent_id + '" class="form-control">';
+            select_2_html += '</select>';
+          select_2_html += '</div>';
+          select_2_html += '</div>';
+          $('#shop_category_container').append(select_2_html);
+
+          $('#shop_category_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+          $.each(json, function( index, value ) {
+            $('#shop_category_id' + input_parent_id).append('<option value="'+value.shop_category_id+'">'+value.name+'</option>');
+          });
+        }
+        
+      }
+    }).then(function()
+      {
+        $('#shop_category_id' + input_parent_id).select2(
+          {
+            placeholder: 'Select an option'
+          }
+          ).on("select2:select", function(e) {
+              var select_val = $(e.currentTarget).val();
+              var controll_id = $(e.currentTarget).data("controll_id");
+              $("#input_hidden_shop_category_id").val(select_val);
+              LoadShopCategory(select_val, controll_id);
+          });
+      }
+    );
+}
+
+/*$( "#shopper_form" ).on( "submit", function( event ) {
+  var is_valid = true;
+
+  var shop_area_id = $("#input_hidden_shop_area_id").val();
+  var shop_category_id = $("#input_hidden_shop_category_id").val();
+
+  var lastdiv_shop_area = $('#shop_area_container').children().last();
+  var area_div_element = $(lastdiv_shop_area).children('div');
+  var area_last_dropdown = $(area_div_element).children('select');
+  
+  var area_selected_value = parseInt($(area_last_dropdown[0]).val());
+  
+  $(area_last_dropdown[0]).parent().find('.text-danger').remove();
+  if(area_selected_value == 0) {
+    is_valid = false;
+    $(area_last_dropdown[0]).parent().append("<div class=\"text-danger\">Please select your area!</div>");
+  }
+
+  var lastdiv_shop_category = $('#shop_category_container').children().last();
+  var category_div_element = $(lastdiv_shop_category).children('div');
+  var category_last_dropdown = $(category_div_element).children('select');
+  
+  var category_selected_value = parseInt($(category_last_dropdown[0]).val());
+  
+  $(category_last_dropdown[0]).parent().find('.text-danger').remove();
+  if(category_selected_value == 0) {
+    is_valid = false;
+    $(category_last_dropdown[0]).parent().append("<div class=\"text-danger\">Please select your category!</div>");
+  }
+
+  if(!is_valid) {
+    event.preventDefault();
+  }
+});*/
+//--></script>
+{{ footer }}

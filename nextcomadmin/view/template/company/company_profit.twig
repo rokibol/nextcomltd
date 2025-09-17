@@ -1,0 +1,1080 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile_after_death }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit_after_death_benefit">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle withdraw-button" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Withdraw
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="#" id="withdraw_profit_after_death_benefit_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link_after_death_benefit }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                
+                <li><a href="{{ withdraw_history_link_after_death_benefit }}" id="withdraw_history"><i class="fa fa-building-o" aria-hidden="true"></i> Withdraw History</a></li>
+                
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile_social_development }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit_social_development">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle withdraw-button" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Withdraw
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="#" id="withdraw_profit_social_development_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link_social_development }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                
+                <li><a href="{{ withdraw_history_link_social_development }}" id="withdraw_history"><i class="fa fa-building-o" aria-hidden="true"></i> Withdraw History</a></li>
+                
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile_super_shop }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit_super_shop">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle withdraw-button" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Withdraw
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="#" id="withdraw_profit_super_shop_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link_super_shop_development }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                
+                <li><a href="{{ withdraw_history_link_super_shop_development }}" id="withdraw_history"><i class="fa fa-building-o" aria-hidden="true"></i> Withdraw History</a></li>
+                
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile_company_building }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit_company_building">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle withdraw-button" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Withdraw
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="#" id="withdraw_profit_company_building_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link_own_building }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                
+                <li><a href="{{ withdraw_history_link_own_building }}" id="withdraw_history"><i class="fa fa-building-o" aria-hidden="true"></i> Withdraw History</a></li>
+                
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile_training }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit_training">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle withdraw-button" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Withdraw
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="#" id="withdraw_profit_training_department_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link_training_department }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                
+                <li><a href="{{ withdraw_history_link_training_department }}" id="withdraw_history"><i class="fa fa-building-o" aria-hidden="true"></i> Withdraw History</a></li>
+                
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile_management }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit_management">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle withdraw-button" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Withdraw
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="#" id="withdraw_profit_management_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+            
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link_management }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                
+                <li><a href="{{ withdraw_history_link_management }}" id="withdraw_history"><i class="fa fa-building-o" aria-hidden="true"></i> Withdraw History</a></li>
+                
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="tile tile-primary">
+          <div class="tile-heading">{{ heading_title_tile_engineer }} </div>
+          <div class="tile-body"><svg xmlns="http://www.w3.org/2000/svg" height="40" width="40" viewBox="0 0 384 512"><path d="M36 32.2C18.4 30.1 2.4 42.5 .2 60S10.5 93.6 28 95.8l7.9 1c16 2 28 15.6 28 31.8V160H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H64V384c0 53 43 96 96 96h32c106 0 192-86 192-192V256c0-53-43-96-96-96H272c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c17.7 0 32 14.3 32 32v32c0 70.7-57.3 128-128 128H160c-17.7 0-32-14.3-32-32V224h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H128V128.5c0-48.4-36.1-89.3-84.1-95.3l-7.9-1z"/></svg>
+            <h2 class="pull-right" id="h2_company_profit_one_percent">{{ balance }}</h2>
+          </div>
+          <div class="tile-footer">
+            {% if one_withdraw_user_permission %}
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle withdraw-button" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Withdraw
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="#" id="withdraw_profit_one_percent_from_company"><i class="fa fa-building-o" aria-hidden="true"></i> From Company</a></li>
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+            {% endif %}
+            <div class="dropdown pull-right">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="withdraw" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              History
+              <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="withdraw">
+                <li><a href="{{ income_history_link_one_percent }}" id="income_history"><i class="fa fa-building-o" aria-hidden="true"></i> Income History</a></li>
+                
+                <li><a href="{{ withdraw_history_link_one_percent }}" id="withdraw_history"><i class="fa fa-building-o" aria-hidden="true"></i> Withdraw History</a></li>
+                
+                <li><a href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript">
+    $(document).ready(function() {
+      $.ajax({
+          url: 'index.php?route=company/company_profit/company_profit_get_update&user_token={{ user_token }}',
+          dataType: 'json',
+          beforeSend: function() {
+            $("#h2_company_profit").text("Loading...");
+          },
+          success: function(json) {
+            $("#h2_company_profit").text(json['balance']);
+          },
+          error: function (request, status, error) {
+            $("#h2_company_profit").text("0");
+            console.log(request);
+            console.log(status);
+            console.log(error);
+          }
+        }).then(function()
+          {
+            
+          }
+        );
+      });
+
+      $('#withdraw_profit_from_company').on('click', function(e) {
+        e.preventDefault();
+        
+        $('#modal-withdraw_profit_from_company').remove();
+
+        var html = '';
+        html += '<div class="modal-dialog">';
+          html += '<div class="modal-content">';
+            html += '<div class="modal-header">';
+              html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+              html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+            html += '</div>';
+            html += '<div class="modal-body">';
+              html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_from_company" class="form-horizontal">';
+                
+                html += '<div class="form-group">';
+                  html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                  html += '<div class="col-sm-10">';
+                    html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="form-group">';
+                  html += '<div class="col-sm-6 pull-left">';
+                    html += '<div class="text-left">';
+                      html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest();"><i class="fa fa-check"></i> Withdraw</button>';
+                    html += '</div>';
+                  html += '</div>';
+                  html += '<div class="col-sm-6 pull-right">';
+                    html += '<div class="text-right">';
+                      html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                    html += '</div>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</form>';
+            html += '</div>';
+          html += '</div>';
+        html += '</div>';
+        
+        $('body').prepend('<div id="modal-withdraw_profit_from_company" class="modal">' + html + '</div>');
+        
+        $('#modal-withdraw_profit_from_company').modal('show');
+      });
+
+      function FromCompanyWithdrawRequest() {
+        var form = $('#form-withdraw_profit_from_company')[0];
+        var data = new FormData(form);
+        
+        $.ajax({
+          type: "POST",
+          enctype: 'multipart/form-data',
+          url: 'index.php?route=company/company_profit/withdraw_profit_from_company&user_token={{ user_token }}',
+          data: data,
+          processData: false,
+          contentType: false,
+          cache: false,
+          timeout: 800000,
+          success: function(response) {
+            if(response['error'])
+            {
+              $('#input-withdraw_amount').next('div').remove();
+              $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+            }
+            else
+            {
+              $("#modal-withdraw_profit_from_company").modal('hide');
+              $("#h2_company_profit").text(response['New_Balance']);
+            }
+          },
+          error: function(response) {
+            //notify('Something went Wrong!', 'danger');
+          }
+        });
+      }
+    </script>
+
+    <script type="text/javascript">
+  $(document).ready(function() {
+    $.ajax({
+        url: 'index.php?route=company/company_profit_one_percent/company_profit_one_percent_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_company_profit_one_percent").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_company_profit_one_percent").text(json['balance']);
+        },
+        error: function (request, status, error) {
+          $("#h2_company_profit_one_percent").text("0");
+          console.log(request);
+          
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+
+      $.ajax({
+        url: 'index.php?route=company/company_profit_after_death_benefit/company_profit_after_death_benefit_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_company_profit_after_death_benefit").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_company_profit_after_death_benefit").text(json['balance']);
+        },
+        error: function (request, status, error) {
+          $("#h2_company_profit_after_death_benefit").text("0");
+          console.log(request);
+          
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+
+      $.ajax({
+        url: 'index.php?route=company/company_profit_social_development/company_profit_social_development_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_company_profit_social_development").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_company_profit_social_development").text(json['balance']);
+        },
+        error: function (request, status, error) {
+          $("#h2_company_profit_social_development").text("0");
+          console.log(request);
+          
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+
+      $.ajax({
+        url: 'index.php?route=company/company_profit_super_shop_development/company_profit_super_shop_development_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_company_profit_super_shop").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_company_profit_super_shop").text(json['balance']);
+        },
+        error: function (request, status, error) {
+          $("#h2_company_profit_super_shop").text("0");
+          console.log(request);
+          
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+
+      $.ajax({
+        url: 'index.php?route=company/company_profit_own_building_development/company_profit_own_building_development_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_company_profit_company_building").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_company_profit_company_building").text(json['balance']);
+        },
+        error: function (request, status, error) {
+          $("#h2_company_profit_company_building").text("0");
+          console.log(request);
+          
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+
+      $.ajax({
+        url: 'index.php?route=company/company_profit_training_department/company_profit_training_department_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_company_profit_training_department").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_company_profit_training").text(json['balance']);
+          console.log(json);
+        },
+        error: function (request, status, error) {
+          $("#h2_company_profit_training_department").text("0");
+          console.log(request);
+          
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+
+      $.ajax({
+        url: 'index.php?route=company/company_profit_management/company_profit_management_get_update&user_token={{ user_token }}',
+        dataType: 'json',
+        beforeSend: function() {
+          $("#h2_company_profit_management").text("Loading...");
+        },
+        success: function(json) {
+          $("#h2_company_profit_management").text(json['balance']);
+        },
+        error: function (request, status, error) {
+          $("#h2_company_profit_management").text("0");
+          console.log(request);
+          
+        }
+      }).then(function()
+        {
+          
+        }
+      );
+
+    });
+
+    $('#withdraw_profit_one_percent_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_profit_one_percent_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_one_percent_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest_OnePercent();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_profit_one_percent_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_profit_one_percent_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest_OnePercent() {
+      var form = $('#form-withdraw_profit_one_percent_from_company')[0];
+      var data = new FormData(form);
+      
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=company/company_profit_one_percent/withdraw_profit_one_percent_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_profit_one_percent_from_company").modal('hide');
+            $("#h2_company_profit_one_percent").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_profit_after_death_benefit_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_profit_after_death_benefit_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_after_death_benefit_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest_AfterDeathBeneift();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_profit_after_death_benefit_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_profit_after_death_benefit_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest_AfterDeathBeneift() {
+      var form = $('#form-withdraw_profit_after_death_benefit_from_company')[0];
+      var data = new FormData(form);
+      
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=company/company_profit_after_death_benefit/withdraw_profit_after_death_benefit_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_profit_after_death_benefit_from_company").modal('hide');
+            $("#h2_company_profit_after_death_benefit").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_profit_social_development_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_profit_social_development_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_social_development_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest_SocialDevelopment();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_profit_social_development_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_profit_social_development_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest_SocialDevelopment() {
+      var form = $('#form-withdraw_profit_social_development_from_company')[0];
+      var data = new FormData(form);
+      
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=company/company_profit_social_development/withdraw_profit_social_development_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_profit_social_development_from_company").modal('hide');
+            $("#h2_company_profit_social_development").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_profit_super_shop_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_profit_super_shop_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_super_shop_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest_SuperShop();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_profit_super_shop_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_profit_super_shop_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest_SuperShop() {
+      var form = $('#form-withdraw_profit_super_shop_from_company')[0];
+      var data = new FormData(form);
+      
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=company/company_profit_super_shop_development/withdraw_profit_super_shop_development_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_profit_super_shop_from_company").modal('hide');
+            $("#h2_company_profit_super_shop").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_profit_company_building_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_profit_company_building_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_company_building_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest_CompanyBuilding();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_profit_company_building_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_profit_company_building_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest_CompanyBuilding() {
+      var form = $('#form-withdraw_profit_company_building_from_company')[0];
+      var data = new FormData(form);
+      
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=company/company_profit_company_building/withdraw_profit_company_building_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_profit_company_building_from_company").modal('hide');
+            $("#h2_company_profit_company_building").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_profit_training_department_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_profit_training_department_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_training_department_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest_TrainingDepartment();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_profit_training_department_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_profit_training_department_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest_TrainingDepartment() {
+      var form = $('#form-withdraw_profit_training_department_from_company')[0];
+      var data = new FormData(form);
+      
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=company/company_profit_training_department/withdraw_profit_training_department_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_profit_training_department_from_company").modal('hide');
+            $("#h2_company_profit_training_department").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+    $('#withdraw_profit_management_from_company').on('click', function(e) {
+      e.preventDefault();
+      
+      $('#modal-withdraw_profit_management_from_company').remove();
+
+      var html = '';
+      html += '<div class="modal-dialog">';
+        html += '<div class="modal-content">';
+          html += '<div class="modal-header">';
+            html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+            html += '<h4 class="modal-title"><i class="fa fa-cog"></i> Withdraw From Company</h4>';
+          html += '</div>';
+          html += '<div class="modal-body">';
+            html += '<form action="#" method="post" enctype="multipart/form-data" id="form-withdraw_profit_management_from_company" class="form-horizontal">';
+              
+              html += '<div class="form-group">';
+                html += '<label class="col-sm-2 control-label">Withdraw Amount</label>';
+                html += '<div class="col-sm-10">';
+                  html += '<input type="text" name="withdraw_amount" class="form-control" placeholder="Withdraw Amount" id="input-withdraw_amount"/>';
+                html += '</div>';
+              html += '</div>';
+              html += '<div class="form-group">';
+                html += '<div class="col-sm-6 pull-left">';
+                  html += '<div class="text-left">';
+                    html += '<button type="button" class="btn btn-success" onclick="FromCompanyWithdrawRequest_Management();"><i class="fa fa-check"></i> Withdraw</button>';
+                  html += '</div>';
+                html += '</div>';
+                html += '<div class="col-sm-6 pull-right">';
+                  html += '<div class="text-right">';
+                    html += '<span class="button btn btn-danger" data-dismiss="modal" aria-label="Close"><i class="fa fa-reply"></i> Cancel</span>';
+                  html += '</div>';
+                html += '</div>';
+              html += '</div>';
+            html += '</form>';
+          html += '</div>';
+        html += '</div>';
+      html += '</div>';
+			
+			$('body').prepend('<div id="modal-withdraw_profit_management_from_company" class="modal">' + html + '</div>');
+			
+			$('#modal-withdraw_profit_management_from_company').modal('show');
+    });
+
+    function FromCompanyWithdrawRequest_Management() {
+      var form = $('#form-withdraw_profit_management_from_company')[0];
+      var data = new FormData(form);
+      
+      $.ajax({
+        type: "POST",
+        enctype: 'multipart/form-data',
+        url: 'index.php?route=company/company_profit_management/withdraw_profit_management_from_company&user_token={{ user_token }}',
+        data: data,
+        processData: false,
+        contentType: false,
+        cache: false,
+        timeout: 800000,
+        success: function(response) {
+          if(response['error'])
+          {
+            $('#input-withdraw_amount').next('div').remove();
+            $("#input-withdraw_amount").after('<div class="alert alert-danger alert-dismissible" style="margin-top: 5px;"><button type="button" class="close pull-right" data-dismiss="alert">&times;</button><i class="fa fa-exclamation-circle">'+response['error']+'</div>');
+          }
+          else
+          {
+            $("#modal-withdraw_profit_management_from_company").modal('hide');
+            $("#h2_company_profit_management").text(response['New_Balance']);
+          }
+        },
+        error: function(response) {
+          //notify('Something went Wrong!', 'danger');
+        }
+      });
+    }
+
+  </script>
+  <script type="text/javascript">
+    $(document).ready(function () {
+      $('.dropdown').on('show.bs.dropdown', function () {
+        var $menu = $(this).find('.dropdown-menu');
+        $('body').append($menu.detach());
+        var offset = $(this).find('.dropdown-toggle').offset();
+        $menu.css({
+          'display': 'block',
+          'position': 'absolute',
+          'top': offset.top + $(this).find('.dropdown-toggle').outerHeight(),
+          'left': offset.left,
+          'z-index': 999999
+        });
+      });
+
+      $('.dropdown').on('hide.bs.dropdown', function () {
+        var $menu = $('body').find('.dropdown-menu:visible');
+        $(this).append($menu.detach());
+        $menu.hide();
+      });
+    });
+  </script>
+</div>
+{{ footer }}

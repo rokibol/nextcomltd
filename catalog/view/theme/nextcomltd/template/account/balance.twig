@@ -1,0 +1,341 @@
+{{ header }}
+<div class="container">
+  <div class="data-table-container">
+      <div class="table-header">
+          <h3>Income Items</h3>
+      </div>
+      
+      <table class="data-table">
+          <thead>
+              <tr>
+                  <th>Item Name</th>
+                  <th>Amount</th>
+                  
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>
+                    <div class="customer-cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Team Income</div>
+                        </div>
+                    </div>
+                  </td>
+                  <td>{{ generation_earning_total }}</td>
+              </tr>
+              <tr>
+                  <td>
+                    <div class="customer-cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Community Income</div>
+                        </div>
+                    </div>
+                  </td>
+                  <td>{{ club_income }}</td>
+              </tr>
+              <tr>
+                  <td>
+                    <div class="customer-cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Community Bonus</div>
+                        </div>
+                    </div>
+                  </td>
+                  <td>{{ withdrawable_club_bonus }}</td>
+              </tr>
+              <tr>
+                  <td>
+                    <div class="customer-cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Royalty</div>
+                        </div>
+                    </div>
+                  </td>
+                  <td>{{ royalty_income }}</td>
+              </tr>
+              <tr>
+                  <td>
+                    <div class="customer-cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Referral</div>
+                        </div>
+                    </div>
+                  </td>
+                  <td>{{ referral_income }}</td>
+              </tr>
+              
+          </tbody>
+      </table>
+  </div>
+
+  <div class="data-table-container" id="mobile_withdraw_history_container">
+      
+    <div class="status-row">
+        <div class="customer-id">
+            <h3>Mobile Withdraw History</h3>
+        </div>
+        <button class="copy-btn" id="withdraw_mobile_history_button">
+            <i class="fa fa-refresh"></i>
+        </button>
+    </div>
+          
+  </div>
+
+  <div class="data-table-container" id="agent_withdraw_history_container">
+    <div class="status-row">
+        <div class="customer-id">
+            <h3>Agent Withdraw History</h3>
+        </div>
+        <button class="copy-btn" id="withdraw_agent_history_button">
+            <i class="fa fa-refresh"></i>
+        </button>
+    </div>
+  </div>
+
+  <div class="data-table-container">
+      <div class="table-header">
+          <h3>Balance</h3>
+      </div>
+      
+      <table class="data-table">
+          <thead>
+              <tr>
+                  <th>Balance Item</th>
+                  <th>Amount</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Total Income</td>
+                  <td>{{ total_income }}</td>
+              </tr>
+              <tr>
+                  <td>Total Withdraw</td>
+                  <td>{{ total_withdrawed }}</td>
+              </tr>
+              <tr>
+                  <td>Balance</td>
+                  <td>{{ balance }}</td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+  <div class="dropdowns-container">
+    <div class="dropdown-card">
+      <h3 class="card-title"><i class="fas fa-paint-brush"></i>Withdraw</h3>
+      
+      <div class="dropdown dropdown-primary">
+        <div class="dropdown-toggle" id="select">
+            <span>--Please Select--</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="dropdown-menu" id="mobile_banking">
+            <div class="dropdown-item" data-value="mobile">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Mobile Banking</span>
+            </div>
+        
+            <div class="dropdown-item" data-value="agent">
+                <i class="far fa-building"></i>
+                <span>From Agent</span>
+            </div>
+        </div>
+      </div>
+  </div>
+  </div>
+
+</div>
+<script>
+  // Dropdown functionality
+  document.addEventListener('DOMContentLoaded', function() {
+      // Get all dropdown toggles
+      const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+      
+      // Add click event to each toggle
+      dropdownToggles.forEach(toggle => {
+          toggle.addEventListener('click', function() {
+              const menu = this.nextElementSibling;
+              const isOpen = menu.classList.contains('show');
+              
+              // Close all open dropdowns first
+              document.querySelectorAll('.dropdown-menu.show').forEach(openMenu => {
+                  if (openMenu !== menu) {
+                      openMenu.classList.remove('show');
+                  }
+              });
+              
+              // Toggle the current dropdown
+              if (!isOpen) {
+                  menu.classList.add('show');
+              } else {
+                  menu.classList.remove('show');
+              }
+          });
+      });
+      
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function(event) {
+          if (!event.target.matches('.dropdown-toggle') && !event.target.closest('.dropdown-toggle')) {
+              document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+                  menu.classList.remove('show');
+              });
+          }
+      });
+      
+      // Handle dropdown item selection
+      const dropdownItems = document.querySelectorAll('.dropdown-item');
+      dropdownItems.forEach(item => {
+          item.addEventListener('click', function() {
+              const value = this.getAttribute('data-value');
+              const text = this.textContent;
+              const dropdown = this.closest('.dropdown');
+              const toggle = dropdown.querySelector('.dropdown-toggle');
+              
+              // Update toggle text
+              toggle.querySelector('span').textContent = text;
+              
+              // Update selection display if exists
+              const selectionDisplay = dropdown.parentElement.querySelector('.selection-display');
+              if (selectionDisplay) {
+                  const selectionValue = selectionDisplay.querySelector('.selection-value');
+                  selectionValue.textContent = text + ' (Value: ' + value + ')';
+              }
+              
+              // Close the menu
+              this.closest('.dropdown-menu').classList.remove('show');
+              
+              // You can add your custom logic here based on the selected value
+              console.log('Selected:', value, text);
+          });
+      });
+      
+      // Prevent dropdown from closing when clicking inside menu
+      document.querySelectorAll('.dropdown-menu').forEach(menu => {
+          menu.addEventListener('click', function(event) {
+              event.stopPropagation();
+          });
+      });
+  });
+
+  $(document).ready(function () {
+    $(document).on("click", '#withdraw_mobile_history_button', function (e) {
+      e.preventDefault();
+
+      $.ajax({
+        url: 'index.php?route=account/balance/withdraw_mobile_banking_history',
+        type: 'get',
+        dataType: 'json',
+        beforeSend: function() {
+          
+        },
+        success: function(json) {
+          $('#mobile_withdraw_history tbody').empty();
+          $('#mobile_withdraw_history_container').find('#mobile_withdraw_history').remove();
+
+          var withdraw_table = '';
+          withdraw_table += '<table class="data-table" id="mobile_withdraw_history">';
+              withdraw_table += '<thead>';
+                  withdraw_table += '<tr>';
+                      withdraw_table += '<th>Withdraw Date</th>';
+                      withdraw_table += '<th>Mobile Number</th>';
+                      withdraw_table += '<th>Amount</th>';
+                      withdraw_table += '<th>Withdrawable</th>';
+                      withdraw_table += '<th>Status</th>';
+                  withdraw_table += '</tr>';
+              withdraw_table += '</thead>';
+              withdraw_table += '<tbody>';
+                  
+              withdraw_table += '</tbody>';
+          withdraw_table += '</table>';
+
+          $('#mobile_withdraw_history_container').append(withdraw_table);
+          $.each(json, function(index, value) {
+            var status = '';
+            if(value['is_approved'] == 0) {
+              status = 'Waiting';
+            } else if(value['is_approved'] == 1) {
+              status = 'Paid';
+            } else if(value['is_approved'] == 2) {
+              status = 'Denied';
+            }
+            var withdraw_record = '';
+            
+              withdraw_record += '<tr>';
+                withdraw_record += '<td>'+value['created_date']+'</td>';
+                withdraw_record += '<td>'+value['method_number']+'</td>';
+                withdraw_record += '<td>'+value['withdraw_amount']+'</td>';
+                withdraw_record += '<td>'+value['withdrawable']+'</td>';
+                withdraw_record += '<td>'+status+'</td>';
+              withdraw_record += '</tr>';
+            
+            $('#mobile_withdraw_history tbody').append(withdraw_record);
+          });
+    
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+      });
+    });
+
+    $(document).on("click", '#withdraw_agent_history_button', function (e) {
+      e.preventDefault();
+      $.ajax({
+        url: 'index.php?route=account/balance/withdraw_agent_history',
+        type: 'get',
+        dataType: 'json',
+        beforeSend: function() {
+          
+        },
+        success: function(json) {
+          $('#agent_withdraw_history tbody').empty();
+          $('#agent_withdraw_history_container').find('#agent_withdraw_history').remove();
+
+          var withdraw_table = '';
+          withdraw_table += '<table class="data-table" id="agent_withdraw_history">';
+              withdraw_table += '<thead>';
+                  withdraw_table += '<tr>';
+                      withdraw_table += '<th>Withdraw Date</th>';
+                      withdraw_table += '<th>Amount</th>';
+                      withdraw_table += '<th>Withdrawable</th>';
+                      withdraw_table += '<th>Status</th>';
+                  withdraw_table += '</tr>';
+              withdraw_table += '</thead>';
+              withdraw_table += '<tbody>';
+                  
+              withdraw_table += '</tbody>';
+          withdraw_table += '</table>';
+
+          $('#agent_withdraw_history_container').append(withdraw_table);
+          
+          $.each(json, function(index, value) {
+            var status = '';
+            if(value['is_approved'] == 0) {
+              status = 'Waiting';
+            } else if(value['is_approved'] == 1) {
+              status = 'Paid';
+            } else if(value['is_approved'] == 2) {
+              status = 'Denied';
+            }
+            var withdraw_record = '';
+            
+              withdraw_record += '<tr>';
+                withdraw_record += '<td>'+value['created_date']+'</td>';
+                withdraw_record += '<td>'+value['withdraw_amount']+'</td>';
+                withdraw_record += '<td>'+value['withdrawable']+'</td>';
+                withdraw_record += '<td>'+status+'</td>';
+              withdraw_record += '</tr>';
+            
+            $('#agent_withdraw_history tbody').append(withdraw_record);
+          });
+    
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+      });
+    });
+  });
+</script>
+{{ footer }}

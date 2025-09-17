@@ -1,0 +1,106 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          <div class="form-group">
+            <input type="hidden" name="company_branch_id" value="{{ company_branch_id }}"/>
+            <label class="col-sm-2 control-label" for="input-shop_keeper_id">{{ entry_shop_name }}</label>
+            <div class="col-sm-10">
+              <select class="company-shopkeeper-select2 form-control" name="shop_keeper_id">
+                <option value="0">[Please Select]</option>
+              {% for shop_keeper in shop_keepers %}
+                <option value="{{ shop_keeper.shop_keeper_id }}">{{ shop_keeper.shop_name }}</option>
+              {% endfor %}
+              </select>
+              {% if error_shop_name %}
+              <div class="text-danger">{{ error_shop_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_received_amount }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="received_amount" value="{{ received_amount }}" placeholder="{{ entry_received_amount }}" class="form-control" />
+              {% if error_received_amount %}
+                <div class="text-danger">{{ error_received_amount }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-received_date">{{ entry_received_date }}</label>
+            <div class="col-sm-3">
+              <div class="input-group date">
+                <input type="text" name="received_date" value="{{ received_date }}" placeholder="{{ entry_received_date }}" data-date-format="YYYY-MM-DD" id="input-received_date" class="form-control"/> <span class="input-group-btn">
+                <button class="btn btn-default" type="button"><i class="fa fa-calendar"></i></button>
+                </span></div>
+              {% if error_received_date %}
+                <div class="text-danger">{{ error_received_date }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-receive_method_id">{{ entry_receive_method }}</label>
+            <div class="col-sm-10">
+              <select class="branch-receive_method-select2 form-control" name="receive_method_id">
+                <option value="0">[Please Select]</option>
+              {% for receive_method in receive_methods %}
+                <option value="{{ receive_method.receive_method_id }}">{{ receive_method.receive_method_name }}</option>
+              {% endfor %}
+              </select>
+              {% if error_receive_method %}
+              <div class="text-danger">{{ error_receive_method }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+      $(document).ready(function() {
+          $('.company-shopkeeper-select2').select2(
+            {
+              placeholder: 'Select an option'
+            }
+          );
+          $('.branch-receive_method-select2').select2(
+            {
+              placeholder: 'Select an option'
+            }
+          );
+      });
+      
+      function getParameterByName(name, url = window.location.href) {
+          name = name.replace(/[\[\]]/g, '\\$&');
+          var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+              results = regex.exec(url);
+          if (!results) return null;
+          if (!results[2]) return '';
+          return decodeURIComponent(results[2].replace(/\+/g, ' '));
+      }
+
+      $('.date').datetimepicker({
+        language: '{{ datepicker }}',
+        pickTime: false
+      });
+//--></script>
+</div>
+{{ footer }}

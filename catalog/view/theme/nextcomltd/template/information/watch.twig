@@ -1,0 +1,42 @@
+{{ header }}
+<div id="information-contact" class="container">
+  {% if not mobile_session %}
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    
+    {% set class = 'col-sm-12' %}
+
+    <div id="content" class="{{ class }}">{{ content_top }}
+      {% for watch in watches %}
+      <div class="col-md-4 col-sm-1 col-lg-4">
+        <iframe src="{{ watch.youtubelink }}" class="video_link_frame" style="height:200px;width:100%;border:none;overflow:hidden;">
+        </iframe>
+      </div>
+      {% endfor %}
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script type="text/javascript"><!--
+  $(document).ready( function() {
+    
+    var frames = document.getElementsByClassName("video_link_frame");
+    var regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\??v?=?))([^#\&\?]*).*/;
+    
+    for(var i = 0; i < frames.length; i++) {
+      var iframe = frames[i];
+      var match = iframe.src.match(regExp);
+      var youtube_id = (match&&match[7].length==11)? match[7] : '';
+
+      if (!iframe.hasBeenSet) {
+        iframe.src = "https://youtube.com/embed/" + youtube_id + "?controls=1";
+        iframe.hasBeenSet = true;
+      }
+    }
+  });
+//--></script>
+{{ footer }}

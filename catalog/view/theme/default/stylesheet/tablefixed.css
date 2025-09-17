@@ -1,0 +1,14 @@
+.table-wrapper {
+    max-height: 300px;
+    min-height: 250px;
+    overflow: auto;
+    display:inline-block;
+    width: 100%;
+  }
+  .table-data {
+    background: #F3F5F6;
+  }
+  .balance-row {
+    background-color: #025D6F;
+    color: white;
+  }

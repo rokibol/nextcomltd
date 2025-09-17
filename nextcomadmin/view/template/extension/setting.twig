@@ -1,0 +1,592 @@
+{{ header }}{{ column_left }}
+<div id="content">
+	<div class="page-header">
+		<div class="container-fluid">
+			<div class="pull-right">
+				<button type="submit" form="form-setting" data-toggle="tooltip" title="{{ button_stay }}" class="btn btn-primary"><i class="fa fa-save"></i> {{ button_stay }}</button>
+				<button type="button" class="btn btn-info btn-lg" data-toggle="modal" data-target="#myModal">Shortcodes</button>
+			</div>
+			<h1>{{ heading_title }}</h1>
+			<ul class="breadcrumb">
+				{% for breadcrumb in breadcrumbs %}
+					<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+				{% endfor %}
+			</ul>
+		</div>
+	</div>
+	<div class="container-fluid">
+		{% if error_warning %}
+		<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+			<button type="button" class="close" data-dismiss="alert">&times;</button>
+		</div>
+		{% endif %}
+		<div class="panel panel-default">
+			<div class="panel-heading">
+				<h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+			</div>
+			<div class="panel-body">
+			{% if error_keynotfound %}
+				<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> {{ error_keynotfound }}
+				  <button type="button" class="close" data-dismiss="alert">&times;</button>
+				</div>
+			{% endif %} 
+			<div class="loadlicensekey"></div>	
+				<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-setting" class="form-horizontal">
+					<ul class="nav nav-tabs">
+						<li class="active"><a href="#tab-sms" data-toggle="tab">{{ tab_setting }}</a></li>
+						<li><a href="#tab-customer_registration" data-toggle="tab">{{ tab_customer_registrtion }}</a></li>
+						<li><a href="#tab-shopper_registration" data-toggle="tab">{{ tab_shopper_registrtion }}</a></li>
+						<li><a href="#tab-loginwithotp" data-toggle="tab">{{ tab_loginwithotp }}</a></li>
+						<li><a href="#tab-withdrawotp" data-toggle="tab">{{ tab_withdrawotp }}</a></li>
+						<li><a href="#tab-welcome_msg" data-toggle="tab">{{ tab_welcome_msg }}</a></li>
+						<li><a href="#tab-reset_password" data-toggle="tab">{{ tab_reset_password }}</a></li>
+					</ul>
+					<div class="tab-content">
+						<div class="tab-pane active" id="tab-sms">
+							<fieldset>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-ssl">{{ entry_method }}</label>
+								<div class="col-sm-10">
+									<input type="text" name="beetc_sms_method" value="POST" class="form-control"/>
+								</div>
+							</div>
+				  
+							<div id="dataget">
+								<div class="form-group">
+									<label class="col-sm-2 control-label" for="input-beetc_sms_url">{{ entry_url }}</label>
+									<div class="col-sm-10">
+										<input type="text" name="beetc_sms_url" value="{{ beetc_sms_url }}" placeholder="{{ entry_url }}" id="input-beetc_sms_url" class="form-control" enabled="false"/>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-sm-2 control-label" for="input-beetc_sms_key">{{ entry_key }}</label>
+									<div class="col-sm-10">
+									   <input type="text" name="beetc_sms_key" value="{{ beetc_sms_key }}" placeholder="{{ entry_key }}" id="input-beetc_sms_key" class="form-control" />
+									</div>
+								</div>
+					
+								<div class="form-group">
+									<label class="col-sm-2 control-label" for="input-beetc_sms_secretkey">{{ entry_secretkey }}</label>
+									<div class="col-sm-10">
+									   <input type="text" name="beetc_sms_secretkey" value="{{ beetc_sms_secretkey }}" placeholder="{{ entry_secretkey }}" id="input-beetc_sms_secretkey" class="form-control" />
+									</div>
+								</div>
+							</div>
+							
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_resendtime"><span data-toggle="tooltip" title="" data-original-title="{{ help_resendtime }}">{{ entry_resendtimer }}</span></label>
+								<div class="col-sm-10">
+								   <input type="text" name="beetc_sms_resendtime" value="{{ beetc_sms_resendtime }}" placeholder="{{ entry_resendtimer }}" id="input-beetc_sms_resendtime" class="form-control" />
+								</div>
+							</div> 
+							
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-debug">{{ entry_debug }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_debug" id="input-debug" class="form-control">
+										{% if beetc_sms_debug %}
+										<option value="1" selected="selected">{{ text_yes }}</option>
+										<option value="0">{{ text_no }}</option>
+										{% else %}
+										<option value="1">{{ text_yes }}</option>
+										<option value="0" selected="selected">{{ text_no }}</option>
+										{% endif %}
+									</select>
+								</div>
+							</div>
+				  
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-ssl">{{ entry_ssl }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_ssl" id="input-status" class="form-control">
+									{% if beetc_sms_ssl %}
+									<option value="1" selected="selected">{{ text_yes }}</option>
+									<option value="0">{{ text_no }}</option>
+									{% else %}
+									<option value="1">{{ text_yes }}</option>
+									<option value="0" selected="selected">{{ text_no }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+               
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_status" id="input-status" class="form-control">
+									{% if beetc_sms_status %}
+									<option value="1" selected="selected">{{ text_enabled }}</option>
+									<option value="0">{{ text_disabled }}</option>
+									{% else %}
+									<option value="1">{{ text_enabled }}</option>
+									<option value="0" selected="selected">{{ text_disabled }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_cost"><span data-toggle="tooltip" title="" data-original-title="{{ help_sms_cost }}">{{ entry_sms_cost }}</span></label>
+								<div class="col-sm-10">
+								   <input type="text" name="beetc_sms_cost" value="{{ beetc_sms_cost }}" placeholder="{{ entry_sms_cost }}" id="input-beetc_sms_cost" class="form-control" />
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_otp_max_count"><span data-toggle="tooltip" title="" data-original-title="{{ help_otp_max_count }}">{{ entry_otp_max_count }}</span></label>
+								<div class="col-sm-10">
+								   <input type="text" name="beetc_sms_otp_max_count" value="{{ beetc_sms_otp_max_count }}" placeholder="{{ entry_otp_max_count }}" id="input-beetc_sms_otp_max_count" class="form-control" />
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_otp_max_count_time_limit"><span data-toggle="tooltip" title="" data-original-title="{{ help_otp_max_count_time_limit }}">{{ entry_otp_max_count_time_limit }}</span></label>
+								<div class="col-sm-10">
+								   <input type="text" name="beetc_sms_otp_max_count_time_limit" value="{{ beetc_sms_otp_max_count_time_limit }}" placeholder="{{ entry_otp_max_count_time_limit }}" id="input-beetc_sms_otp_max_count_time_limit" class="form-control" />
+								</div>
+							</div>
+
+							</fieldset>
+						</div>
+						
+						<div class="tab-pane" id="tab-customer_registration">
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-registration-status">{{ entry_registration_status }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_registration_status" id="input-registration_status" class="form-control">
+									{% if beetc_sms_registration_status %}
+									<option value="1" selected="selected">{{ text_enabled }}</option>
+									<option value="0">{{ text_disabled }}</option>
+									{% else %}
+									<option value="1">{{ text_enabled }}</option>
+									<option value="0" selected="selected">{{ text_disabled }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_registrtion_otp_message">{{ entry_registrtion_otp_message }}</label>
+								<div class="col-sm-10">
+									<input type="text" name="beetc_sms_registrtion_otp_message" value="{{ beetc_sms_registrtion_otp_message }}" placeholder="{{ entry_registrtion_otp_message }}" id="input-entry_registrtion_otp_message" class="form-control" />
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_registrtion_approval">{{ entry_registrtion }}</label>
+								<div class="col-sm-10">
+									<textarea name="beetc_sms_registrtion_approval" rows="5" placeholder="Registrtion Message" id="input-beetc_sms_registrtion_approval" class="form-control">{{ beetc_sms_registrtion_approval }}</textarea>
+								</div>
+							</div> 
+				
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_registrtion_disapproval">{{ entry_registrtiondis }}</label>
+								<div class="col-sm-10">
+									<textarea name="beetc_sms_registrtion_disapproval" rows="5" placeholder="Registrtion Message" id="input-beetc_sms_registrtion_disapproval" class="form-control">{{ beetc_sms_registrtion_disapproval }}</textarea>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_reg_button_otpverify">{{ entry_reg_btnverify }}</label>
+								<div class="col-sm-10">
+									<div class="input-group">
+										<input name="beetc_sms_reg_button_otpverify" id="input-beetc_sms_reg_button_otpverify" placeholder="{{ entry_reg_btnverify }}" value="{{ beetc_sms_reg_button_otpverify }}" class="form-control"/>
+									</div>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_reg_button_resend">{{ entry_reg_btn_resend }}</label>
+								<div class="col-sm-10">
+									<div class="input-group">
+										<input name="beetc_sms_reg_button_resend" id="input-beetc_sms_reg_button_resend" placeholder="{{ entry_reg_btn_resend }}" value="{{ beetc_sms_reg_button_resend }}" class="form-control"/>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="tab-pane" id="tab-shopper_registration">
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-shopper-registration-status">{{ entry_shopper_registration_status }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_shopper_registration_status" id="input-shopper_registration_status" class="form-control">
+									{% if beetc_sms_shopper_registration_status %}
+									<option value="1" selected="selected">{{ text_enabled }}</option>
+									<option value="0">{{ text_disabled }}</option>
+									{% else %}
+									<option value="1">{{ text_enabled }}</option>
+									<option value="0" selected="selected">{{ text_disabled }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_shopper_registrtion_otp_message">{{ entry_shopper_registrtion_otp_message }}</label>
+								<div class="col-sm-10">
+									<input type="text" name="beetc_sms_shopper_registrtion_otp_message" value="{{ beetc_sms_shopper_registrtion_otp_message }}" placeholder="{{ entry_shopper_registrtion_otp_message }}" id="input-entry_shopper_registrtion_otp_message" class="form-control" />
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_shopper_registrtion_approval">{{ entry_shopper_registrtion }}</label>
+								<div class="col-sm-10">
+									<textarea name="beetc_sms_shopper_registrtion_approval" rows="5" placeholder="Shopper Registrtion Message" id="input-beetc_sms_registrtion_approval" class="form-control">{{ beetc_sms_shopper_registrtion_approval }}</textarea>
+								</div>
+							</div> 
+				
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_shopper_registrtion_disapproval">{{ entry_shopper_registrtion_disapproval }}</label>
+								<div class="col-sm-10">
+									<textarea name="beetc_sms_shopper_registrtion_disapproval" rows="5" placeholder="Shopper Registrtion Message" id="input-beetc_sms_registrtion_disapproval" class="form-control">{{ beetc_sms_shopper_registrtion_disapproval }}</textarea>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_shopper_reg_button_otpverify">{{ entry_shopper_reg_btnverify }}</label>
+								<div class="col-sm-10">
+									<div class="input-group">
+										<input name="beetc_sms_shopper_reg_button_otpverify" id="input-beetc_sms_shopper_reg_button_otpverify" placeholder="{{ entry_reg_btnverify }}" value="{{ beetc_sms_shopper_reg_button_otpverify }}" class="form-control"/>
+									</div>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_shopper_reg_button_resend">{{ entry_shopper_reg_btn_resend }}</label>
+								<div class="col-sm-10">
+									<div class="input-group">
+										<input name="beetc_sms_shopper_reg_button_resend" id="input-beetc_shopper_sms_reg_button_resend" placeholder="{{ entry_reg_btn_resend }}" value="{{ beetc_sms_shopper_reg_button_resend }}" class="form-control"/>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="tab-pane" id="tab-loginwithotp">  
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_loginbtnstatus">{{ entry_loginbtnstatus }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_loginbtnstatus" id="input-beetc_sms_loginbtnstatus" class="form-control">
+									{% if beetc_sms_loginbtnstatus %}
+									<option value="1" selected="selected">{{ text_enabled }}</option>
+									<option value="0">{{ text_disabled }}</option>
+									{% else %}
+									<option value="1">{{ text_enabled }}</option>
+									<option value="0" selected="selected">{{ text_disabled }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_otpmsg">{{ entry_otpmsg }}</label>
+								<div class="col-sm-10">
+									<textarea name="beetc_sms_loginotpmsg" rows="5" placeholder="{{ entry_adminaffiliate }}" id="input-beetc_sms_otpmsg" class="form-control">{{ beetc_sms_loginotpmsg }}</textarea>
+								</div>
+								
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_loginbtntext">{{ entry_btntext }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][loginbtntext]" placeholder="{{ entry_btntext }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].loginbtntext }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_logintitle">{{ entry_title }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][logintitle]" placeholder="{{ entry_title }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].logintitle }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_label">{{ entry_label }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][label]" placeholder="{{ entry_label }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].label }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_label">{{ entry_label2 }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][label2]" placeholder="{{ entry_label2 }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].label2 }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_errormsg">{{ entry_errormsg }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][errormsg]" placeholder="{{ entry_errormsg }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].errormsg }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_errormsg">{{ entry_errornotmatchmsg }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][errornotmatch]" placeholder="{{ entry_errornotmatchmsg }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].errornotmatch }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_invalidotperrormsg">{{ entry_invalidotp }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][invalidotperrormsg]" placeholder="{{ entry_invalidotp }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].invalidotperrormsg }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_submitbtntext">{{ entry_submitbtn }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][submitbtntext]" placeholder="{{ entry_submitbtn }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].submitbtntext }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_resendotp">{{ entry_resend }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][resendotp]" placeholder="{{ entry_resend }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].resendotp }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_success">{{ entry_success }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_loginotp[{{ language.language_id }}][successmsg]" placeholder="{{ entry_success }}" value="{{ beetc_sms_loginotp[language.language_id] ? beetc_sms_loginotp[language.language_id].successmsg }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+						</div>
+						<div class="tab-pane" id="tab-withdrawotp">  
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_withdrawstatus">{{ entry_withdrawstatus }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_withdrawstatus" id="input-beetc_sms_withdrawstatus" class="form-control">
+									{% if beetc_sms_withdrawstatus %}
+									<option value="1" selected="selected">{{ text_enabled }}</option>
+									<option value="0">{{ text_disabled }}</option>
+									{% else %}
+									<option value="1">{{ text_enabled }}</option>
+									<option value="0" selected="selected">{{ text_disabled }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_otp_withdraw_msg">{{ entry_otpmsg }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									
+										<input name="beetc_sms_otp_withdraw_msg[{{ language.language_id }}][otp_msg]" placeholder="{{ entry_otpmsg }}" id="input-beetc_sms_otp_withdraw_msg" class="form-control" value="{{ beetc_sms_otp_withdraw_msg[language.language_id] ? beetc_sms_otp_withdraw_msg[language.language_id].otp_msg }}" />
+									
+									{% endfor %}
+								</div>
+								
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_otp_withdraw_msg">{{ entry_error_withdraw_msg }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_otp_withdraw_msg[{{ language.language_id }}][errormsg]" placeholder="{{ entry_errormsg }}" value="{{ beetc_sms_otp_withdraw_msg[language.language_id] ? beetc_sms_otp_withdraw_msg[language.language_id].errormsg }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_otp_withdraw_msg">{{ entry_invalidotp }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_otp_withdraw_msg[{{ language.language_id }}][invalidotperrormsg]" placeholder="{{ entry_invalidotp }}" value="{{ beetc_sms_otp_withdraw_msg[language.language_id] ? beetc_sms_otp_withdraw_msg[language.language_id].invalidotperrormsg }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_resend_withdraw_otp">{{ entry_resend }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_otp_withdraw_msg[{{ language.language_id }}][resendotp]" placeholder="{{ entry_resend }}" value="{{ beetc_sms_otp_withdraw_msg[language.language_id] ? beetc_sms_otp_withdraw_msg[language.language_id].resendotp }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_otp_withdraw_msg">{{ entry_success }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+									<div class="input-group">
+										<input name="beetc_sms_otp_withdraw_msg[{{ language.language_id }}][successmsg]" placeholder="{{ entry_success }}" value="{{ beetc_sms_otp_withdraw_msg[language.language_id] ? beetc_sms_otp_withdraw_msg[language.language_id].successmsg }}" class="form-control"/>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+						</div>
+
+						<div class="tab-pane" id="tab-welcome_msg">
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_welcome_msg_status">{{ entry_beetc_sms_welcome_msg_status }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_welcome_msg_status" id="input-beetc_sms_welcome_msg_status" class="form-control">
+									{% if beetc_sms_welcome_msg_status %}
+									<option value="1" selected="selected">{{ text_enabled }}</option>
+									<option value="0">{{ text_disabled }}</option>
+									{% else %}
+									<option value="1">{{ text_enabled }}</option>
+									<option value="0" selected="selected">{{ text_disabled }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_welcome_msg">{{ entry_beetc_sms_welcome_msg }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+										<input name="beetc_sms_welcome_msg[{{ language.language_id }}][otp_msg]" placeholder="{{ entry_beetc_sms_welcome_msg }}" id="input-beetc_sms_welcome_msg" class="form-control" value="{{ beetc_sms_welcome_msg[language.language_id] ? beetc_sms_welcome_msg[language.language_id].otp_msg }}" />
+									{% endfor %}
+								</div>
+							</div>
+						</div>
+
+						<div class="tab-pane" id="tab-reset_password">
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_reset_password_status">{{ entry_beetc_sms_reset_password_status }}</label>
+								<div class="col-sm-10">
+									<select name="beetc_sms_reset_password_status" id="input-beetc_sms_reset_password_status" class="form-control">
+									{% if beetc_sms_reset_password_status %}
+									<option value="1" selected="selected">{{ text_enabled }}</option>
+									<option value="0">{{ text_disabled }}</option>
+									{% else %}
+									<option value="1">{{ text_enabled }}</option>
+									<option value="0" selected="selected">{{ text_disabled }}</option>
+									{% endif %}
+									</select>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-2 control-label" for="input-beetc_sms_reset_password_msg">{{ entry_beetc_sms_reset_password_msg }}</label>
+								<div class="col-sm-10">
+									{% for language in languages %}
+										<input name="beetc_sms_reset_password_msg[{{ language.language_id }}][otp_msg]" placeholder="{{ entry_beetc_sms_reset_password_msg }}" id="input-beetc_sms_reset_password_msg" class="form-control" value="{{ beetc_sms_reset_password_msg[language.language_id] ? beetc_sms_reset_password_msg[language.language_id].otp_msg }}" />
+									{% endfor %}
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+{{ footer }}
+
+<script type="text/javascript"><!--
+  /*$('select[name=\'beetc_sms_method\']').on('change', function() {
+    if (this.value == '1') {
+      $('#datapost').show();
+      $('#dataget').hide();
+    } else if(this.value == '0'){
+      $('#datapost').hide();
+      $('#dataget').show();
+    }
+  });
+
+  $('select[name=\'beetc_sms_method\']').trigger('change');*/
+</script>
+<script type="text/javascript" src="view/javascript/summernote/summernote.js"></script>
+<link href="view/javascript/summernote/summernote.css" rel="stylesheet" />
+<script type="text/javascript" src="view/javascript/summernote/summernote-image-attributes.js"></script> 
+<script type="text/javascript" src="view/javascript/summernote/opencart.js"></script> 
+
+<div id="myModal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header"><button type="button" class="close" data-dismiss="modal">&times;</button><h3>Shortcodes</h3></div>
+			<div class="modal-body">
+				<b>Format:-</b></br>
+				{message}</br>
+				{mobiledno}</br>
+			</div>
+			<div class="modal-body">
+				<b>SMS Registration Tab:-</b></br>
+				{customername}</br>
+				{email}</br>
+				{company}</br>
+				{address_1}</br>
+				{city}</br>
+			</div>
+			<div class="modal-body">
+				<b>Order Status Tab:-</b></br>
+				{customername}</br>
+				{order_id}</br>
+				{order_status}</br>
+				{order_amount}</br>
+			</div>
+			<div class="modal-body">
+				<b>Affiliate Tab:-</b></br>
+				{customername}</br>
+				{email} </br>
+			</div>
+			<div class="modal-body">
+				<b>Product</b></br>
+				{products} = Product information  | product name (select:red) * qty</br>
+			</div>
+			<div class="modal-body">
+				<b>Admin Notify Tab:-</b></br>
+			</div>
+			<div class="modal-body">
+				<b>Registration Forgotten Password:-</b></br>
+				{customername}</br>
+				{link}</br>
+				{email}</br>
+			</div>
+			<div class="modal-body">
+				<b>Affiliate Forgotten Password:-</b></br>
+				{customername}</br>
+				{password}</br>
+				{email}</br>
+			</div>
+		</div>
+	</div>
+</div>

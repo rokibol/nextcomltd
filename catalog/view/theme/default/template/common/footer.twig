@@ -1,0 +1,97 @@
+  {% if logged %}
+  <nav id="bottom">
+    <div class="container">{{ currency }}
+      {{ language }}
+      <div id="top-links" class="nav pull-right">
+        <table class="table table-responsive hidden-md hidden-lg borderless" style="margin-bottom: 0px;">
+          {% if logged %}
+          <tr>
+            <td>
+              {% if mobile_session %}
+                <a href="{{ account }}&mobile_session=1" class="btn btn-primary text-white" style="width: 100%;"><span class="text-white">{{ text_account }}</span></a>
+              {% else %}
+                <a href="{{ account }}" class="btn btn-primary text-white" style="width: 100%;"><span class="text-white">{{ text_account }}</span></a>
+              {% endif %}
+            </td>
+            <td>
+              {% if mobile_session %}
+                <a href="{{ logout }}&mobile_session=1" class="btn btn-next-logout text-white" style="width: 100%;"><i class="fa fa-sign-out text-white" aria-hidden="true"></i><span class="text-white">{{ text_logout }}</span></a>
+              {% else %}
+                <a href="{{ logout }}" class="btn btn-next-logout text-white" style="width: 100%;"><i class="fa fa-sign-out text-white" aria-hidden="true"></i><span class="text-white">{{ text_logout }}</span></a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endif %}
+        </table>
+        <ul class="list-inline hidden-xs">
+          {% if logged %}
+          <li><a href="{{ account }}" class="btn btn-primary text-white"><span class="text-white">{{ text_account }}</span></a></li>
+          <li><a href="{{ logout }}" class="btn btn-next-logout text-white"><i class="fa fa-sign-out text-white" aria-hidden="true"></i><span class="text-white">{{ text_logout }}</span></a></li>
+          {% else %}
+          <li><a href="{{ register }}" class="btn btn-primary hidden-sm hidden-md"><i class="fa fa-user text-white" aria-hidden="true"></i><span class="hidden-sm hidden-md text-white">&nbsp;{{ text_register }}</span></a></li>
+          <li><a href="{{ register_shopper }}" class="btn btn-primary hidden-sm hidden-md"><i class="fa fa-home text-white"></i> <span class="hidden-sm hidden-md text-white">{{ text_register_shopper }}</span></a></li>
+          <li><a href="{{ login }}" class="btn btn-primary"><i class="fa fa-sign-in text-white" aria-hidden="true"></i> <span class="hidden-sm hidden-md text-white">{{ text_login }}</span></a></li>
+          <li><a href="{{ login_co_ordinator }}" class="btn btn-primary"><i class="fa fa-sign-in text-white" aria-hidden="true"></i> <span class="hidden-sm hidden-md text-white">{{ text_login_co_ordinator }}</span></a></li>
+          {% if watch_count %}
+          {#<li><a href="{{ youtube_video_link }}" class="btn btn-primary"><i class="fa fa-sign-in text-white" aria-hidden="true"></i> <span class="hidden-sm hidden-md text-white">{{ text_you_tube_video_link }}</span></a></li>#}
+          {% endif %}
+          
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  {% endif %}
+<footer>
+  <div class="container">
+    <div class="row">
+      {% if informations %}
+      <div class="col-sm-3">
+        <h5>{{ text_information }}</h5>
+        <ul class="list-unstyled">
+         {% for information in informations %}
+            
+                <li><a href="{{ information.href }}">{{ information.title }}</a></li>
+            
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {#<div class="col-sm-3">
+        <h5>{{ text_service }}</h5>
+        <ul class="list-unstyled">
+          <li><a href="{{ contact }}">{{ text_contact }}</a></li>
+          <li><a href="{{ return }}">{{ text_return }}</a></li>
+          <li><a href="{{ sitemap }}">{{ text_sitemap }}</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-3">
+        <h5>{{ text_extra }}</h5>
+        <ul class="list-unstyled">
+          <li><a href="{{ manufacturer }}">{{ text_manufacturer }}</a></li>
+          <li><a href="{{ voucher }}">{{ text_voucher }}</a></li>
+          <li><a href="{{ affiliate }}">{{ text_affiliate }}</a></li>
+          <li><a href="{{ special }}">{{ text_special }}</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-3">
+        <h5>{{ text_account }}</h5>
+        <ul class="list-unstyled">
+          <li><a href="{{ account }}">{{ text_account }}</a></li>
+          <li><a href="{{ order }}">{{ text_order }}</a></li>
+          <li><a href="{{ wishlist }}">{{ text_wishlist }}</a></li>
+          <li><a href="{{ newsletter }}">{{ text_newsletter }}</a></li>
+        </ul>
+      </div>
+    </div>#}
+    <hr>
+    <p style="margin-right: 15px;" class="pull-right text-right">{{ powered }}</p>
+  </div>
+</footer>
+{% for style in styles %}
+<link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />
+{% endfor %}
+{% for script in scripts %}
+<script src="{{ script }}" type="text/javascript"></script>
+{% endfor %}
+</body></html>

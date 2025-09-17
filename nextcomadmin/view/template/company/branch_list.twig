@@ -1,0 +1,203 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right"><a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="button" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-attribute-group').submit() : false;"><i class="fa fa-trash-o"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div id="filter-branch" class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="control-label" for="input-branch_name">{{ entry_branch_name }}</label>
+              <input type="text" name="filter_branch_name" value="{{ filter_branch_name }}" placeholder="{{ entry_branch_name }}" id="input-branch_name" class="form-control" />
+              {% if error_filter_branch_name %}
+                <div class="text-danger">{{ error_filter_branch_name }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-branch_owner">{{ entry_branch_owner }}</label>
+              <input type="text" name="filter_branch_owner" value="{{ filter_branch_owner }}" placeholder="{{ entry_branch_owner }}" id="input-branch_owner" class="form-control" />
+              {% if error_filter_branch_owner %}
+                <div class="text-danger">{{ error_filter_branch_owner }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-owner_phone">{{ entry_owner_phone }}</label>
+              <input type="text" name="filter_owner_phone" value="{{ filter_owner_phone }}" placeholder="{{ entry_owner_phone }}" id="input-owner_phone" class="form-control" />
+              {% if error_filter_owner_phone %}
+                <div class="text-danger">{{ error_filter_owner_phone }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="input-geo_zone">{{ entry_geo_zone }}</label>
+              <input type="text" name="filter_geo_zone" value="{{ filter_geo_zone }}" placeholder="{{ entry_geo_zone }}" id="input-geo_zone" class="form-control" />
+              <input type="hidden" name="filter_geo_zone_id" value="{{ filter_geo_zone_id }}" />
+              {% if error_filter_geo_zone %}
+                <div class="text-danger">{{ error_filter_geo_zone }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group text-right">
+              <button type="button" id="button-filter" class="btn btn-default"><i class="fa fa-filter"></i> {{ button_filter }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9 col-md-pull-3 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3>
+          </div>
+          <div class="panel-body">
+            <form action="{{ delete }}" method="post" enctype="multipart/form-data" id="form-attribute-group">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                      <td class="text-left">{% if sort == 'br.branch_name' %}
+                        <a href="{{ sort_branch_name }}" class="{{ order|lower }}">{{ column_branch_name }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_branch_name }}">{{ column_branch_name }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'br.branch_owner' %}
+                        <a href="{{ sort_branch_owner }}" class="{{ order|lower }}">{{ column_branch_owner }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_branch_owner }}">{{ column_branch_owner }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">{% if sort == 'br.owner_phone' %}
+                        <a href="{{ sort_owner_phone }}" class="{{ order|lower }}">{{ column_owner_phone }}&nbsp;({{ order_direction }})</a>
+                        {% else %}
+                        <a href="{{ sort_owner_phone }}">{{ column_owner_phone }}</a>
+                        {% endif %}</td>
+                      <td class="text-left">
+                        {{ column_area_zone }}
+                      </td>
+                      <td class="text-left">
+                        Owner ID
+                      </td>
+                      <td class="text-left">
+                        Reference ID
+                      </td>
+                      <td class="text-left">
+                        Balance
+                      </td>
+                      <td class="text-right">{{ column_action }}</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if branches %}
+                    {% for branch in branches %}
+                    <tr>
+                      <td class="text-center">{% if branch.branch_id in selected %}
+                        <input type="checkbox" name="selected[]" value="{{ branch.branch_id }}" checked="checked" />
+                        {% else %}
+                        <input type="checkbox" name="selected[]" value="{{ branch.branch_id }}" />
+                        {% endif %}</td>
+                      <td class="text-left">{{ branch.branch_name }}</td>
+                      <td class="text-left">{{ branch.branch_owner }}</td>
+                      <td class="text-left">{{ branch.owner_phone }}</td>
+                      <td class="text-left">{{ branch.area_zone }}</td>
+                      <td class="text-left">{{ branch.reference_customer_id }}</td>
+                      <td class="text-left">{{ branch.introducer_customer_id }}</td>
+                      <td class="text-left">{{ branch.balance }}</td>
+                      <td class="text-right"><a href="{{ branch.edit }}" data-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                      <td class="text-center" colspan="8">{{ text_no_results }}</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-sm-6 text-left">{{ pagination }}</div>
+              <div class="col-sm-6 text-right">{{ results }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script type="text/javascript"><!--
+$('input[name=\'filter_geo_zone\']').autocomplete({
+	'source': function(request, response) {
+		$.ajax({
+			url: 'index.php?route=company/area_zone/autocomplete&user_token={{ user_token }}&filter_name=' +  encodeURIComponent(request),
+			dataType: 'json',
+			success: function(json) {
+				json.unshift({
+					area_zone_id: 0,
+					area_zone_name: '{{ text_none }}'
+				});
+
+				response($.map(json, function(item) {
+					return {
+						label: item['area_zone_name'],
+						value: item['area_zone_id']
+					}
+				}));
+			}
+		});
+	},
+	'select': function(item) {
+		$('input[name=\'filter_geo_zone\']').val(item['label']);
+		$('input[name=\'filter_geo_zone_id\']').val(item['value']);
+    console.log(item);
+	}
+});
+//--></script>
+<script type="text/javascript"><!--
+$('#button-filter').on('click', function() {
+	var url = '';
+
+	var filter_branch_name = $('input[name=\'filter_branch_name\']').val();
+
+	if (filter_branch_name) {
+		url += '&filter_branch_name=' + encodeURIComponent(filter_branch_name);
+	}
+
+  var filter_branch_owner = $('input[name=\'filter_branch_owner\']').val();
+
+	if (filter_branch_owner) {
+		url += '&filter_branch_owner=' + encodeURIComponent(filter_branch_owner);
+	}
+
+  var filter_owner_phone = $('input[name=\'filter_owner_phone\']').val();
+
+	if (filter_owner_phone) {
+		url += '&filter_owner_phone=' + encodeURIComponent(filter_owner_phone);
+	}
+
+  var filter_geo_zone_id = $('input[name=\'filter_geo_zone_id\']').val();
+
+	if (filter_geo_zone_id) {
+		url += '&filter_geo_zone_id=' + encodeURIComponent(filter_geo_zone_id);
+	}
+
+	location = 'index.php?route=company/branch&user_token={{ user_token }}' + url;
+});
+//--></script>
+</div>
+{{ footer }}

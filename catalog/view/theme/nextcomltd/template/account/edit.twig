@@ -1,0 +1,286 @@
+{{ header }}
+<div class="registration-card">
+  <div class="registration-header">
+      <h1 class="registration-title">Edit Account</h1>
+  </div>
+
+  <form action="{{ action }}" method="post" enctype="multipart/form-data" class="registration-form" id="registration-form">
+      <div class="form-group">
+          <label class="form-label">
+              Country <span class="required">*</span>
+          </label>
+          <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" name="countryname" value="{{ countryname }}" placeholder="{{ entry_country }}" id="input-countryname" class="form-input" readonly/>
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="error-message" id="countryname-error">Please enter your country name</div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Full Name <span class="required">*</span>
+          </label>
+          <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" class="form-input" id="fullname" name="firstname" value="{{ firstname }}" placeholder="Enter your full name" required>
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="error-message" id="fullname-error">Please enter your full name</div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Email <span class="required">*</span>
+          </label>
+          <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" class="form-input" id="telephone" name="telephone" value="{{ email }}" placeholder="Enter your email" required>
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="error-message" id="telephone-error">Please enter a valid email</div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Telephone <span class="required">*</span>
+          </label>
+          <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" class="form-input" id="telephone" name="telephone" value="{{ telephone }}" placeholder="Enter your phone number" required>
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="error-message" id="telephone-error">Please enter a valid phone number</div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Your National ID / Birth Certificate No
+          </label>
+          <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              {% if is_customer_identification_editable %}
+                <input type="text" class="form-input" id="input-customer_identification_number" value="{{ customer_identification_number }}" name="customer_identification_number" placeholder="Enter Your National ID / Birth Certificate No">
+              {% else %}
+                <input type="text" class="form-input" id="input-customer_identification_number" value="{{ customer_identification_number }}" name="customer_identification_number" placeholder="Enter Your National ID / Birth Certificate No" readonly>
+              {% endif %}
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Nominee National ID / Birth Certificate No
+          </label>
+          <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              {% if is_nominee_identification_editable %}
+                <input type="text" class="form-input" id="nominee_identification_number" name="nominee_identification_number" placeholder="Enter Your National ID / Birth Certificate No">
+              {% else %}
+                <input type="text" class="form-input" id="nominee_identification_number" name="nominee_identification_number" placeholder="Enter Your National ID / Birth Certificate No" readonly>
+              {% endif %}
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Nominee Name
+          </label>
+          <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              {% if is_nominee_name_editable %}
+                <input type="text" class="form-input" id="nominee_name" value="{{ nominee_name }}" name="nominee_name" placeholder="Enter nominee name">
+              {% else %}
+                <input type="text" class="form-input" id="nominee_name" value="{{ nominee_name }}" name="nominee_name" placeholder="Enter nominee name" readonly>
+              {% endif %}
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Relation with nominee
+          </label>
+          <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              {% if is_nominee_relation %}
+                <input type="text" class="form-input" id="nominee_relation" value="{{ nominee_relation }}" name="nominee_relation" placeholder="Enter relation with nominee">
+              {% else %}
+                <input type="text" class="form-input" id="nominee_relation" value="{{ nominee_relation }}" name="nominee_relation" placeholder="Enter relation with nominee" readonly>
+              {% endif %}
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+      </div>
+
+      <div class="form-group" id="shop_area_container">
+        <input type="hidden" name="hidden_shop_area_id" value="{{ shop_area_id }}" id="input_hidden_shop_area_id"/>
+      </div>
+      <div class="form-group" id="shop_category_container">
+        <input type="hidden" name="hidden_shop_category_id" value="{{ shop_category_id }}" id="input_hidden_shop_category_id"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          Google map location
+        </label>
+        <div class="input-group">
+          <input type="text" name="google_map_location" value="{{ google_map_location }}" placeholder="{{ entry_google_map_location }}" id="input-google_map_location" class="form-input"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="registration-button">
+            <i class="fas fa-user-plus"></i>
+            Save Account
+        </button>
+      </div>
+  </form>
+<script>
+$(document).ready(function() {
+    LoadShopArea(0, 0);
+    LoadShopCategory(0, 0);
+});
+
+function LoadShopArea(input_parent_id, controll_id) {
+  $.ajax({
+      url: 'index.php?route=account/shooper/shoparea',
+      type: 'post',
+      dataType: 'json',
+      data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
+      success: function(json) {
+        $('#control_container_' + controll_id + '').nextAll().remove();
+        $('#shop_area_container').find('.text-danger').remove();
+        if(json.length > 0) {
+          
+          var select_2_html = '<div id="control_container_'+input_parent_id+'" style="padding-top: 10px;">';
+          if(input_parent_id == 0)
+          {
+            select_2_html += '<label class="col-sm-2 control-label" for="input-shop_area">{{ entry_shop_area }}</label>';
+          } 
+          else
+          {
+            select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
+          }
+          select_2_html += '<div class="col-sm-10">';
+            select_2_html += '<select name="shop_area_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '" class="form-control">';
+            select_2_html += '</select>';
+          select_2_html += '</div>';
+          select_2_html += '</div>';
+          $('#shop_area_container').append(select_2_html);
+
+          $('#shop_area_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+          $.each(json, function( index, value ) {
+            $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'">'+value.shopper_area_zone_name+'</option>');
+          });
+        }
+      }
+    }).then(function()
+      {
+        $('#shop_area_id' + input_parent_id).select2(
+          {
+            placeholder: 'Select an option'
+          }
+          ).on("select2:select", function(e) {
+              var select_val = $(e.currentTarget).val();
+              var controll_id = $(e.currentTarget).data("controll_id");
+              $("#input_hidden_shop_area_id").val(select_val);
+              LoadShopArea(select_val, controll_id);
+          });
+      }
+    );
+}
+
+function LoadShopCategory(input_parent_id, controll_id) {
+  $.ajax({
+      url: 'index.php?route=account/shooper/shopcategory',
+      type: 'post',
+      dataType: 'json',
+      data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
+      success: function(json) {
+        $('#control_category_container_' + controll_id + '').nextAll().remove();
+        $('#shop_category_container').find('.text-danger').remove();
+        if(json.length > 0) {
+          
+          var select_2_html = '<div id="control_category_container_'+input_parent_id+'" style="padding-top: 10px;">';
+          if(input_parent_id == 0)
+          {
+            select_2_html += '<label class="col-sm-2 control-label" for="input-shop_category">{{ entry_shop_category }}</label>';
+          } 
+          else
+          {
+            select_2_html += '<label class="col-sm-2" for="input-shop_category"></label>';
+          }
+          select_2_html += '<div class="col-sm-10">';
+            select_2_html += '<select name="shop_category_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_category_id' + input_parent_id + '" class="form-control">';
+            select_2_html += '</select>';
+          select_2_html += '</div>';
+          select_2_html += '</div>';
+          $('#shop_category_container').append(select_2_html);
+
+          $('#shop_category_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+          $.each(json, function( index, value ) {
+            /*if(value.shopper_area_zone_id == input_hidden_shop_area_id)
+            {
+              $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'" selected>'+value.shopper_area_zone_name+'</option>');
+            }
+            else*/
+            {
+              $('#shop_category_id' + input_parent_id).append('<option value="'+value.shop_category_id+'">'+value.name+'</option>');
+            }
+          });
+        }
+        
+      }
+    }).then(function()
+      {
+        $('#shop_category_id' + input_parent_id).select2(
+          {
+            placeholder: 'Select an option'
+          }
+          ).on("select2:select", function(e) {
+              var select_val = $(e.currentTarget).val();
+              var controll_id = $(e.currentTarget).data("controll_id");
+              $("#input_hidden_shop_category_id").val(select_val);
+              LoadShopCategory(select_val, controll_id);
+          });
+      }
+    );
+}
+
+$( "#shopper_form" ).on( "submit", function( event ) {
+  var is_valid = true;
+
+  var shop_area_id = $("#input_hidden_shop_area_id").val();
+  var shop_category_id = $("#input_hidden_shop_category_id").val();
+
+  var lastdiv_shop_area = $('#shop_area_container').children().last();
+  var area_div_element = $(lastdiv_shop_area).children('div');
+  var area_last_dropdown = $(area_div_element).children('select');
+  
+  var area_selected_value = parseInt($(area_last_dropdown[0]).val());
+  
+  $(area_last_dropdown[0]).parent().find('.text-danger').remove();
+  if(area_selected_value == 0) {
+    is_valid = false;
+    $(area_last_dropdown[0]).parent().append("<div class=\"text-danger\">Please select your area!</div>");
+  }
+
+  var lastdiv_shop_category = $('#shop_category_container').children().last();
+  var category_div_element = $(lastdiv_shop_category).children('div');
+  var category_last_dropdown = $(category_div_element).children('select');
+  
+  var category_selected_value = parseInt($(category_last_dropdown[0]).val());
+  
+  $(category_last_dropdown[0]).parent().find('.text-danger').remove();
+  if(category_selected_value == 0) {
+    is_valid = false;
+    $(category_last_dropdown[0]).parent().append("<div class=\"text-danger\">Please select your category!</div>");
+  }
+
+  if(!is_valid) {
+    event.preventDefault();
+  }
+});
+//--></script>
+{{ footer }}

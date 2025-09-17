@@ -1,0 +1,162 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-attribute-group" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_form }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-attribute-group" class="form-horizontal">
+          {#<div class="form-group">
+            <label class="col-sm-2 control-label" for="input-company_branch_id">{{ entry_branch_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="company_branch" value="{{ company_branch }}" placeholder="{{ entry_branch_name }}" id="input-company_branch_id" class="form-control" />
+              <input type="hidden" name="company_branch_id" value="{{ company_branch_id }}" />
+              {% if error_company_branch %}
+              <div class="text-danger">{{ error_company_branch }}</div>
+              {% endif %}
+            </div>
+          </div>#}
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-company_branch_id">{{ entry_branch_name }}</label>
+            <div class="col-sm-10">
+              <select class="company-branch-select2 form-control" name="company_branch_id">
+                <option value="0">[Please select]</option>
+                {% for branch in branches %}
+                    <option value="{{ branch.branch_id }}">{{ branch.branch_name }}</option>
+                {% endfor %}
+              </select>
+              {% if error_company_branch %}
+              <div class="text-danger">{{ error_company_branch }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-shop_keeper_id">{{ entry_shop_name }}</label>
+            <div class="col-sm-10">
+              {#<input type="text" name="shop_keeper" value="{{ shop_keeper }}" placeholder="{{ entry_shop_name }}" id="input-shop_keeper_id" class="form-control" />
+              <input type="hidden" name="shop_keeper_id" value="{{ shop_keeper_id }}" />
+              {% if error_shop_name %}
+              <div class="text-danger">{{ error_shop_name }}</div>
+              {% endif %}#}
+
+
+              <select class="company-shopkeeper-select2 form-control" name="shop_keeper_id">
+              </select>
+              {% if error_shop_name %}
+              <div class="text-danger">{{ error_shop_name }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label">{{ entry_received_amount }}</label>
+            <div class="col-sm-10">
+                <input type="text" name="received_amount" value="{{ received_amount }}" placeholder="{{ entry_received_amount }}" class="form-control" />
+              {% if error_received_amount %}
+                <div class="text-danger">{{ error_received_amount }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-received_date">{{ entry_received_date }}</label>
+            <div class="col-sm-3">
+              <div class="input-group date">
+                <input type="text" name="received_date" value="{{ received_date }}" placeholder="{{ entry_received_date }}" data-date-format="YYYY-MM-DD" id="input-received_date" class="form-control"/> <span class="input-group-btn">
+                <button class="btn btn-default" type="button"><i class="fa fa-calendar"></i></button>
+                </span></div>
+              {% if error_received_date %}
+                <div class="text-danger">{{ error_received_date }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-receive_method_id">{{ entry_receive_method }}</label>
+            <div class="col-sm-10">
+              {#<input type="text" name="receive_method" value="{{ receive_method }}" placeholder="{{ entry_receive_method }}" id="input-receive_method_id" class="form-control" />
+              <input type="hidden" name="receive_method_id" value="{{ receive_method_id }}" />
+              {% if error_receive_method %}
+              <div class="text-danger">{{ error_receive_method }}</div>
+              {% endif %}#}
+
+              <select class="branch-receive_method-select2 form-control" name="receive_method_id">
+              </select>
+              {% if error_receive_method %}
+              <div class="text-danger">{{ error_receive_method }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript"><!--
+      $(document).ready(function() {
+          $('.company-branch-select2').select2({
+            placeholder: 'Select an option'
+          });
+          $('.company-shopkeeper-select2').select2(
+            {
+              placeholder: 'Select an option'
+            }
+          );
+          $('.branch-receive_method-select2').select2(
+            {
+              placeholder: 'Select an option'
+            }
+          );
+      });
+      $('.company-branch-select2').on('select2:select', function (e) {
+          var data = e.params.data;
+          $('.company-shopkeeper-select2').children().remove();
+          $('.branch-receive_method-select2').children().remove();
+          $.ajax({
+            url: 'index.php?route=shopkeeper/register_request_to_branch/autocomplete_shopkeeper&user_token={{ user_token }}&filter_requested_branch_id=' +  encodeURIComponent(data.id),
+            dataType: 'json',
+            success: function(json) {
+              $('.company-shopkeeper-select2').append('<option value="0">[Please Select]</option>');
+              $.each(json, function( index, value ) {
+                $('.company-shopkeeper-select2').append('<option value="'+value.shop_keeper_id+'">'+value.shop_name+'</option>');
+              });
+            }
+          });
+          $.ajax({
+            url: 'index.php?route=company/receive_method/autocomplete&user_token={{ user_token }}&filter_company_branch_id=' +  encodeURIComponent(data.id),
+            dataType: 'json',
+            success: function(json) {
+              $('.branch-receive_method-select2').append('<option value="0">[Please Select]</option>');
+              $.each(json, function( index, value ) {
+                $('.branch-receive_method-select2').append('<option value="'+value.receive_method_id+'">'+value.receive_method_name+'</option>');
+              });
+            }
+          });
+      });
+
+      function getParameterByName(name, url = window.location.href) {
+          name = name.replace(/[\[\]]/g, '\\$&');
+          var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+              results = regex.exec(url);
+          if (!results) return null;
+          if (!results[2]) return '';
+          return decodeURIComponent(results[2].replace(/\+/g, ' '));
+      }
+
+      $('.date').datetimepicker({
+        language: '{{ datepicker }}',
+        pickTime: false
+      });
+//--></script>
+</div>
+{{ footer }}

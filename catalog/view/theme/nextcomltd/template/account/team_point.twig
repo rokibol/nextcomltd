@@ -1,0 +1,189 @@
+{{ header }}
+<div class="container">
+  <div class="data-table-container" id="loyalty_data_container">
+    <div class="status-row">
+      <div class="customer-id">
+        <h3>{{ heading_title }}</h3>
+      </div>
+    </div>
+    <table class="data-table" id="customer_point_table">
+      <thead>
+        <tr>
+          <th colspan="3">Point Table. (Click on each team member button to see point.)</th>
+        </tr>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th class="text-right">Rank / Point</th>
+          <th class="text-center"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="spinner_container">
+          <td colspan="3" style="text-align: center;">
+            <div class="loader" style="margin: auto;"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script type="text/javascript">
+  function GetTeamMemberUpdatePoint(element, record_id, team_member_customer_id)
+  {
+    $.ajax({
+        url: 'index.php?route=account/team_point/getTeamMemberUpdatePoint&record_id='+ encodeURIComponent(record_id) +'&team_member_customer_id='+encodeURIComponent(team_member_customer_id),
+        type: 'get',
+        contentType: "application/json",
+        dataType: 'json',
+        beforeSend: function() {
+          //$(element).button('loading');
+          $(element).setButtonLoading(true, 'Loading');
+          
+          $('.point-calculator-button').attr('disabled', 'disabled');
+          $('#refresh_team').attr('disabled', 'disabled');
+        },
+        success: function(json) {
+          //$(element).button('reset');
+          $(element).setButtonLoading(false);
+          $('.point-calculator-button').attr('disabled', false);
+          $('#refresh_team').attr('disabled', false);
+          
+          $("#point_record_" + record_id).text(json['team_member_point']);
+          if(json['is_new_rank']) 
+          {
+            $("#rank-acheived-modal").remove();
+            var modal = '';
+            modal += '<div class="modal-overlay active" id="rank-acheived-modal">';
+              modal += '<div class="modal">';
+                modal += '<div class="modal-header">';
+                  modal += '<h3 class="modal-title">New Rank Acheived!</h3>';
+                modal += '</div>';
+                modal += '<div class="modal-body">';
+                  modal += '<span>Congratulation! You are now Marketing Officer!' + json['rank_name'] + '</span>';
+                modal += '</div>';
+                modal += '<div class="modal-footer">';
+                  modal += '<button class="btn btn-primary cancel-btn">OK</button>';
+                modal += '</div>';
+              modal += '</div>';
+            modal += '</div>';
+
+            $('body').append(modal);
+
+            const modalOverlays = document.querySelectorAll('.modal-overlay');
+            const closeButtons = document.querySelectorAll('.modal-close, .cancel-btn');
+
+            // Close modal
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const modal = button.closest('.modal-overlay');
+                    modal.classList.remove('active');
+                });
+            });
+
+            // Close modal when clicking outside
+            modalOverlays.forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                        overlay.classList.remove('active');
+                    }
+                });
+            });
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+          alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+  }
+
+  function GetMyTeam()
+  {
+    $.ajax({
+        url: 'index.php?route=account/team_point/getMyTeam',
+        type: 'get',
+        dataType: 'json',
+        beforeSend: function() {
+          $(".spinner_container").show();
+        },
+        success: function(json) {
+          
+          $(".spinner_container").hide();
+          var table_html = '';
+          if(json.length > 0) {
+            $.each(json, function( index, value) {
+              var point_or_rank = '';
+              if(value['rank_id'] == '0') {
+                point_or_rank = value['total_point'];
+              } else {
+                point_or_rank = value['rank_code'];
+              }
+              button_or_rank = '<button class="table-btn point-calculator-button" onclick="GetTeamMemberUpdatePoint(this, ' + value['record_id'] + ',' + value['customer_id'] + ');"><i class="fa fa-refresh" aria-hidden="true"></i></button>';
+
+              table_html += '<tr>';
+                table_html += '<td>'+value['customer_id']+'</td>';
+                table_html += '<td class="text-left">'+value['firstname']+ ' ' + value['lastname'] + '</td>';
+                table_html += '<td class="text-right"><span id="point_record_'+value['record_id']+'">' + point_or_rank + '</span></td>';
+                table_html += '<td class="text-right">' + button_or_rank + '</td>';
+              table_html += '</tr>';
+            });
+            $("#customer_point_table tbody").append(table_html);
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+  }
+
+  function GetRefreshTeam(element)
+  {
+    $.ajax({
+        url: 'index.php?route=account/team_point/getMyRefreshedTeam',
+        type: 'get',
+        dataType: 'json',
+        beforeSend: function() {
+          $('.point-calculator-button').attr('disabled', 'disabled');
+          $(element).button('loading');
+          $("#customer_point_table tbody").empty();
+        },
+        success: function(json) {
+          $('.point-calculator-button').attr('disabled', false);
+          
+          $(element).button('reset');
+          var table_html = '';
+          if(json.length > 0) {
+            $.each(json, function( index, value) {
+              var point_or_rank = '';
+              
+              button_or_rank = '<button class="btn btn-primary point-calculator-button" onclick="GetTeamMemberUpdatePoint(this, ' + value['record_id'] + ',' + value['customer_id'] + ');"><i class="fa fa-refresh" aria-hidden="true"></i></button>';
+              
+              if(value['rank_id'] == '0') {
+                point_or_rank = value['total_point'];
+              } else {
+                point_or_rank = value['rank_code'];
+              }
+
+              table_html += '<tr>';
+                table_html += '<td>'+value['customer_id']+'</td>';
+                table_html += '<td class="text-left">'+value['firstname']+ ' ' + value['lastname'] + '</td>';
+                table_html += '<td class="text-right"><span id="point_record_'+value['record_id']+'">' + point_or_rank + '</span></td>';
+                table_html += '<td class="text-right">' + button_or_rank + '</td>';
+              table_html += '</tr>';
+            });
+            $("#customer_point_table tbody").append(table_html);
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+  }
+
+  $(document).ready(function() {
+      $(".spinner_container").hide();
+      GetMyTeam();
+  });
+</script> 
+{{ footer }}

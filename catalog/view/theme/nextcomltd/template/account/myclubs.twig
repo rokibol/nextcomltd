@@ -1,0 +1,164 @@
+{{ header }}
+<div class="container">
+  <div class="data-table-container" id="loyalty_data_container">
+    <div class="status-row">
+      <div class="customer-id">
+        <h3>My Loyalty's</h3>
+      </div>
+    </div>
+    <table class="data-table" id="customer_point_table">
+      <thead>
+        <tr>
+          <th class="text-center">Loyalty's</th>
+          <th class="text-center">Serial</th>
+          <th class="text-center">Date</th>
+          <th class="text-right">More</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="spinner_container">
+          <td colspan="3" style="text-align: center;">
+            <div class="loader" style="margin: auto;"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script type="text/javascript">
+  function GetClubListData()
+  {
+    $.ajax({
+        url: 'index.php?route=account/myclubs/getMyClubs',
+        type: 'get',
+        dataType: 'json',
+        beforeSend: function() {
+          $(".spinner_container").show();
+        },
+        success: function(json) {
+          $(".spinner_container").hide();
+          var table_html = '';
+          if(json.length > 0) {
+            $.each(json, function( index, value) {
+              table_html += '<tr>';
+                table_html += '<td class="text-center">'+ordinal_suffix_of( (index + 1 ))+' Loyalty</td>';
+                table_html += '<td class="text-center">'+value['club_serial']+'</td>';
+                table_html += '<td class="text-center">'+value['created_date']+'</td>';
+                table_html += '<td class="text-right action-cell"><button class="table-btn" style="opacity: 1;" onclick="withdrawReportDetails('+value['id']+', '+value['club_serial']+');"><i class="fas fa-eye"></i>&nbsp;Details</button></td>';
+              table_html += '</tr>';
+            });
+            $("#customer_point_table tbody").append(table_html);
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+  }
+
+  function withdrawReportDetails(club_tree_id, club_serial) {
+    $.ajax({
+        url: 'index.php?route=account/myclubs/getClubWithdrawReport',
+        type: 'post',
+        dataType: 'json',
+        data: 'club_tree_id=' + encodeURIComponent(club_tree_id),
+        beforeSend: function() {
+          $("#edit-profile-modal").remove();
+          var modal = '';
+          modal += '<div class="modal-overlay active" id="edit-profile-modal">';
+            modal += '<div class="modal">';
+              modal += '<div class="modal-header">';
+                modal += '<h3 class="modal-title">Loyalty Details - '+club_serial+'</h3>';
+                modal += '<button class="modal-close">';
+                  modal += '<i class="fas fa-times"></i>';
+                modal += '</button>';
+              modal += '</div>';
+              modal += '<div class="modal-body">';
+                modal += '<table class="data-table" id="club_withdraw_report_table">';
+                  modal += '<thead>';
+                    modal += '<tr class="bg-primary">';
+                      modal += '<th class="text-center">Bonus</th>';
+                      modal += '<th class="text-center">Amount</th>';
+                      modal += '<th class="text-center">Status</th>';
+                      modal += '<th class="text-center">Date</th>';
+                    modal += '</tr>';
+                  modal += '</thead>';
+                  modal += '<tbody>';
+                  modal += '</tbody>';
+                modal += '</table>';
+              modal += '</div>';
+            modal += '</div>';
+          modal += '</div>';
+
+          $('body').append(modal);
+
+          const modalOverlays = document.querySelectorAll('.modal-overlay');
+          const closeButtons = document.querySelectorAll('.modal-close, .cancel-btn');
+
+          // Close modal
+          closeButtons.forEach(button => {
+              button.addEventListener('click', () => {
+                  const modal = button.closest('.modal-overlay');
+                  modal.classList.remove('active');
+              });
+          });
+
+          // Close modal when clicking outside
+          modalOverlays.forEach(overlay => {
+              overlay.addEventListener('click', (e) => {
+                  if (e.target === overlay) {
+                      overlay.classList.remove('active');
+                  }
+              });
+          });
+        },
+        success: function(json) {
+          
+          var table_html = '';
+          if(json.length > 0) {
+            $.each(json, function( index, value) {
+              var css_class = '';
+              if(value['withdraw_status'] == 'COMPLETED') {
+                css_class = 'bg-success';
+              } else {
+                css_class = 'bg-info';
+              }
+              table_html += '<tr>';
+                table_html += '<td class="text-center">'+ordinal_suffix_of( (index + 1 ))+' Bonus</td>';
+                table_html += '<td class="text-center">'+value['deposit_amount']+'</td>';
+                table_html += '<td class="text-center '+css_class+'">'+value['withdraw_status']+'</td>';
+                table_html += '<td class="text-center">'+value['withdraw_date']+'</td>';
+              table_html += '</tr>';
+            });
+            
+            $("#club_withdraw_report_table tbody").append(table_html);
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+  }
+
+  function ordinal_suffix_of(i) {
+      let j = i % 10,
+          k = i % 100;
+      if (j === 1 && k !== 11) {
+          return i + "st";
+      }
+      if (j === 2 && k !== 12) {
+          return i + "nd";
+      }
+      if (j === 3 && k !== 13) {
+          return i + "rd";
+      }
+      return i + "th";
+  }
+
+  $(document).ready(function() {
+      $(".spinner_container").hide();
+      GetClubListData();
+  });
+</script> 
+{{ footer }}
