@@ -114,9 +114,16 @@
       </div>
 
       <div class="form-group" id="shop_area_container">
+        <label class="form-label">
+            Shop Area
+        </label>
         <input type="hidden" name="hidden_shop_area_id" value="{{ shop_area_id }}" id="input_hidden_shop_area_id"/>
+
       </div>
       <div class="form-group" id="shop_category_container">
+        <label class="form-label">
+            Shop Category
+        </label>
         <input type="hidden" name="hidden_shop_category_id" value="{{ shop_category_id }}" id="input_hidden_shop_category_id"/>
       </div>
 
@@ -152,24 +159,18 @@ function LoadShopArea(input_parent_id, controll_id) {
         $('#control_container_' + controll_id + '').nextAll().remove();
         $('#shop_area_container').find('.text-danger').remove();
         if(json.length > 0) {
-          
-          var select_2_html = '<div id="control_container_'+input_parent_id+'" style="padding-top: 10px;">';
-          if(input_parent_id == 0)
-          {
-            select_2_html += '<label class="col-sm-2 control-label" for="input-shop_area">{{ entry_shop_area }}</label>';
-          } 
-          else
-          {
-            select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
-          }
-          select_2_html += '<div class="col-sm-10">';
-            select_2_html += '<select name="shop_area_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '" class="form-control">';
+          var select_2_html = '';
+          select_2_html += '<div class="input-group">';
+            select_2_html += '<i class="fas fa-globe input-icon"></i>';
+            select_2_html += '<select name="shop_area_id' + input_parent_id + '" class="form-select" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '">';
+              select_2_html += '<option value="" selected disabled>Select your country</option>';
+              
+              select_2_html += '';
             select_2_html += '</select>';
           select_2_html += '</div>';
-          select_2_html += '</div>';
+
           $('#shop_area_container').append(select_2_html);
 
-          $('#shop_area_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
           $.each(json, function( index, value ) {
             $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'">'+value.shopper_area_zone_name+'</option>');
           });
@@ -201,33 +202,19 @@ function LoadShopCategory(input_parent_id, controll_id) {
         $('#control_category_container_' + controll_id + '').nextAll().remove();
         $('#shop_category_container').find('.text-danger').remove();
         if(json.length > 0) {
-          
-          var select_2_html = '<div id="control_category_container_'+input_parent_id+'" style="padding-top: 10px;">';
-          if(input_parent_id == 0)
-          {
-            select_2_html += '<label class="col-sm-2 control-label" for="input-shop_category">{{ entry_shop_category }}</label>';
-          } 
-          else
-          {
-            select_2_html += '<label class="col-sm-2" for="input-shop_category"></label>';
-          }
-          select_2_html += '<div class="col-sm-10">';
-            select_2_html += '<select name="shop_category_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_category_id' + input_parent_id + '" class="form-control">';
+          var select_2_html = '';
+          select_2_html += '<div class="input-group">';
+            select_2_html += '<i class="fas fa-globe input-icon"></i>';
+            select_2_html += '<select name="shop_category_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_category_id' + input_parent_id + '" class="form-select">';
+              select_2_html += '<option value="" selected disabled>Select your category</option>';
             select_2_html += '</select>';
           select_2_html += '</div>';
-          select_2_html += '</div>';
-          $('#shop_category_container').append(select_2_html);
 
-          $('#shop_category_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+          $('#shop_category_container').append(select_2_html);
           $.each(json, function( index, value ) {
-            /*if(value.shopper_area_zone_id == input_hidden_shop_area_id)
-            {
-              $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'" selected>'+value.shopper_area_zone_name+'</option>');
-            }
-            else*/
-            {
+            
               $('#shop_category_id' + input_parent_id).append('<option value="'+value.shop_category_id+'">'+value.name+'</option>');
-            }
+            
           });
         }
         

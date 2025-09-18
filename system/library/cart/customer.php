@@ -16,6 +16,9 @@ class Customer {
 	private $telephone;
 	private $newsletter;
 	private $address_id;
+	private $country_id;
+	private $nominee_name;
+	private $nominee_relation;
 
 	public function __construct($registry) {
 		$this->config = $registry->get('config');
@@ -34,9 +37,12 @@ class Customer {
 				$this->email = $customer_query->row['email'];
 				$this->customer_identification_number = $customer_query->row['customer_identification_number'];
 				$this->nominee_identification_number = $customer_query->row['nominee_identification_number'];
+				$this->nominee_name = $customer_query->row['nominee_name'];
+				$this->nominee_relation = $customer_query->row['nominee_relation'];
 				$this->telephone = $customer_query->row['telephone'];
 				$this->newsletter = $customer_query->row['newsletter'];
 				$this->address_id = $customer_query->row['address_id'];
+				$this->country_id = $customer_query->row['country_id'];
 
 				//$this->db->query("UPDATE " . DB_PREFIX . "customer SET language_id = '" . (int)$this->config->get('config_language_id') . "', ip = '" . $this->db->escape($this->request->server['REMOTE_ADDR']) . "' WHERE customer_id = '" . (int)$this->customer_id . "'");
 
@@ -115,6 +121,14 @@ class Customer {
 		return $this->nominee_identification_number;
 	}
 
+	public function getNomineeName() {
+		return $this->nominee_name;
+	}
+
+	public function getNomineeRelation() {
+		return $this->nominee_relation;
+	}
+
 	public function getGroupId() {
 		return $this->customer_group_id;
 	}
@@ -133,6 +147,13 @@ class Customer {
 
 	public function getAddressId() {
 		return $this->address_id;
+	}
+
+	public function getCountryName() {
+		if($this->country_id) {
+			$query = $this->db->query("SELECT * FROM `" . DB_PREFIX . "country` WHERE country_id = '" . (int)$this->country_id . "'");
+			return $query->row['name'];
+		}
 	}
 
 	public function getBalance() {

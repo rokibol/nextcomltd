@@ -1,9 +1,9 @@
 <?php
 // HTTP
-define('HTTP_SERVER', 'http://192.168.252.98/nextcomltd/');
+define('HTTP_SERVER', 'http://192.168.154.103/nextcomltd/');
 
 // HTTPS
-define('HTTPS_SERVER', 'http://192.168.252.98/nextcomltd/');
+define('HTTPS_SERVER', 'http://192.168.154.103/nextcomltd/');
 define('BEETC_SHOPPING_LINK', 'https://nextcomltdecom.net/');
 
 // DIR

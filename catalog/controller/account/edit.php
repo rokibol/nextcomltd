@@ -265,12 +265,17 @@ class ControllerAccountEdit extends Controller {
 			$this->error['firstname'] = $this->language->get('error_firstname');
 		}
 
+		$name_splitted = $this->splitNameAdvanced($this->request->post['firstname']);
+		$this->request->post['lastname'] = $name_splitted['last_name'];
+
 		if ((utf8_strlen(trim($this->request->post['lastname'])) < 1) || (utf8_strlen(trim($this->request->post['lastname'])) > 32)) {
 			$this->error['lastname'] = $this->language->get('error_lastname');
 		}
 
-		if ((utf8_strlen($this->request->post['email']) > 96) || !filter_var($this->request->post['email'], FILTER_VALIDATE_EMAIL)) {
-			$this->error['email'] = $this->language->get('error_email');
+		if ((utf8_strlen($this->request->post['telephone']) < 3) || (utf8_strlen($this->request->post['telephone']) > 32)) {
+			$this->error['telephone'] = $this->language->get('error_telephone');
+		} else {
+			$this->request->post['email'] = $this->request->post['telephone'] . '@gmail.com';
 		}
 
 		if (($this->customer->getEmail() != $this->request->post['email']) && $this->model_account_customer->getTotalCustomersByEmail($this->request->post['email'])) {
@@ -289,21 +294,38 @@ class ControllerAccountEdit extends Controller {
 			$this->error['nominee_identification_number'] = $this->language->get('error_exists_nominee_identification_number');
 		}
 
-		// Custom field validation
-		$this->load->model('account/custom_field');
+		return !$this->error;
+	}
 
-		$custom_fields = $this->model_account_custom_field->getCustomFields($this->config->get('config_customer_group_id'));
-
-		foreach ($custom_fields as $custom_field) {
-			if ($custom_field['location'] == 'account') {
-				if ($custom_field['required'] && empty($this->request->post['custom_field'][$custom_field['location']][$custom_field['custom_field_id']])) {
-					$this->error['custom_field'][$custom_field['custom_field_id']] = sprintf($this->language->get('error_custom_field'), $custom_field['name']);
-				} elseif (($custom_field['type'] == 'text') && !empty($custom_field['validation']) && !filter_var($this->request->post['custom_field'][$custom_field['location']][$custom_field['custom_field_id']], FILTER_VALIDATE_REGEXP, array('options' => array('regexp' => $custom_field['validation'])))) {
-					$this->error['custom_field'][$custom_field['custom_field_id']] = sprintf($this->language->get('error_custom_field'), $custom_field['name']);
-				}
-			}
+	function splitNameAdvanced($fullName) {
+		$fullName = trim($fullName);
+		$nameParts = explode(' ', $fullName);
+		$numParts = count($nameParts);
+		
+		$firstName = '';
+		$lastName = '';
+		
+		if ($numParts == 0) {
+			// Empty string
+			return ['first_name' => '', 'last_name' => ''];
+		} elseif ($numParts == 1) {
+			// Single word name (e.g., "Prince", "Madonna")
+			$firstName = $nameParts[0];
+		} else {
+			// Two or more words
+			// The last word is the last name
+			$lastName = array_pop($nameParts);
+			// All other words are the first name (may include middle names)
+			$firstName = implode(' ', $nameParts);
 		}
 
-		return !$this->error;
+		if($lastName == '') {
+			$lastName = '.';
+		}
+		
+		return [
+			'first_name' => $firstName,
+			'last_name' => $lastName
+		];
 	}
 }
