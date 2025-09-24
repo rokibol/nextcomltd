@@ -3,12 +3,9 @@
   <div class="customer-status">
       <div class="status-row">
           <div class="customer-id">
-              <span class="label">Customer ID</span>
+              <span class="label">{{ welcome_message }}</span>
               <span class="value">ID-{{ my_id }}</span>
           </div>
-          <button class="copy-btn">
-              <i class="far fa-copy"></i>
-          </button>
       </div>
       {% if IsClubMember %}
       <a href="{{ myclubs }}"><div class="loyalty-badge">
@@ -99,14 +96,14 @@
 </div>
 <script>
     // Add feedback for button presses
-    document.querySelectorAll('button').forEach(button => {
+    /*document.querySelectorAll('button').forEach(button => {
         button.addEventListener('click', function() {
             this.style.opacity = '0.8';
             setTimeout(() => {
                 this.style.opacity = '1';
             }, 150);
         });
-    });
+    });*/
 
     //Link Button click to redirect.
     $('.link-button').click(function() {

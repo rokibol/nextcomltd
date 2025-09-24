@@ -377,4 +377,16 @@ class ModelCompanyClubMemberTree extends Model {
 		);
 		return $info_array;
 	}
+
+	public function IsCustomerAddedToClubInLast30Days($customer_id) {
+		if($customer_id) {
+			$sql = "SELECT customer_id, created_date FROM " . DB_PREFIX . "club_member_list WHERE created_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) AND customer_id = " . $this->db->escape($customer_id) . " LIMIT 1";
+			$query = $this->db->query($sql);
+			$is_added = 0;
+			if(isset($query->row) && isset($query->row['customer_id'])) {
+				$is_added = 1;
+			}
+			return $is_added;
+		}
+	}
 }

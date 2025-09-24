@@ -1,267 +1,388 @@
 {{ header }}
-<div id="account-password" class="container">
-  {% if not mobile_session %}
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  <div class="row">{{ column_left }}
-    {% if column_left and column_right %}
-    {% set class = 'col-sm-6' %}
-    {% elseif column_left or column_right %}
-    {% set class = 'col-sm-9' %}
-    {% else %}
-    {% set class = 'col-sm-12' %}
-    {% endif %}
-    <div id="content" class="{{ class }}">{{ content_top }}
-      <h1>{{ heading_title }}</h1>
-      {% if exists %}
-      <div class="text-danger text-center"><h3 class="text-danger">{{ error_exists }}</h3></div>
-      {% else %}
-      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
-        <fieldset>
-              <legend>{{ text_image }}</legend>
-              <div class="form-group required">
-                <div class="picture-container pull-right">
-                  <div class="picture-control pull-left">
-                    <div class="picture">
-                        <img src="" class="picture-src" id="wizardPicturePreview" title="">
-                        <input type="file" id="wizard-picture" name="image" class="">
-                    </div>
-                    <h6 class="">Choose Picture</h6>
-                  </div>
-                  <div class="button-control pull-right">
-                    <button type="button" class="btn btn-danger" id="remove-image">X</button>
-                  </div>
-                </div>
-              </div>
-        </fieldset>
-        <fieldset>
-          <legend>{{ text_profile }}</legend>
-              <div class="form-group required">
-                <label class="col-sm-2 control-label" for="input-name">{{ entry_name }}</label>
-                <div class="col-sm-10">
-                  <input type="hidden" name="image" value="" />
-                  <input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control" />
-                  {% if error_name %}
-                  <div class="text-danger">{{ error_name }}</div>
-                  {% endif %}
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-father_name">{{ entry_father_name }}</label>
-                <div class="col-sm-10">
-                  <input type="text" name="father_name" value="{{ father_name }}" placeholder="{{ entry_father_name }}" id="input-father_name" class="form-control" />
-                  {% if error_father_name %}
-                  <div class="text-danger">{{ error_father_name }}</div>
-                  {% endif %}
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-mother_name">{{ entry_mother_name }}</label>
-                <div class="col-sm-10">
-                  <input type="text" name="mother_name" value="{{ mother_name }}" placeholder="{{ entry_mother_name }}" id="input-mother_name" class="form-control" />
-                  {% if error_mother_name %}
-                  <div class="text-danger">{{ error_mother_name }}</div>
-                  {% endif %}
-                </div>
-              </div>
-            
+<div class="profile-card">
+  <div class="profile-header">
+      <h1 class="profile-title">Card Registration</h1>
+      <p class="profile-subtitle">Fill in all your details</p>
+  </div>
 
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-id_number">{{ entry_id_number }}</label>
-                <div class="col-sm-4">
-                  <label class="control-label" id="input-id_number">{{ id_number }}</label>
-                  {% if error_id_number %}
-                  <div class="text-danger">{{ error_id_number }}</div>
-                  {% endif %}
-                </div>
-                <label class="col-sm-2 control-label" for="input-occupation">{{ entry_occupation }}</label>
-                <div class="col-sm-4">
-                  <input type="text" name="occupation" value="{{ occupation }}" placeholder="{{ entry_occupation }}" id="input-occupation" class="form-control" />
-                  {% if error_occupation %}
-                  <div class="text-danger">{{ error_occupation }}</div>
-                  {% endif %}
-                </div>
+  <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+      <!-- Photo Upload Section -->
+      <div class="form-section">
+          <div class="section-header">
+              <div class="section-icon">
+                  <i class="fas fa-camera"></i>
               </div>
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-position">{{ entry_position }}</label>
-                <div class="col-sm-4">
-                  <input type="text" name="position" value="{{ position }}" placeholder="{{ entry_position }}" id="input-position" class="form-control" />
-                  {% if error_position %}
-                  <div class="text-danger">{{ error_position }}</div>
-                  {% endif %}
-                </div>
-                <label class="col-sm-2 control-label" for="input-blood_group">{{ entry_blood_group }}</label>
-                <div class="col-sm-4">
-                  <input type="text" name="blood_group" value="{{ blood_group }}" placeholder="{{ entry_blood_group }}" id="input-blood_group" class="form-control" />
-                  {% if error_blood_group %}
-                  <div class="text-danger">{{ error_blood_group }}</div>
-                  {% endif %}
-                </div>
+              <h2 class="section-title">Profile Photo</h2>
+          </div>
+          
+          <div class="photo-section">
+              <div class="photo-upload" id="photo-upload">
+                  <i class="fas fa-camera upload-icon"></i>
+                  <p class="upload-text">Add Photo</p>
+                  <img id="preview-image" src="" alt="Profile Photo">
+                  <input type="file" id="file-input" accept="image/*" name="image">
               </div>
-              <div class="form-group required">
-                <label class="col-sm-2 control-label" for="input-mobile_number">{{ entry_mobile_number }}</label>
-                <div class="col-sm-10">
-                  <input type="text" name="mobile_number" value="{{ mobile_number }}" placeholder="{{ entry_mobile_number }}" id="input-mobile_number" class="form-control" />
-                  {% if error_mobile_number %}
-                  <div class="text-danger">{{ error_mobile_number }}</div>
-                  {% endif %}
-                </div>
+              <button type="button" class="upload-button" id="upload-button">
+                  <i class="fas fa-upload"></i>
+                  Upload Photo
+              </button>
+          </div>
+      </div>
+
+      <!-- Personal Information Section -->
+      <div class="form-section">
+          <div class="section-header">
+              <div class="section-icon">
+                  <i class="fas fa-user"></i>
               </div>
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-email">{{ entry_email }}</label>
-                <div class="col-sm-10">
-                  <input type="text" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
-                  {% if error_email %}
-                  <div class="text-danger">{{ error_email }}</div>
-                  {% endif %}
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-birth_date">{{ entry_birth_date }}</label>
-                <div class="col-sm-4">
-                  <input type="text" name="birth_date" value="{{ birth_date }}" placeholder="{{ entry_birth_date }}" id="input-birth_date" class="form-control" />
-                  {% if error_birth_date %}
-                  <div class="text-danger">{{ error_birth_date }}</div>
-                  {% endif %}
-                </div>
-                <label class="col-sm-2 control-label" for="input-gender">{{ entry_gender }}</label>
-                <div class="col-sm-4">
-                  <input type="text" name="gender" value="{{ gender }}" placeholder="{{ entry_gender }}" id="input-gender" class="form-control" />
-                  {% if error_gender %}
-                  <div class="text-danger">{{ error_gender }}</div>
-                  {% endif %}
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-nid_number">{{ entry_nid_number }}</label>
-                <div class="col-sm-10">
-                  <input type="text" name="nid_number" value="{{ nid_number }}" placeholder="{{ entry_nid_number }}" id="input-nid_number" class="form-control" />
-                  {% if error_nid_number %}
-                  <div class="text-danger">{{ error_nid_number }}</div>
-                  {% endif %}
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-sm-2 control-label" for="input-nationality">{{ entry_nationality }}</label>
-                <div class="col-sm-4">
-                  <input type="text" name="nationality" value="{{ nationality }}" placeholder="{{ entry_nationality }}" id="input-nationality" class="form-control" />
-                  {% if error_nationality %}
-                  <div class="text-danger">{{ error_nationality }}</div>
-                  {% endif %}
-                </div>
-                <label class="col-sm-2 control-label" for="input-religion">{{ entry_religion }}</label>
-                <div class="col-sm-4">
-                  <input type="text" name="religion" value="{{ religion }}" placeholder="{{ entry_religion }}" id="input-religion" class="form-control" />
-                  {% if error_religion %}
-                  <div class="text-danger">{{ error_religion }}</div>
-                  {% endif %}
-                </div>
-              </div>
-        </fieldset>
-        <fieldset>
-          <legend>{{ text_present_address }}</legend>
+              <h2 class="section-title">Personal Information</h2>
+          </div>
+
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-present_village">{{ entry_present_village }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="present_village" value="{{ present_village }}" placeholder="{{ entry_present_village }}" id="input-present_village" class="form-control" />
-              {% if error_present_village %}
-              <div class="text-danger">{{ error_present_village }}</div>
-              {% endif %}
-            </div>
-            <label class="col-sm-2 control-label" for="input-present_post_office">{{ entry_present_post_office }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="present_post_office" value="{{ present_post_office }}" placeholder="{{ entry_present_post_office }}" id="input-present_post_office" class="form-control" />
-              {% if error_present_post_office %}
-              <div class="text-danger">{{ error_present_post_office }}</div>
-              {% endif %}
-            </div>
+              <label class="form-label">
+                  Name <span class="required">*</span>
+              </label>
+              <div class="input-group">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" class="form-input" name="name" value="{{ name }}" placeholder="Enter your full name" required>
+              </div>
           </div>
+
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-present_police_station">{{ entry_present_police_station }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="present_police_station" value="{{ present_police_station }}" placeholder="{{ entry_present_police_station }}" id="input-present_police_station" class="form-control" />
-              {% if error_present_police_station %}
-              <div class="text-danger">{{ error_present_police_station }}</div>
-              {% endif %}
-            </div>
-            <label class="col-sm-2 control-label" for="input-present_district">{{ entry_present_district }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="present_district" value="{{ present_district }}" placeholder="{{ entry_present_district }}" id="input-present_district" class="form-control" />
-              {% if error_present_district %}
-              <div class="text-danger">{{ error_present_district }}</div>
-              {% endif %}
-            </div>
+              <label class="form-label">
+                  Father's Name <span class="required">*</span>
+              </label>
+              <div class="input-group">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" class="form-input" name="father_name" value="{{ father_name }}" placeholder="Enter father's name" required>
+              </div>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend>{{ text_permanent_address }}</legend>
+
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-permanent_village">{{ entry_permanent_village }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="permanent_village" value="{{ permanent_village }}" placeholder="{{ entry_permanent_village }}" id="input-permanent_village" class="form-control" />
-              {% if error_permanent_village %}
-              <div class="text-danger">{{ error_permanent_village }}</div>
-              {% endif %}
-            </div>
-            <label class="col-sm-2 control-label" for="input-permanent_post_office">{{ entry_permanent_post_office }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="permanent_post_office" value="{{ permanent_post_office }}" placeholder="{{ entry_permanent_post_office }}" id="input-permanent_post_office" class="form-control" />
-              {% if error_permanent_post_office %}
-              <div class="text-danger">{{ error_permanent_post_office }}</div>
-              {% endif %}
-            </div>
+              <label class="form-label">
+                  Mother's Name <span class="required">*</span>
+              </label>
+              <div class="input-group">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" class="form-input" name="mother_name" value="{{ mother_name }}" placeholder="Enter mother's name" required>
+              </div>
           </div>
+
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-permanent_police_station">{{ entry_permanent_police_station }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="permanent_police_station" value="{{ permanent_police_station }}" placeholder="{{ entry_permanent_police_station }}" id="input-permanent_police_station" class="form-control" />
-              {% if error_permanent_police_station %}
-              <div class="text-danger">{{ error_permanent_police_station }}</div>
-              {% endif %}
-            </div>
-            <label class="col-sm-2 control-label" for="input-permanent_district">{{ entry_permanent_district }}</label>
-            <div class="col-sm-4">
-              <input type="text" name="permanent_district" value="{{ permanent_district }}" placeholder="{{ entry_permanent_district }}" id="input-permanent_district" class="form-control" />
-              {% if error_permanent_district %}
-              <div class="text-danger">{{ error_permanent_district }}</div>
-              {% endif %}
-            </div>
+              <label class="form-label">ID Number</label>
+              <div class="hidden-id">
+                  <span>ID-{{ id_number }}</span>
+                  <input type="hidden" name="id_number" value="{{ id_number }}">
+              </div>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend>{{ text_referral_details }}</legend>
+
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-referral_name">{{ entry_referral_name }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="referral_name" value="{{ referral_name }}" placeholder="{{ entry_referral_name }}" id="input-referral_name" class="form-control" />
-              {% if error_referral_name %}
-              <div class="text-danger">{{ error_referral_name }}</div>
-              {% endif %}
-            </div>
+              <label class="form-label">Occupation</label>
+              <div class="input-group">
+                  <i class="fas fa-briefcase input-icon"></i>
+                  <input type="text" class="form-input" name="occupation" value="{{ occupation }}" placeholder="Enter your occupation">
+              </div>
           </div>
+
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-referral_mobile">{{ entry_referral_mobile }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="referral_mobile_no" value="{{ referral_mobile_no }}" placeholder="{{ entry_referral_mobile }}" id="input-referral_mobile" class="form-control" />
-              {% if error_referral_mobile %}
-              <div class="text-danger">{{ error_referral_mobile }}</div>
-              {% endif %}
-            </div>
+              <label class="form-label">Position</label>
+              <div class="input-group">
+                  <i class="fas fa-chart-line input-icon"></i>
+                  <input type="text" class="form-input" name="position" value="{{ position }}" placeholder="Enter your position">
+              </div>
           </div>
-        </fieldset>
-        <div class="buttons clearfix">
-          <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
-          <div class="pull-right">
-            <input type="submit" value="{{ button_continue }}" class="btn btn-primary" />
+
+          <div class="form-group">
+              <label class="form-label">Blood Group</label>
+              <div class="input-group">
+                  <i class="fas fa-tint input-icon"></i>
+                  <select class="form-select" name="blood_group">
+                      <option value="">Select Blood Group</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                  </select>
+              </div>
           </div>
-        </div>
-      </form>
-      {% endif %}
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
+
+          <div class="form-group">
+              <label class="form-label">
+                  Mobile Number
+              </label>
+              <div class="input-group">
+                  <i class="fas fa-phone input-icon"></i>
+                  <input type="tel" class="form-input" name="mobile_number" value="{{ mobile_number }}" placeholder="Enter mobile number" required>
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">
+                  Email
+              </label>
+              <div class="input-group">
+                  <i class="fas fa-envelope input-icon"></i>
+                  <input type="email" class="form-input" name="email" value="{{ email }}" placeholder="Enter email address" required>
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <div class="input-group">
+                  <i class="fas fa-calendar input-icon"></i>
+                  <input type="date" class="form-input" name="birth_date" value="{{ birth_date }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Gender</label>
+              <div class="input-group">
+                  <i class="fas fa-venus-mars input-icon"></i>
+                  <select class="form-select" name="gender" value="{{ gender }}">
+                      <option value="">Select Gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                  </select>
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">NID / Birth Certificate No.</label>
+              <div class="input-group">
+                  <i class="fas fa-id-card input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter NID or birth certificate number" name="nid_number" value="{{ nid_number }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Nationality</label>
+              <div class="input-group">
+                  <i class="fas fa-globe input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter your nationality" name="nationality" value="{{ nationality }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Religion</label>
+              <div class="input-group">
+                  <i class="fas fa-pray input-icon"></i>
+                  <select class="form-select" name="religion">
+                      <option value="">Select Religion</option>
+                      <option value="islam">Islam</option>
+                      <option value="christianity">Christianity</option>
+                      <option value="hinduism">Hinduism</option>
+                      <option value="buddhism">Buddhism</option>
+                      <option value="other">Other</option>
+                  </select>
+              </div>
+          </div>
+      </div>
+
+      <!-- Present Address Section -->
+      <div class="form-section">
+          <div class="section-header">
+              <div class="section-icon">
+                  <i class="fas fa-home"></i>
+              </div>
+              <h2 class="section-title">Present Address</h2>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Village</label>
+              <div class="input-group">
+                  <i class="fas fa-house-user input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter village name" name="present_village" value="{{ present_village }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Post Office</label>
+              <div class="input-group">
+                  <i class="fas fa-mail-bulk input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter post office" name="present_post_office" value="{{ present_post_office }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Police Station</label>
+              <div class="input-group">
+                  <i class="fas fa-building input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter police station" name="present_police_station" value="{{ present_police_station }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">District</label>
+              <div class="input-group">
+                  <i class="fas fa-map-marker-alt input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter district" name="present_district" value="present_district">
+              </div>
+          </div>
+      </div>
+
+      <!-- Permanent Address Section -->
+      <div class="form-section">
+          <div class="section-header">
+              <div class="section-icon">
+                  <i class="fas fa-house-user"></i>
+              </div>
+              <h2 class="section-title">Permanent Address</h2>
+          </div>
+
+          <div class="same-address">
+              <input type="checkbox" id="same-address" class="checkbox">
+              <label for="same-address">Same as present address</label>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Village</label>
+              <div class="input-group">
+                  <i class="fas fa-house-user input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter village name" id="permanent-village" name="permanent_village" value="{{ permanent_village }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Post Office</label>
+              <div class="input-group">
+                  <i class="fas fa-mail-bulk input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter post office" id="permanent-post" name="permanent_post_office" value="{{ permanent_post_office }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Police Station</label>
+              <div class="input-group">
+                  <i class="fas fa-building input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter police station" id="permanent-police" name="permanent_police_station" value="{{ permanent_police_station }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">District</label>
+              <div class="input-group">
+                  <i class="fas fa-map-marker-alt input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter district" id="permanent-district" name="permanent_district" value="{{ permanent_district }}">
+              </div>
+          </div>
+      </div>
+
+      <!-- Referral Details Section -->
+      <div class="form-section">
+          <div class="section-header">
+              <div class="section-icon">
+                  <i class="fas fa-user-friends"></i>
+              </div>
+              <h2 class="section-title">Referral Details</h2>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Name</label>
+              <div class="input-group">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter referrer name" name="referral_name" value="{{ referral_name }}">
+              </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Mobile</label>
+              <div class="input-group">
+                  <i class="fas fa-phone input-icon"></i>
+                  <input type="text" class="form-input" placeholder="Enter referrer mobile number" name="referral_mobile_no" value="{{ referral_mobile_no }}">
+              </div>
+          </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+          <button type="button" class="cancel-button" id="cancel_button">
+              <i class="fas fa-times"></i>
+              Cancel
+          </button>
+          <button type="submit" class="submit-button">
+              <i class="fas fa-save"></i>
+              Save Profile
+          </button>
+      </div>
+  </form>
 </div>
+
+<script>
+  // Photo upload functionality
+  const photoUpload = document.getElementById('photo-upload');
+  const fileInput = document.getElementById('file-input');
+  const previewImage = document.getElementById('preview-image');
+  const uploadButton = document.getElementById('upload-button');
+
+  // Click on the upload area to open file dialog
+  photoUpload.addEventListener('click', () => {
+      fileInput.click();
+  });
+
+  // Or click the upload button
+  uploadButton.addEventListener('click', () => {
+      fileInput.click();
+  });
+
+  // Handle file selection
+  fileInput.addEventListener('change', function() {
+      const file = this.files[0];
+      if (file) {
+          const reader = new FileReader();
+          
+          reader.addEventListener('load', function() {
+              previewImage.src = reader.result;
+              previewImage.style.display = 'block';
+              photoUpload.querySelector('.upload-icon').style.display = 'none';
+              photoUpload.querySelector('.upload-text').style.display = 'none';
+          });
+          
+          reader.readAsDataURL(file);
+      }
+  });
+
+  // Same address functionality
+  const sameAddressCheckbox = document.getElementById('same-address');
+  const cancel_button = document.getElementById('cancel_button');
+  const permanentVillage = document.getElementById('permanent-village');
+  const permanentPost = document.getElementById('permanent-post');
+  const permanentPolice = document.getElementById('permanent-police');
+  const permanentDistrict = document.getElementById('permanent-district');
+
+  sameAddressCheckbox.addEventListener('change', function() {
+      if (this.checked) {
+          // Copy values from present address to permanent address
+          permanentVillage.value = document.querySelector('input[placeholder="Enter village name"]').value;
+          permanentPost.value = document.querySelector('input[placeholder="Enter post office"]').value;
+          permanentPolice.value = document.querySelector('input[placeholder="Enter police station"]').value;
+          permanentDistrict.value = document.querySelector('input[placeholder="Enter district"]').value;
+          
+          // Disable permanent address fields
+          permanentVillage.disabled = true;
+          permanentPost.disabled = true;
+          permanentPolice.disabled = true;
+          permanentDistrict.disabled = true;
+      } else {
+          // Enable permanent address fields
+          permanentVillage.disabled = false;
+          permanentPost.disabled = false;
+          permanentPolice.disabled = false;
+          permanentDistrict.disabled = false;
+      }
+  });
+
+  cancel_button.addEventListener('click', function() {
+      window.location.href = '{{ back }}';
+  });
+
+  const dobInput = document.querySelector('input[type="date"]');
+  const today = new Date();
+  const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+  dobInput.max = maxDate.toISOString().split('T')[0];
+</script>
 {{ footer }}

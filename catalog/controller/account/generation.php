@@ -90,7 +90,7 @@ class ControllerAccountGeneration extends Controller {
 
 		$this->load->model('account/customer');
 
-		if (isset($this->request->get['parent']) && $this->request->get['parent'] != '#') {
+		if (isset($this->request->get['parent']) && $this->request->get['parent'] != '0') {
 			$customer_id = $this->request->get['parent'];
 		
 			$generation_data = $this->model_account_customer->getCustomerFirstGeneration($customer_id);

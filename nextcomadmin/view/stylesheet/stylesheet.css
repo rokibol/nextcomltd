@@ -178,7 +178,7 @@ a:hover, a:focus {
 }
 
 #column-left {
-    width: 245px;
+    width: 235px;
     height: 100%;
     overflow: auto;
     background-color: #025d6f;
@@ -228,7 +228,7 @@ a:hover, a:focus {
 
     #column-left + #content, #column-left + #content + #footer {
         left: 0px;
-        margin-left: 245px;
+        margin-left: 235px;
     }
 
     #column-left.active + #content, #column-left.active + #content + #footer {

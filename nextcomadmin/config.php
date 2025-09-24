@@ -1,11 +1,11 @@
 <?php
 // HTTP
-define('HTTP_SERVER', 'http://192.168.154.103/nextcomltd/nextcomadmin/');
-define('HTTP_CATALOG', 'http://192.168.154.103/nextcomltd/');
+define('HTTP_SERVER', 'http://192.168.154.102/nextcomltd/nextcomadmin/');
+define('HTTP_CATALOG', 'http://192.168.154.102/nextcomltd/');
 
 // HTTPS
-define('HTTPS_SERVER', 'http://192.168.154.103/nextcomltd/nextcomadmin/');
-define('HTTPS_CATALOG', 'http://192.168.154.103/nextcomltd/');
+define('HTTPS_SERVER', 'http://192.168.154.102/nextcomltd/nextcomadmin/');
+define('HTTPS_CATALOG', 'http://192.168.154.102/nextcomltd/');
 
 // DIR
 define('DIR_APPLICATION', 'D:/wamp64/www/nextcomltd/nextcomadmin/');

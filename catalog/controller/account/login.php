@@ -108,7 +108,6 @@ class ControllerAccountLogin extends Controller {
 				}
 			}
 
-			// Added strpos check to pass McAfee PCI compliance test (http://forum.opencart.com/viewtopic.php?f=10&t=12043&p=151494#p151295)
 			if (isset($this->request->post['redirect']) && $this->request->post['redirect'] != $this->url->link('account/logout', '', true) && (strpos($this->request->post['redirect'], $this->config->get('config_url')) !== false || strpos($this->request->post['redirect'], $this->config->get('config_ssl')) !== false)) {
 				$this->response->redirect(str_replace('&amp;', '&', $this->request->post['redirect']));
 			} else {
@@ -246,5 +245,33 @@ class ControllerAccountLogin extends Controller {
 		}
 
 		return !$this->error;
+	}
+
+	public function customer_login() {
+		$json = array();
+		$this->load->model('account/customer');
+		$this->load->language('account/login');
+
+		if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
+			// Unset guest
+			unset($this->session->data['guest']);
+
+			// Default Shipping Address
+			$this->load->model('account/address');
+
+			if (isset($this->request->post['redirect']) && $this->request->post['redirect'] != $this->url->link('account/logout', '', true) && (strpos($this->request->post['redirect'], $this->config->get('config_url')) !== false || strpos($this->request->post['redirect'], $this->config->get('config_ssl')) !== false)) {
+				$json['redirect'] = str_replace('&amp;', '&', $this->request->post['redirect']);
+			} else {
+				$json['redirect'] = $this->url->link('account/account', '', true);
+			}
+		} else {
+			$json['error'] = $this->error;
+			$json['redirect'] = '';
+		}
+
+		$this->response->addHeader('Content-type: text/json');
+		$this->response->addHeader('Content-Type: application/json');
+		$this->response->addHeader('Access-Control-Allow-Origin: *');
+		$this->response->setOutput(json_encode($json));
 	}
 }

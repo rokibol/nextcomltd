@@ -1,0 +1,95 @@
+{{ header }}
+<div class="success-card">
+  <div class="success-icon">
+      <i class="fas fa-check"></i>
+  </div>
+  
+  <div class="success-content">
+      <h1 class="success-title">Account Created Successfully!</h1>
+      <p class="success-message">Congratulations! Your account has been created and is ready to use.</p>
+      
+      <div class="account-details">
+          <div class="detail-item">
+              <span class="detail-label">Account Number:</span>
+              <span class="detail-value">ID-{{ shopper_id }}</span>
+          </div>
+          <div class="detail-item">
+              <span class="detail-label">Account Type:</span>
+              <span class="detail-value">Shopper</span>
+          </div>
+          <div class="detail-item">
+              <span class="detail-label">Status:</span>
+              <span class="detail-value" style="color: var(--success);">Approval Pending</span>
+          </div>
+      </div>
+      
+      <p class="success-message">We've sent a confirmation email to your registered address.</p>
+  </div>
+  
+  <div class="success-actions">
+      <button class="home-button" id="home-button">
+          <i class="fas fa-home"></i>
+          Go to Account Home
+      </button>
+  </div>
+</div>
+
+<div class="next-steps">
+  <h2 class="steps-title">What's Next?</h2>
+  <ul class="steps-list">
+      <li class="step-item">
+          <div class="step-icon">
+              <i class="fas fa-credit-card"></i>
+          </div>
+          <div class="step-content">
+              <h3 class="step-title">Sells</h3>
+              <p class="step-description">Continue your business and make happy your customer by points.</p>
+          </div>
+      </li>
+      <li class="step-item">
+          <div class="step-icon">
+              <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="step-content">
+              <h3 class="step-title">Secure Your Account</h3>
+              <p class="step-description">Set up two-factor authentication for added security</p>
+          </div>
+      </li>
+      <li class="step-item">
+          <div class="step-icon">
+              <i class="fas fa-rocket"></i>
+          </div>
+          <div class="step-content">
+              <h3 class="step-title">Explore Features</h3>
+              <p class="step-description">Discover all the tools available to manage your finances</p>
+          </div>
+      </li>
+  </ul>
+</div>
+<script>
+    // Add feedback for button presses
+    /*document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', function() {
+            this.style.opacity = '0.8';
+            setTimeout(() => {
+                this.style.opacity = '1';
+            }, 150);
+        });
+    });*/
+    
+    // Home button functionality
+    document.getElementById('home-button').addEventListener('click', function() {
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+        this.disabled = true;
+        window.location = '{{ account_home }}';
+    });
+    
+    // Simulate loading animation
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add slight delay to ensure animations trigger
+        setTimeout(() => {
+            document.body.classList.add('loaded');
+        }, 100);
+    });
+</script>
+{{ footer }}

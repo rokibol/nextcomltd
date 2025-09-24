@@ -1,74 +1,33 @@
 {{ header }}
-<div id="shopkeeper-transaction" class="container">
-  {% if not mobile_session%}
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  <div class="row">{{ column_left }}
-    {% if column_left and column_right %}
-    {% set class = 'col-sm-6' %}
-    {% elseif column_left or column_right %}
-    {% set class = 'col-sm-9' %}
-    {% else %}
-    {% set class = 'col-sm-12' %}
-    {% endif %}
-    <div id="content" class="{{ class }}">{{ content_top }}
-      <h1>{{ heading_title }}</h1>
-      <div class="row">
-        <div class="col-sm-12">
-          <ul class="income_total_container">
-            <li>
-              
-                <button class="btn btn-primary" type="button" id="btn_transaction_income">{{ btn_transaction_income }}</button>
-                <div class="col-sm-2 text-left" id="spinner_container">
-                  <div class="loader"></div>
-                </div>
-              
-            </li>
-            <li>
-              <div class="col-sm-2" id="transaction_income_balance">0.00</div>
-            </li>
-            <li>
-              
-                <div class="col-sm-2 balance_add_button_container">
-                  <button class="btn btn-primary" type="button" id="button_add">Add</button>
-                </div>
-              
-            </li>
-          </ul>
+<div class="container">
+  <div class="data-table-container" id="agent_withdraw_history_container">
+    <div class="status-row">
+        <div class="customer-id">
+          <h3>Transaction Income Total</h3>
         </div>
-        
+        <button class="copy-btn" id="button_add">
+          <i class="fas fa-plus-circle"></i>
+        </button>
+    </div>
+    <div class="status-row">
+        <div class="customer-id">
+          <h3 id="transaction_income_balance">00</h3>
+        </div>
+    </div>
+  </div>
+
+  <div class="data-table-container" id="transaction_income_history_container">
+    <div class="status-row">
+      <div class="customer-id">
+        <h3>Transaction Income History</h3>
       </div>
-      <hr/>
-      <div class="table-responsive">
-        <table class="table table-bordered table-hover" id="tbl_transaction_income">
-          <thead>
-            <tr>
-              <td class="text-right">{{ column_serial }}</td>
-              <td class="text-left">{{ column_customer_id }}</td>
-              <td class="text-right">{{ entry_transaction_amount }}</td>
-              <td class="text-left">{{ entry_transaction_date }}</td>
-              <td class="text-right">{{ entry_earned_point }}</td>
-            </tr>
-          </thead>
-          <tbody>
-          </tbody>
-        </table>
-      </div>
-      <div class="row">
-        <div class="col-sm-6 text-left">{{ pagination }}</div>
-        <div class="col-sm-6 text-right">{{ results }}</div>
-      </div>
-      <div class="buttons clearfix">
-        <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
-      </div>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
+      <button class="copy-btn" id="transaction_income_history_button">
+        <i class="fa fa-refresh"></i>
+      </button>
+    </div>
+  </div>
 </div>
-<script type="text/javascript"><!--
+<script type="text/javascript">
   $(document).ready(function() {
       $("#tbl_transaction_income").hide();
       $("#spinner_container").hide();
@@ -89,11 +48,12 @@
             var totalValue = parseFloat(json["transaction_income_total"]);
             if(totalValue > 0)
             {
-              $("#button_add").show();
+              //$("#button_add").show();
             }
             else
             {
-              $("#button_add").hide();
+              //$("#button_add").hide();
+              $("#transaction_income_balance").text("00.00");
             }
           },
           error: function(xhr, ajaxOptions, thrownError) {
@@ -101,7 +61,8 @@
           }
       });
   });
-  $(document).delegate('#btn_transaction_income', 'click', function() {
+
+  $(document).delegate('#transaction_income_history_button', 'click', function() {
     $.ajax({
           url: 'index.php?route=account/shopkeeper_transaction_income/transaction_income',
           type: 'get',
@@ -111,6 +72,24 @@
             $("#tbl_transaction_income").hide();
           },
           success: function(json) {
+            var history_table = '';
+            history_table += '<table class="data-table" id="transaction_history">';
+                history_table += '<thead>';
+                    history_table += '<tr>';
+                        history_table += '<th>SL</th>';
+                        history_table += '<th>Customer ID</th>';
+                        history_table += '<th>Amount</th>';
+                        history_table += '<th>Date Time</th>';
+                        history_table += '<th>Earned Point</th>';
+                    history_table += '</tr>';
+                history_table += '</thead>';
+                history_table += '<tbody>';
+                    
+                history_table += '</tbody>';
+            history_table += '</table>';
+
+            $('#transaction_income_history_container').append(history_table);
+
             var table_row = '';
             $(json).each(function(index, value) {
               table_row += '<tr>';
@@ -121,8 +100,7 @@
                 table_row += '<td class="text-right">'+value['earned_point']+'</td>';
               table_row += '</tr>';
             });
-            $("#tbl_transaction_income tbody").empty().append(table_row);
-            $("#tbl_transaction_income").show();
+            $("#transaction_history tbody").empty().append(table_row);
             $("#spinner_container").hide();
           },
           error: function(xhr, ajaxOptions, thrownError) {
@@ -130,10 +108,15 @@
           }
       });
   });
+
   $(document).delegate('#button_add', 'click', function(e) {
     e.preventDefault();
+
     var amount = floorFigure($("#transaction_income_balance").text(), 5);
-    modalConfirmation(amount);
+    //if(amount > 0) 
+    {
+      modalConfirmation(amount);
+    }
   });
 
   function floorFigure(figure, decimals){
@@ -146,7 +129,7 @@
     $('#modal-confirm').remove();
     
     var confirm_dialog = '';
-    confirm_dialog += '<div class="modal-dialog">';
+    /*confirm_dialog += '<div class="modal-dialog">';
       confirm_dialog += '<div class="modal-content">';
         confirm_dialog += '<div class="modal-header">';
             confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
@@ -170,11 +153,39 @@
           confirm_dialog += '</div>';
         confirm_dialog += '</div>';
       confirm_dialog += '</div>';
-    confirm_dialog += '</div>';
+    confirm_dialog += '</div>';*/
 
-    $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+    confirm_dialog += '<div class="modal-dialog modal-dialog-centered">';
+      confirm_dialog += '<div class="modal-content">';
+          confirm_dialog += '<div class="modal-header">';
+              confirm_dialog += '<h5 class="modal-title" id="confirmationModalLabel">Confirmation</h5>';
+              confirm_dialog += '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>';
+          confirm_dialog += '</div>';
+          confirm_dialog += '<div class="modal-body">';
+              confirm_dialog += '<div class="modal-icon">';
+                  confirm_dialog += '<i class="fas fa-question-circle"></i>';
+              confirm_dialog += '</div>';
+              confirm_dialog += '<p class="modal-message">Are you sure you want to add amount <span class="amount">'+amount+'</span>?</p>';
+          confirm_dialog += '</div>';
+          confirm_dialog += '<div class="modal-footer">';
+              confirm_dialog += '<button type="button" class="btn btn-modal btn-no" data-bs-dismiss="modal">No</button>';
+              confirm_dialog += '<button type="button" class="btn btn-modal btn-yes" id="confirmYes" onclick="addTransactionIncome('+amount+');">Yes</button>';
+          confirm_dialog += '</div>';
+      confirm_dialog += '</div>';
+  confirm_dialog += '</div>';
+
+    //$('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
+    $('body').prepend('<div class="modal fade" id="modal-confirm" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">' + confirm_dialog + '</div>');
     
-    $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+    //$('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
+
+    /*const jsModal = new bootstrap.Modal(document.getElementById('modal-confirm'));
+    jsModal.show();*/
+
+    // Initialize modal with options to prevent closing on outside click
+    var modalElement = document.getElementById('modal-confirm');
+    var myModal = new bootstrap.Modal(modalElement, {backdrop: 'static', keyboard: false});
+    myModal.show();
   }
 
   function addTransactionIncome(amount) {
@@ -200,5 +211,5 @@
           }
       });
   }
-//--></script>
+</script>
 {{ footer }}

@@ -1,158 +1,93 @@
 {{ header }}
-<div id="account-register" class="container">
-  {% if not mobile_session %}
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  {% if error_warning %}
-  <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
-  {% endif %}
-  <div class="row">{{ column_left }}
-    {% if column_left and column_right %}
-    {% set class = 'col-sm-6' %}
-    {% elseif column_left or column_right %}
-    {% set class = 'col-sm-9' %}
-    {% else %}
-    {% set class = 'col-sm-12' %}
-    {% endif %}
-    <div id="content" class="{{ class }}">{{ content_top }}
-      <h1>{{ heading_title }}</h1>
-      {% if not mobile_session %}
-        <p>{{ text_account_already }}</p>
-      {% endif %}
-      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal" id="shopkeeper_register">
-        <fieldset>
-          <legend>{{ text_reference }}</legend>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-reference_customer">{{ entry_reference_customer }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="reference_customer_id" value="{{ reference_customer_id }}" placeholder="{{ entry_reference_customer_id }}" id="input-reference_customer" class="form-control" />
-              {% if error_reference_customer_id %}
-              <div class="text-danger">{{ error_reference_customer_id }}</div>
-              {% endif %}
-            </div>
-          </div>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-introducer_customer">{{ entry_introducer_customer }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="introducer_customer_id" value="{{ introducer_customer_id }}" placeholder="{{ entry_introducer_customer_id }}" id="input-introducer_customer" class="form-control" />
-              {% if error_introducer_customer_id %}
-              <div class="text-danger">{{ error_introducer_customer_id }}</div>
-              {% endif %}
-            </div>
-          </div>
-          <legend>{{ text_shope_details }}</legend>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="company_branch_id">{{ entry_company_branch }}</label>
-            <div class="col-sm-10">
-              <input type="hidden" name="hidden_company_branch_id" value="{{ company_branch_id }}" id="input_hidden_company_branch_id"/>
-              <select name="company_branch_id" id="company_branch_id" class="form-control">
-              </select>
-              {% if error_company_branch_id %}
-              <div class="text-danger">{{ error_company_branch_id }}</div>
-              {% endif %}
-            </div>
-          </div>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-shop_name">{{ entry_shop_name }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="shop_name" value="{{ shop_name }}" placeholder="{{ entry_shop_name }}" id="input-shop_name" class="form-control" />
-              {% if error_shop_name %}
-              <div class="text-danger">{{ error_shop_name }}</div>
-              {% endif %} </div>
-          </div>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-owner_name">{{ entry_owner_name }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="owner_name" value="{{ owner_name }}" placeholder="{{ entry_owner_name }}" id="input-owner_name" class="form-control" />
-              {% if error_owner_name %}
-              <div class="text-danger">{{ error_owner_name }}</div>
-              {% endif %} </div>
-          </div>
-          <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-nid_number">{{ entry_nid_number }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="nid_number" value="{{ nid_number }}" placeholder="{{ entry_nid_number }}" id="input-nid_number" class="form-control" />
-              {% if error_nid_number %}
-              <div class="text-danger">{{ error_nid_number }}</div>
-              {% endif %} </div>
-          </div>
-        </fieldset>
-        <fieldset id="account">
-          <legend>{{ text_your_details }}</legend>
-          {#<div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-firstname">{{ entry_firstname }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="firstname" value="{{ firstname }}" placeholder="{{ entry_firstname }}" id="input-firstname" class="form-control" />
-              {% if error_firstname %}
-              <div class="text-danger">{{ error_firstname }}</div>
-              {% endif %} </div>
-          </div>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-lastname">{{ entry_lastname }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="lastname" value="{{ lastname }}" placeholder="{{ entry_lastname }}" id="input-lastname" class="form-control" />
-              {% if error_lastname %}
-              <div class="text-danger">{{ error_lastname }}</div>
-              {% endif %} </div>
-          </div>#}
-          <div class="form-group required" id="email_container">
-            <label class="col-sm-2 control-label" for="input-email">{{ entry_email }}</label>
-            <div class="col-sm-10">
-              <input type="email" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
-              {% if error_email %}
-              <div class="text-danger">{{ error_email }}</div>
-              {% endif %} </div>
-          </div>
-          <div class="form-group" id="shop_area_container">
-            <label class="col-sm-2 control-label"><i class="fa fa-star" style="color:red;font-size: 8px;margin-right: 5px;" aria-hidden="true"></i>Shop Area</label>
+<div class="registration-card">
+  <div class="registration-header">
+      <h1 class="registration-title">Create Seller Account</h1>
+      <p class="registration-subtitle">Start selling in just a few simple steps</p>
+  </div>
+
+  <form action="{{ action }}" method="post" enctype="multipart/form-data" class="registration-form" id="registration-form">
+    <div class="form-group">
+        <label class="form-label">
+            Agent <span class="required">*</span>
+        </label>
+        <div class="input-group">
+            <i class="fas fa-globe input-icon"></i>
+            <input type="hidden" name="hidden_company_branch_id" value="{{ company_branch_id }}" id="input_hidden_company_branch_id"/>
+            <select class="form-select" id="company_branch_id" name="company_branch_id" required>
+            </select>
+            <i class="fas fa-exclamation-circle error-icon"></i>
+        </div>
+        <div class="error-message" id="agent-error">Please select your agent</div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">
+            Shop Name <span class="required">*</span>
+        </label>
+        <div class="input-group">
+            <i class="fas fa-user-friends input-icon"></i>
+            <input type="text" class="form-input" id="input-shop_name" name="shop_name" value="{{ shop_name }}" placeholder="Enter shop name">
+            <i class="fas fa-exclamation-circle error-icon"></i>
+        </div>
+        <div class="error-message" id="shop_name-error">Please enter shop name</div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">
+            Owner Name <span class="required">*</span>
+        </label>
+        <div class="input-group">
+            <i class="fas fa-user-friends input-icon"></i>
+            <input type="text" class="form-input" id="input-owner_name" name="owner_name" value="{{ owner_name }}" placeholder="Enter owner name">
+            <i class="fas fa-exclamation-circle error-icon"></i>
+        </div>
+        <div class="error-message" id="owner_name-error">Please enter owner name</div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">
+            NID Number <span class="required">*</span>
+        </label>
+        <div class="input-group">
+            <i class="fas fa-user-friends input-icon"></i>
+            <input type="text" class="form-input" name="nid_number" value="{{ nid_number }}" id="input-nid_number" placeholder="Enter NID number">
+            <i class="fas fa-exclamation-circle error-icon"></i>
+        </div>
+        <div class="error-message" id="reference-error">Please enter NID Number</div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">
+            Shop Area <span class="required">*</span>
+        </label>
+        <div class="input-group" id="shop_area_container">
+            <i class="fas fa-globe input-icon"></i>
             <input type="hidden" name="hidden_shop_area_id" value="{{ shop_area_id }}" id="input_hidden_shop_area_id"/>
-            {% if error_hidden_shop_area_id %}
-              <div class="text-danger">{{ error_hidden_shop_area_id }}</div>
-            {% endif %}
-          </div>
-          {% if mainstatus == 1 and beetc_sms_shopper_registration_status == 1 %}
-            <div class="form-group required" id="beetc_otp_box">
-              <label class="col-sm-2 control-label" for="input-telephone">{{ entry_telephone }}</label>
-              <div class="col-sm-10">
-                <div class="input-group telephoneerror" >
-                  <input type="tel" name="telephone" value="{{ telephone }}" placeholder="{{ entry_telephone }}" id="input-telephone" class="form-control " />
-                  <span class="input-group-btn"><button type="button" id="verify" class="btn btn-danger btnverify"><i class="fa fa-check" aria-hidden="true"></i> {{ beetc_sms_shopper_reg_button_otpverify }}</button></span>
-                </div>
-              </div>
-            </div>
-            
-            <div class="form-group inputotp" id="otpverify" style="display:none;">
-              <div class="form-group otperror" id="successmsg"></div>
-              <div class="text-center">
-                <input name="otp" maxlength="6" id="myInput" class="otpinput">
-                <div id="loadtelephone"></div><br>
-                <div style="color:#229dcc; font-size:15px; font-weight: bold;" id="counter"></div>
-                <br><button type="button" id="resendotp" style="display:none;" class="btn btn-info"><strong>{{ beetc_sms_shopper_reg_button_resend }} We can <i class="fa fa-repeat"></i> Resend it.</strong></button>
-              </div>
-            </div>
-          {% else %}
-            <div class="form-group required">
-              <label class="col-sm-2 control-label" for="input-telephone">{{ entry_telephone }}</label>
-              <div class="col-sm-10">
-                <input type="tel" name="telephone" value="{{ telephone }}" placeholder="{{ entry_telephone }}" id="input-telephone" class="form-control" />
-                {% if error_telephone %}
-                <div class="text-danger">{{ error_telephone }}</div>
-                {% endif %} </div>
-            </div>
-          {% endif %}
-        </fieldset>
-        
-        <fieldset>
-          <legend>{{ text_shop_contract }}</legend>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-calculation_type">{{ entry_calculation_type }}</label>
-            <div class="col-sm-10">
-              <select name="calculation_type_id" id="calculation_type_id" class="form-control">
-                <option value="0" selected>[Please select]</option>
+            <i class="fas fa-exclamation-circle error-icon"></i>
+        </div>
+        <div class="error-message" id="shop_area-error">Please select your shop area</div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">
+            Telephone <span class="required">*</span>
+        </label>
+        <div class="input-group">
+            <i class="fas fa-user-friends input-icon"></i>
+            <input type="text" class="form-input" id="input-telephone" name="telephone" placeholder="Telephone">
+            <i class="fas fa-exclamation-circle error-icon"></i>
+        </div>
+        <div class="error-message" id="telephone-error">Please enter telephone</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+          Calculation Type <span class="required">*</span>
+      </label>
+      <div class="input-group">
+          <i class="fas fa-globe input-icon"></i>
+          <select class="form-select" name="calculation_type_id" id="calculation_type_id" required>
+              <option value="0" selected disabled>[Please Select]</option>
               {% for calculation_type in calculation_types %}
                 {% if calculation_type_id == calculation_type.calculation_type_id %}
                   <option value={{ calculation_type.calculation_type_id }} selected>{{ calculation_type.calculation_type }}</option>
@@ -160,409 +95,514 @@
                   <option value={{ calculation_type.calculation_type_id }}>{{ calculation_type.calculation_type }}</option>
                 {% endif %}
               {% endfor %}
-              </select>
-              {% if error_calculation_type_id %}
-              <div class="text-danger">{{ error_calculation_type_id }}</div>
-              {% endif %} 
-            </div>
-          </div>
-          <div class="form-group required" id="calculation_amount_container">
-            <label class="col-sm-2 control-label" for="input-calculation_amount">{{ entry_calculation_amount }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="calculation_amount" value="{{ calculation_amount }}" placeholder="{{ entry_calculation_amount }}" id="input-calculation_amount" class="form-control" />
-              {% if error_calculation_amount %}
-              <div class="text-danger">{{ error_calculation_amount }}</div>
-              {% endif %} </div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>{{ text_your_password }}</legend>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-password">{{ entry_password }}</label>
-            <div class="col-sm-10">
-              <input type="password" name="password" value="{{ password }}" placeholder="{{ entry_password }}" id="input-password" class="form-control" />
-              {% if error_password %}
-              <div class="text-danger">{{ error_password }}</div>
-              {% endif %} </div>
-          </div>
-          <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-confirm">{{ entry_confirm }}</label>
-            <div class="col-sm-10">
-              <input type="password" name="confirm" value="{{ confirm }}" placeholder="{{ entry_confirm }}" id="input-confirm" class="form-control" />
-              {% if error_confirm %}
-              <div class="text-danger">{{ error_confirm }}</div>
-              {% endif %} </div>
-          </div>
-        </fieldset>
-        {{ captcha }}
-        {% if text_agree %}
-        <div class="buttons">
-          <div class="pull-right">{{ text_agree }}
-            {% if agree %}
-            <input type="checkbox" name="agree" value="1" checked="checked" />
-            {% else %}
-            <input type="checkbox" name="agree" value="1" />
-            {% endif %}
-            &nbsp;
-            <input type="submit" value="{{ button_continue }}" class="btn btn-primary continue" />
-          </div>
+          </select>
+          <i class="fas fa-exclamation-circle error-icon"></i>
+      </div>
+      <div class="error-message" id="calculation_type-error">Please select calculation type</div>
+  </div>
+  <div class="form-group">
+        <label class="form-label">
+            Calculation Amount <span class="required">*</span>
+        </label>
+        <div class="input-group">
+            <i class="fas fa-user-friends input-icon"></i>
+            <input type="text" class="form-input" id="input-calculation_amount" name="calculation_amount" value="{{ calculation_amount }}" placeholder="Enter calculation amount">
+            <i class="fas fa-exclamation-circle error-icon"></i>
         </div>
-        {% else %}
-        <div class="buttons">
-          <div class="pull-right">
-            <input type="submit" value="{{ button_continue }}" class="btn btn-primary continue" />
-          </div>
-        </div>
-        {% endif %}
-      </form>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-    <script type="text/javascript"><!--
-      $("#shopkeeper_register").submit(function() {
-        $(":submit", this).attr("disabled", "disabled");
-      });
-    //--></script>
-    <script type="text/javascript"><!--
-      $('input[name=\'reference_customer_id\']').on('change', function() {
-        $.ajax({
-          url: 'index.php?route=account/register/find_reference&reference_id=' + this.value,
-          dataType: 'json',
-          success: function(json) {
-            $('.reference-danger').remove();
-            $('.reference-success').remove();
-            $('.text-danger').remove();
-            $('.text-success').remove();
-            if(json['error'])
-            {
-              $('input[name=\'reference_customer_id\']').after('<div class="text-danger reference-danger">'+json['error']+'</div>');
-            }
-            else if(json['success'])
-            {
-              $('input[name=\'reference_customer_id\']').after('<div class="text-success reference-success">'+json['success']+'</div>');
-            }
-          },
-          error: function(xhr, ajaxOptions, thrownError) {
-            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
-          }
-        });
-      });
-
-      $('input[name=\'introducer_customer_id\']').on('change', function() {
-        $.ajax({
-          url: 'index.php?route=account/register/find_reference&reference_id=' + this.value,
-          dataType: 'json',
-          success: function(json) {
-            $('.introducer-danger').remove();
-            $('.introducer-success').remove();
-            $('.text-danger').remove();
-            $('.text-success').remove();
-            if(json['error'])
-            {
-              $('input[name=\'introducer_customer_id\']').after('<div class="text-danger introducer-danger">Invalid Introducer!</div>');
-            }
-            else if(json['success'])
-            {
-              $('input[name=\'introducer_customer_id\']').after('<div class="text-success introducer-success">Valid Introducer.</div>');
-            }
-          },
-          error: function(xhr, ajaxOptions, thrownError) {
-            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
-          }
-        });
-      });
-
-      $(document).ready(function() {
-        {% if mainstatus == 1 and beetc_sms_shopper_registration_status == 1 %}
-          $(".continue").prop("disabled",true);
-        {% endif %}
-          LoadShopArea(0, 0);
-          LoadBranchs();
-      });
-
-      function LoadShopArea(input_parent_id, controll_id) {
-        
-        $.ajax({
-            url: 'index.php?route=account/shooper/shoparea',
-            type: 'post',
-            dataType: 'json',
-            data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
-            success: function(json) {
-              $('#control_container_' + controll_id + '').nextAll().remove();
-              $('#shop_area_container').find('.text-danger').remove();
-              if(json.length > 0) {
-                
-                var select_2_html = '<div id="control_container_'+input_parent_id+'">';
-                /*if(input_parent_id == 0)
-                {
-                  select_2_html += '<label class="col-sm-2 control-label" for="input-shop_area">{{ entry_shop_area }}</label>';
-                } 
-                else
-                {
-                  select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
-                }*/
-                select_2_html += '<label class="col-sm-2" for="input-shop_area"></label>';
-                select_2_html += '<div class="col-sm-10">';
-                  select_2_html += '<select name="shop_area_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '" class="form-control">';
-                  select_2_html += '</select>';
-                  {% if error_hidden_shop_area_id %}
-                    select_2_html += '<div class="text-danger">{{ error_hidden_shop_area_id }}</div>';
-                  {% endif %}
-                select_2_html += '</div>';
-                select_2_html += '</div>';
-                $('#shop_area_container').append(select_2_html);
-
-                $('#shop_area_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
-                $.each(json, function( index, value ) {
-                  $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'">'+value.shopper_area_zone_name+'</option>');
-                });
-              }
-            }
-          }).then(function()
-            {
-              $('#shop_area_id' + input_parent_id).select2(
-                {
-                  placeholder: 'Select an option'
-                }
-                ).on("select2:select", function(e) {
-                    var select_val = $(e.currentTarget).val();
-                    var controll_id = $(e.currentTarget).data("controll_id");
-                    $("#input_hidden_shop_area_id").val(select_val);
-                    LoadShopArea(select_val, controll_id);
-                });
-            }
-          );
-      }
-
-      function LoadBranchs() {
-        $.ajax({
-            url: 'index.php?route=company/branch/autocomplete',
-            dataType: 'json',
-            success: function(json) {
-              var input_hidden_company_branch_id = $("#input_hidden_company_branch_id").val();
-              $('#company_branch_id').append('<option value="0">[Please Select]</option>');
-              $.each(json, function( index, value ) {
-                if(value.branch_id == input_hidden_company_branch_id)
-                {
-                  $('#company_branch_id').append('<option value="'+value.branch_id+'" selected>'+value.branch_name+'</option>');
-                }
-                else
-                {
-                  $('#company_branch_id').append('<option value="'+value.branch_id+'">'+value.branch_name+'</option>');
-                }
-              });
-            }
-          }).then(function()
-            {
-              $('#company_branch_id').select2(
-                {
-                  placeholder: 'Select an option'
-                }
-              );
-            }
-          );
-      }
-//--></script>
-<script type="text/javascript"><!--
-  {% if mainstatus == 1 and beetc_sms_shopper_registration_status == 1 %}
-  
-    //setup before functions
-    var typingTimer;
-    var doneTypingInterval = 900;
-    var $input = $('#myInput');
-
-    $input.on('keyup', function () {
-      clearTimeout(typingTimer);
-      typingTimer = setTimeout(doneTyping, doneTypingInterval);
-    });
-
-    $input.on('keydown', function () {
-      clearTimeout(typingTimer);
-    });
-
-    function doneTyping () {
-      var inputValue = $input.val();
-      if(inputValue.length == 6)
-      {
-        $.ajax({
-          url: 'index.php?route=account/shooper/verify_otp',
-          type: 'post',
-          data: $('#otpverify input[name=\'otp\'], #beetc_otp_box input[type=\'tel\']'),
-          dataType: 'json',
-          success: function(json) {
-            $('.alert, .alert-success, .text-danger').remove();
-            if (json['error']) {
-              $('.otperror').after('<div class="form-group"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-danger">'+ json['error'] +'</div> </div></div>');
-            }
-            if (json['success']) {
-              $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> <img src="image/catalog/verifyload.gif" style="position:relative;left:33%; height:100px; "/></div></div>');
-              $(".continue").prop("disabled",false);
-              $('#otpverify').stop().fadeOut(5850).delay(5000);
-              $('.verifyacc').stop().fadeOut(5850).delay(5000);
-              $("#verify").prop("disabled",false);
-              $("#input-telephone").prop("readonly",true);
-              $("#verify").removeClass("btn btn-danger").addClass("btn btn-success");
-            }
-          }
-        });
-      }
-    }
-
-    function countdown() {
-      var seconds = 60;
-      function tick() {
-        var counter = document.getElementById("counter");
-        seconds--;
-        counter.innerHTML = "Please wait " + (seconds < 10 ? "0" : "") + String(seconds) + " second(s) before requesting a new One Time Password (OTP).";
-        if( seconds > 0 ) {
-          setTimeout(tick, 1000);
-          $("#verify").prop("disabled",true);
-        } else {
-          $('#resendotp').stop().fadeIn(1000).delay(3000);
-          //resendotp();
-          $('#myInput').hide();
-          $('#telephone_hints').hide();
-          $('#counter').hide();
-        }
-      }
-      tick();
-    }
-
-    $('#verify').bind('click', function() {
-      $.ajax({
-        url: 'index.php?route=account/shooper/chkphonenumber',
-        type: 'post',
-        data: {'telephone':$('#beetc_otp_box input[type=\'tel\']').val()},
-        dataType: 'json',
-        beforeSend: function() {
-          $('#verify').button('loading');
-        },
-        complete: function() {
-          $('#verify').button('reset');
-          
-        },
-        success: function(json) {
-          
-          $('.errordiv').remove();
-          if (json['error']) {
-            $('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
-          }
-          
-          if (json['success']) {
-            $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
-            $('#loadtelephone').after('<div class="text-info" id="telephone_hints"><strong>Enter the OTP we sent to your number ending in '+ json['tele'] + '</strong></div>');
-            $('#otpverify').stop().fadeIn(1000).delay(3000);
-            setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
-            countdown();
-          }
-        },
-        error: function (request, status, error) {
-          console.log(request.responseText);
-        }
-      });
-    });
-
-    $('#resendotp').bind('click', function() {
-      countdown();
-      resendotp();
-    });
-
-    function resendotp(){
-      $.ajax({
-        url: 'index.php?route=account/shooper/resendotp',
-        type: 'post',
-        data: $('#beetc_otp_box input[type=\'tel\']'),
-        dataType: 'json',
-        beforeSend: function() {
-          $('#resendotp').button('loading');
-        },
-        complete: function() {
-          
-        },
-        success: function(json) {
-          
-          $('#resendotp').button('reset');
-          
-
-          $('.alert, .alert-success, .text-danger .success-box').remove();
-          $('.errordiv').remove();
-          if (json['error']) {
-            $('.telephoneerror').after('<div class="text-danger errordiv">'+ json['error'] + '</div>');
-          }
-
-          if (json['success']) {
-            
-            $('#myInput').show();
-            $('#myInput').val('');
-            $('#loadtelephone').show();
-            $('#telephone_hints').show();
-            $('#counter').show();
-            $('#resendotp').hide();
-            $('#successmsg').before('<div class="form-group success-box"><label class="col-sm-2"></label><div class="col-sm-10"><div class="alert alert-success">'+ json['success'] +'</div> </div></div>');
-            setTimeout(function(){ $('.success-box').stop().fadeOut(1000);}, 1000);
-
-            $input.on('keyup', function () {
-              clearTimeout(typingTimer);
-              typingTimer = setTimeout(doneTyping, doneTypingInterval);
-            });
-
-            $input.on('keydown', function () {
-              clearTimeout(typingTimer);
-            });
-          }
-        }
-      });
-    }
-  {% endif %}
-
-  $( document ).ready(function() {
-    $("#email_container").hide();
-    console.log({{calculation_type_id}});
-    if({{calculation_type_id}} != 1) {
-      $("#calculation_amount_container").hide();
-    } else {
-      $("#calculation_amount_container").show();
-    }
-  });
-
-  $(document.body).on('change',"#calculation_type_id",function (e) {
-    //doStuff
-    var optVal= $("#calculation_type_id option:selected").val();
+        <div class="error-message" id="calculation_amount-error">Please enter calculation amount</div>
+    </div>
     
-    if(optVal == 1) {
-      $("#calculation_amount_container").show();
-    } else {
-      $("#calculation_amount_container").hide();
-    }
-  });
+    <div class="form-group">
+          <label class="form-label">
+              Self Customer ID
+          </label>
+          <div class="input-group">
+              <i class="fas fa-user-friends input-icon"></i>
+              <input type="text" class="form-input" id="input-reference_customer" name="reference_customer_id" value="{{ reference_customer_id }}" placeholder="Enter self customer ID">
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="error-message" id="self_customer-error">Please enter self customer ID</div>
+      </div>
 
-  $( "#input-telephone" ).blur(function() {
-    $("#input-email").val($( "#input-telephone" ).val() + "@gmail.com");
-    $("#input-email").text($( "#input-telephone" ).val() + "@gmail.com");
-  });
-//--></script>
+      <div class="form-group">
+          <label class="form-label">
+              Introducer Customer ID
+          </label>
+          <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" class="form-input" id="input-introducer_customer" name="introducer_customer_id" value="{{ introducer_customer_id }}" placeholder="Enter introducer customer ID" required>
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="error-message" id="introducer_customer-error">Please enter your introducer customer id</div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Password <span class="required">*</span>
+          </label>
+          <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" class="form-input" name="password" id="password" placeholder="Create a strong password" required>
+              <button type="button" class="password-toggle" id="password-toggle">
+                  <i class="fas fa-eye"></i>
+              </button>
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="password-strength">
+              <div class="strength-meter" id="password-strength-meter"></div>
+          </div>
+          <div class="strength-text" id="password-strength-text"></div>
+          <div class="error-message" id="password-error">Password must be at least 8 characters with uppercase, lowercase, number, and special character</div>
+      </div>
+
+      <div class="form-group">
+          <label class="form-label">
+              Confirm Password <span class="required">*</span>
+          </label>
+          <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" class="form-input" id="confirm-password" name="confirm" placeholder="Confirm your password" required>
+              <button type="button" class="password-toggle" id="confirm-password-toggle">
+                  <i class="fas fa-eye"></i>
+              </button>
+              <i class="fas fa-exclamation-circle error-icon"></i>
+          </div>
+          <div class="error-message" id="confirm-password-error">Passwords do not match</div>
+      </div>
+
+      <div class="terms-group">
+          <input type="checkbox" id="terms" class="checkbox" name="agree" required>
+          <label for="terms" class="terms-label">
+              I agree to the <a href="#" class="terms-link">Terms and Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a>
+          </label>
+      </div>
+      <div class="error-message" id="terms-error">You must accept the terms and conditions</div>
+
+      <div class="form-group">
+        <button type="submit" class="registration-button">
+            <i class="fas fa-user-plus"></i>
+            Create Account
+        </button>
+      </div>
+  </form>
+
 </div>
-<style>
-.otpinput {
-  border: none;
-  width: 9.0ch;
-  background: 
-    repeating-linear-gradient(90deg, 
-        dimgrey 0, 
-        dimgrey 1ch, 
-        transparent 0, 
-        transparent 1.5ch) 
-      0 100%/100% 2px no-repeat;
-  color: dimgrey;
-  font: 5ch consolas, monospace;
-  letter-spacing: .5ch;
+
+<script>
+  //LoadBranchs
+  $( document ).ready(function() {
+    LoadBranchs();
+    LoadShopArea(0, 0);
+  });
+// DOM Elements
+const form = document.getElementById('registration-form');
+const branch = document.getElementById('company_branch_id');
+const shop_name = document.getElementById('input-shop_name');
+const owner_name = document.getElementById('input-owner_name');
+const nid_number = document.getElementById('input-nid_number');
+const telephone = document.getElementById('input-telephone');
+const calculation_type_id = document.getElementById('calculation_type_id');
+const self_customer = document.getElementById('input-reference_customer');
+const introducer_customer = document.getElementById('input-introducer_customer');
+
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirm-password');
+const terms = document.getElementById('terms');
+const passwordToggle = document.getElementById('password-toggle');
+const telephoneError = document.getElementById('telephone-error');
+const confirmPasswordToggle = document.getElementById('confirm-password-toggle');
+const passwordStrengthMeter = document.getElementById('password-strength-meter');
+const passwordStrengthText = document.getElementById('password-strength-text');
+
+// Error Elements
+const agentError = document.getElementById('agent-error');
+const shopNameError = document.getElementById('shop_name-error');
+const owner_name_error = document.getElementById('owner_name-error');
+const telephone_error = document.getElementById('telephone-error');
+const calculation_type_error = document.getElementById('calculation_type_error');
+const self_customer_error = document.getElementById('self_customer_error');
+const introducer_customer_error = document.getElementById('introducer_customer-error');
+
+const passwordError = document.getElementById('password-error');
+const confirmPasswordError = document.getElementById('confirm-password-error');
+const termsError = document.getElementById('terms-error');
+
+// Password visibility toggle
+passwordToggle.addEventListener('click', function() {
+  if (password.type === 'password') {
+      password.type = 'text';
+      passwordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+  } else {
+      password.type = 'password';
+      passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+  }
+});
+
+confirmPasswordToggle.addEventListener('click', function() {
+  if (confirmPassword.type === 'password') {
+      confirmPassword.type = 'text';
+      confirmPasswordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+  } else {
+      confirmPassword.type = 'password';
+      confirmPasswordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+  }
+});
+
+// Password strength meter
+password.addEventListener('input', function() {
+  const val = password.value;
+  let strength = 0;
+  let text = '';
+  
+  if (val.length > 0) {
+      if (val.length < 8) {
+          strength = 1;
+          text = 'Weak';
+      } else {
+          // Check password complexity
+          const hasUpperCase = /[A-Z]/.test(val);
+          const hasLowerCase = /[a-z]/.test(val);
+          const hasNumbers = /\d/.test(val);
+          const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(val);
+          
+          const complexity = [hasUpperCase, hasLowerCase, hasNumbers, hasSpecial].filter(Boolean).length;
+          
+          if (complexity < 2) {
+              strength = 1;
+              text = 'Weak';
+          } else if (complexity < 4) {
+              strength = 2;
+              text = 'Medium';
+          } else {
+              strength = 3;
+              text = 'Strong';
+          }
+      }
+      
+      // Update strength meter
+      passwordStrengthMeter.className = 'strength-meter';
+      if (strength === 1) {
+          passwordStrengthMeter.classList.add('strength-weak');
+          passwordStrengthText.textContent = 'Weak';
+          passwordStrengthText.style.color = 'var(--error)';
+      } else if (strength === 2) {
+          passwordStrengthMeter.classList.add('strength-medium');
+          passwordStrengthText.textContent = 'Medium';
+          passwordStrengthText.style.color = '#ff9e00';
+      } else if (strength === 3) {
+          passwordStrengthMeter.classList.add('strength-strong');
+          passwordStrengthText.textContent = 'Strong';
+          passwordStrengthText.style.color = '#06d6a0';
+      }
+  } else {
+      passwordStrengthMeter.className = 'strength-meter';
+      passwordStrengthText.textContent = '';
+  }
+});
+
+// Validation functions
+function validateAgent() {
+  if (!branch.value) {
+      showError(branch, agentError, 'Please select your agent');
+      return false;
+  } else {
+      hideError(branch, agentError);
+      return true;
+  }
 }
-.otpinput:focus {
-  outline: none;
-  color: dodgerblue;
+
+function validateShopname() {
+  if (!shop_name.value.trim()) {
+      showError(shop_name, shopNameError, 'Please enter your shop name');
+      return false;
+  } else if (shop_name.value.trim().length < 3) {
+      showError(shop_name, shopNameError, 'Name must be at least 3 characters');
+      return false;
+  } else {
+      hideError(shop_name, shopNameError);
+      return true;
+  }
 }
-</style>
-{% if mobile_session %}
-  <div style="min-height: 25px;"></div>
-{% endif %}
-{{ footer }} 
+
+function validateOwnername() {
+  if (!owner_name.value.trim()) {
+      showError(owner_name, owner_name_error, 'Please enter your full name');
+      return false;
+  } else if (owner_name.value.trim().length < 3) {
+      showError(owner_name, owner_name_error, 'Name must be at least 3 characters');
+      return false;
+  } else {
+      hideError(owner_name, owner_name_error);
+      return true;
+  }
+}
+
+/*
+Explanation:
+  ^01[3-9]\d{8}$
+  
+    ^ - Asserts the start of the string. Ensures the number doesn't have any leading characters (like spaces or +).
+
+    01 - The literal characters the number must start with.
+
+    [3-9] - The third digit must be a number between 3 and 9. This covers all major mobile operators:
+
+        013 (Grameenphone)
+
+        014 (Banglalink)
+
+        015 (TeleTalk)
+
+        016 (airtel)
+
+        017 (Grameenphone)
+
+        018 (Robi)
+
+        019 (Banglalink)
+
+    \d{8} - Matches exactly 8 more digits (\d means any digit, {8} specifies the quantity).
+
+    $ - Asserts the end of the string. Ensures the number doesn't have any trailing characters.
+
+Total digits: 2 (01) + 1 (operator digit) + 8 (remaining digits) = 11 digits.
+*/
+function validateTelephone() {
+  const phoneRegex = /^01[3-9]\d{8}$/;
+  if (!telephone.value.trim()) {
+      showError(telephone, telephoneError, 'Please enter your phone number');
+      return false;
+  } else if (!phoneRegex.test(telephone.value.replace(/[\s\-\(\)]/g, ''))) {
+      showError(telephone, telephoneError, 'Please enter a valid phone number');
+      return false;
+  } else {
+      hideError(telephone, telephoneError);
+      return true;
+  }
+}
+
+function validateSelfCustomer() {
+  if (!self_customer.value.trim()) {
+      showError(self_customer, self_customer_error, 'Please enter self customer ID');
+      return false;
+  } else if (self_customer.value.trim().length < 1) {
+      showError(self_customer, self_customer_error, 'Name must be at least 1 characters');
+      return false;
+  } else {
+      hideError(self_customer, self_customer_error);
+      return true;
+  }
+}
+
+function validateIntroducerCustomer() {
+  if (!introducer_customer.value.trim()) {
+      showError(introducer_customer, introducer_customer_error, 'Please enter introducer customer ID');
+      return false;
+  } else if (introducer_customer.value.trim().length < 1) {
+      showError(introducer_customer, introducer_customer_error, 'Name must be at least 1 characters');
+      return false;
+  } else {
+      hideError(introducer_customer, introducer_customer_error);
+      return true;
+  }
+}
+
+function validatePassword() {
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+  if (!password.value) {
+      showError(password, passwordError, 'Please enter a password');
+      return false;
+  } else if (!passwordRegex.test(password.value)) {
+      showError(password, passwordError, 'Password must be at least 8 characters with uppercase, lowercase, number, and special character');
+      return false;
+  } else {
+      hideError(password, passwordError);
+      return true;
+  }
+}
+
+function validateConfirmPassword() {
+  if (!confirmPassword.value) {
+      showError(confirmPassword, confirmPasswordError, 'Please confirm your password');
+      return false;
+  } else if (confirmPassword.value !== password.value) {
+      showError(confirmPassword, confirmPasswordError, 'Passwords do not match');
+      return false;
+  } else {
+      hideError(confirmPassword, confirmPasswordError);
+      return true;
+  }
+}
+
+function validateTerms() {
+  if (!terms.checked) {
+      terms.classList.add('error');
+      termsError.classList.add('show');
+      return false;
+  } else {
+      terms.classList.remove('error');
+      termsError.classList.remove('show');
+      return true;
+  }
+}
+
+function showError(input, errorElement, message) {
+  input.classList.add('error');
+  errorElement.textContent = message;
+  errorElement.classList.add('show');
+}
+
+function hideError(input, errorElement) {
+    if(errorElement) {
+        input.classList.remove('error');
+        errorElement.classList.remove('show');
+    }  
+}
+
+// Form submission
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const isAgentValid = validateAgent();
+  const isShopNameValid = validateShopname();
+  const isOwnerNameValid = validateOwnername();
+  const isTelephoneValid = validateTelephone();
+  const isSelfCustomerValid = validateSelfCustomer();
+  const isIntroducerCustomerValid = validateIntroducerCustomer();
+  
+  const isConfirmPasswordValid = validateConfirmPassword();
+  const isTermsValid = validateTerms();
+  
+  if (isAgentValid && isShopNameValid && isOwnerNameValid && 
+      isTelephoneValid && isSelfCustomerValid && isIntroducerCustomerValid && isConfirmPasswordValid && isTermsValid) {
+      
+      // Simulate registration process
+      const registerButton = document.querySelector('.registration-button');
+      registerButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+      registerButton.disabled = true;
+
+      let formData = new FormData(this);
+      let formActionUrl = $(this).attr('action');
+      
+      $.ajax({
+            url: formActionUrl + '/create_account',
+            type: 'POST',
+            data: formData,
+            processData: false, // Crucial: tell jQuery not to process the data
+            contentType: false, // Crucial: tell jQuery not to set the content type (it will be set automatically to 'multipart/form-data')
+            success: function(response) {
+                if(response['status'] == 'SUCCESS') {
+                    var shopper_id = response['shopper_id'];
+                    window.location = response['redirect'];
+                } else {
+                    if(response['msg']['warning'] == 'error_exists') {
+                        showError(telephone, telephoneError, 'Account already exist! Please try with another one.');
+                        
+                        telephone.scrollIntoView({ 
+                            behavior: 'smooth', // Optional: adds a smooth scrolling animation
+                            block: 'center'     // Optional: vertically align in the center of the viewport. 'start', 'center', 'end', or 'nearest'
+                        });
+                        
+                        //Set the focus to the element
+                        telephone.focus();
+                        
+                        registerButton.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+                        registerButton.disabled = false;
+                    }
+                }
+            },
+            error: function(xhr, status, error) {
+                console.log(xhr);
+            }
+        });
+      
+  }
+});
+
+password.addEventListener('input', function() {
+  validatePassword();
+  validateConfirmPassword();
+});
+confirmPassword.addEventListener('input', validateConfirmPassword);
+terms.addEventListener('change', validateTerms);
+
+
+function LoadBranchs() {
+  $.ajax({
+      url: 'index.php?route=company/branch/autocomplete',
+      dataType: 'json',
+      success: function(json) {
+        var input_hidden_company_branch_id = $("#input_hidden_company_branch_id").val();
+        $('#company_branch_id').append('<option value="0" selected disabled>[Please Select]</option>');
+        $.each(json, function( index, value ) {
+          if(value.branch_id == input_hidden_company_branch_id)
+          {
+            $('#company_branch_id').append('<option value="'+value.branch_id+'" selected>'+value.branch_name+'</option>');
+          }
+          else
+          {
+            $('#company_branch_id').append('<option value="'+value.branch_id+'">'+value.branch_name+'</option>');
+          }
+        });
+      }
+    }).then(function()
+      {
+        $('#company_branch_id').select2(
+          {
+            placeholder: 'Select an option'
+          }
+        );
+      }
+    );
+}
+
+function LoadShopArea(input_parent_id, controll_id) {
+        
+    $.ajax({
+        url: 'index.php?route=account/shooper/shoparea',
+        type: 'post',
+        dataType: 'json',
+        data: 'filter_parent_id=' + encodeURIComponent(input_parent_id),
+        success: function(json) {
+            $('#control_container_' + controll_id + '').nextAll().remove();
+            $('#shop_area_container').find('.text-danger').remove();
+            if(json.length > 0) {
+            
+            var select_2_html = '<div id="control_container_'+input_parent_id+'" class="area-container" style="width: 100%;">';
+                select_2_html += '<select name="shop_area_id' + input_parent_id + '" data-controll_id="' + input_parent_id + '" id="shop_area_id' + input_parent_id + '" class="form-select">';
+                select_2_html += '</select>';
+            select_2_html += '</div>';
+            $('#shop_area_container').append(select_2_html);
+
+            $('#shop_area_id' + input_parent_id + '').append('<option value="0">[Please Select]</option>');
+            $.each(json, function( index, value ) {
+                $('#shop_area_id' + input_parent_id).append('<option value="'+value.shopper_area_zone_id+'">'+value.shopper_area_zone_name+'</option>');
+            });
+            }
+        }
+        }).then(function()
+        {
+            /*$('#shop_area_id' + input_parent_id).select2(
+            {
+                placeholder: 'Select an option'
+            }
+            ).on("select2:select", function(e) {
+                var select_val = $(e.currentTarget).val();
+                var controll_id = $(e.currentTarget).data("controll_id");
+                $("#input_hidden_shop_area_id").val(select_val);
+                LoadShopArea(select_val, controll_id);
+            });*/
+        });
+}
+
+// Add feedback for button presses
+/*document.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', function() {
+      this.style.opacity = '0.8';
+      setTimeout(() => {
+          this.style.opacity = '1';
+      }, 150);
+  });
+});*/
+</script>
+{{ footer }}

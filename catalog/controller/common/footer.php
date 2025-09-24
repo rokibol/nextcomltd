@@ -36,7 +36,7 @@ class ControllerCommonFooter extends Controller {
 		$data['youtube_video_link'] = $this->url->link('information/watch', '', true);
 		$data['register_shopper'] = $this->url->link('account/shooper', '', true);
 		$data['login'] = $this->url->link('account/login', '', true);
-
+		
 		$data['powered'] = sprintf($this->language->get('text_powered'), $this->config->get('config_name'), date('Y', time()));
 
 		// Whos Online
@@ -64,9 +64,17 @@ class ControllerCommonFooter extends Controller {
 			$this->model_tool_online->addOnline($ip, $this->customer->getId(), $url, $referer);
 		}
 
+		$data['current_route'] = isset($this->request->get['route']) ? $this->request->get['route'] : 'common/home';
+
 		$data['scripts'] = $this->document->getScripts('footer');
 		$data['styles'] = $this->document->getStyles('footer');
-		
-		return $this->load->view('common/footer', $data);
+		if($this->customer->isLogged() && $this->customer->getGroupId() == 3) {
+			$data['shop_details'] = $this->url->link('account/shop_details', '', true);
+			$data['shopkeeper_transaction_history'] = $this->url->link('account/shopkeeper_transaction_history', '', true);
+			$data['shopper_area'] = $this->url->link('account/shopper_area', '', true);
+			return $this->load->view('common/footer_shopper', $data);
+		} else {
+			return $this->load->view('common/footer', $data);
+		}
 	}
 }

@@ -1,79 +1,21 @@
 {{ header }}
-<div id="account-newsletter" class="container">
-  {% if not mobile_session %}
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  <div class="row">{{ column_left }}
-    {% if column_left and column_right %}
-    {% set class = 'col-sm-6' %}
-    {% elseif column_left or column_right %}
-    {% set class = 'col-sm-9' %}
-    {% else %}
-    {% set class = 'col-sm-12' %}
-    {% endif %}
-    <div id="content" class="{{ class }}">{{ content_top }}
-      <h1>{{ heading_title }}</h1>
-      <div class="row">
-        <div class="col-sm-12 mb-3">
-          <button class="btn btn-primary" id="update_team">Show Summery</button>&nbsp;
-          <button class="btn btn-primary" id="search_team_member">Search Member</button><br/>
-        </div>
-        <div class="col-sm-12">
-          <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover" id="team-summery-table">
-              <thead>
-                <tr>
-                  <th>Community</th>
-                  <th>Member Count</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td colspan="2">Click on button to see the team summery.</td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-        </div>
-      </div>
-      <div class="row">
-        <label class="col-sm-2 control-label">{{ text_generation_note }}</label>
-        <div class="col-sm-10">
-          <div id="generation" class="generation-tree">
-          </div>
-        </div>
-      </div>
-        
-      <div class="buttons clearfix">
-        <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
-      </div>
-      
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-</div>
-<script type="text/javascript"><!--
+<div class="tree-container">
+  <div class="tree-header">
+      <h3 class="section-title">Community View</h3>
+  </div>
   
-  $("#update_team").click(async function(){
-    $("#team-summery-table > tbody").empty();
-
-    $('#team-summery-table').find('tbody').append([
-      '<tr>',
-          '<td class="text-left" colspan="2"> Please wait...</td>',
-      '</tr>'
-      ].join(''));
-      
-    getTeamData();
-    
+  <ul class="tree" id="community_tree">
+      <!-- Root Node -->
+  </ul>
+</div>
+<script>
+  $(document).ready(function() {
+    loadCommunityTreeFirstLevel("0");
   });
 
-
-  function getTeamData() {
+  function loadCommunityTreeFirstLevel(node_id) {
     $.ajax({
-        url: 'index.php?route=account/generation/myTeamSummery',
+        url: 'index.php?route=account/generation/getGeneration&parent=' + node_id,
         type: 'get',
         dataType: 'json',
         beforeSend: function() {
@@ -82,190 +24,149 @@
           $(".spinner_container").show();*/
         },
         success: function(jsonTeam) {
-          $("#team-summery-table > tbody").empty();
-          var total_member = 0;
-          $.each( jsonTeam['team_summery'], function( key, value ) {
-            total_member = total_member + parseInt(value['total_member']);
-            $('#team-summery-table').find('tbody').append([
-              '<tr>',
-                  '<td> Team &nbsp;'+value['team']+'</td>',
-                  '<td>'+value['total_member']+'</td>',
-              '</tr>'
-              ].join(''));
+          $.each( jsonTeam, function( key, team ) {
+            $("#community_tree").append(`
+            <li class="tree-node" id="community_tree_node_id_${team.id}">
+            <div class="node-content node-customer">
+                <div class="node-toggle" data-id="${team.id}">
+                    <i class="fas fa-minus"></i>
+                </div>
+                <div class="node-info">
+                    <div class="node-name">${team.text}</div>
+                    <div class="node-details">ID: ${team.id}</div>
+                </div>
+                
+            </div>
+            </li>`);
           });
-          $('#team-summery-table').find('tbody').append([
-            '<tr>',
-                '<td class="text-right"> Total: </td>',
-                '<td>'+total_member+'</td>',
-            '</tr>'
-            ].join(''));
+          BindTreeToggleEvent();
         },
         error: function(xhr, ajaxOptions, thrownError) {
-            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+          console.log(xhr);
         }
     });
   }
 
-  $("#generation").jstree({
-    "core": {
-        "themes": {
-            "responsive": true
-        },
-        // so that create works
-        "check_callback": true,
-        'data': {
-            'url': function(node) {
-                var node_data = 'index.php?route=account/generation/getGeneration';
-                return node_data;
-            },
-            'data': function(node) {
-                return {
-                    'parent': node.id
-                };
-            }
-        }
-    },
-    "types": {
-        "default": {
-            "icon": "fa fa-user text-primary"
-        },
-        "file": {
-            "icon": "fa fa-file  text-primary"
-        }
-    },
-    "state": {
-        "key": "generation_tree"
-    },
-    "plugins": ["state", "types"]
-  });
-//--></script> 
-<script type="text/javascript"><!--
-  $("#search_team_member").click(async function(){
-    $('#modal_search').remove();
-    
-        var search_dialog = '';
-        search_dialog += '<div class="modal-dialog">';
-          search_dialog += '<div class="modal-content">';
-            search_dialog += '<div class="modal-header">';
-                search_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
-                search_dialog += '<h4 class="modal-title"><i class="fa fa-search" aria-hidden="true" style="color:green"></i>&nbsp;Search Team Member</h4>';
-            search_dialog += '</div>';
-            search_dialog += '<div class="modal-body">';
-              search_dialog += '<div class="row">';
-                search_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
-                  search_dialog += '<div class="input-group">';
-                    search_dialog += '<input type="text" class="form-control" placeholder="ID" id="search_keyword">';
-                    search_dialog += '<span class="input-group-btn">';
-                      search_dialog += '<button class="btn btn-default" type="button" id="btn_search" onClick="SearchTeamMember();">Go!</button>';
-                    search_dialog += '</span>';
-                  search_dialog += '</div>';
-                search_dialog += '</div>';
-              search_dialog += '</div>';
-              //
-              search_dialog += '<div class="row">';
-                search_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
-                  search_dialog += 'Search Result:';
-                search_dialog += '</div>';
-              search_dialog += '</div>';
-              search_dialog += '<div class="row">';
-                search_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
-                  search_dialog += '<div id="search_result_team" class="generation-tree" style="min-height: 300px; overflow-x: auto; overflow-y: auto;">';
-                  search_dialog += '</div>';
-                search_dialog += '</div>';
-              search_dialog += '</div>';
-              //
-            search_dialog += '</div>';
-            search_dialog += '<div class="modal-footer">';
-              search_dialog += '<div class="row">';
-                search_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 pull-left">';
-                  
-                search_dialog += '</div>';
-                search_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
-                  search_dialog += '<button type="button" class="btn btn-danger pull-right" data-dismiss="modal">Cancel</button>';
-                search_dialog += '</div>';
-              search_dialog += '</div>';
-            search_dialog += '</div>';
-          search_dialog += '</div>';
-        search_dialog += '</div>';
-
-        $('body').prepend('<div id="modal_search" class="modal">' + search_dialog + '</div>');
+  function BindTreeToggleEvent() {
+    $('.node-toggle').on('click', function(event) {
+      // Prevent default behavior if needed
+      
+      event.preventDefault();
         
-        $('#modal_search').modal({backdrop:'static',keyboard:false, show:true});
-  });
+      // Stop event propagation
+      event.stopPropagation();
+        
+      // Get element data attributes
+      const nodeId = $(this).data('id');
+      //console.log(nodeId);
+      loadCommunityTreeChildLevel(nodeId);
+    });
+  }
 
-  function SearchTeamMember() {
-    var tmp = $('#search_result_team').jstree(true);
-    if(tmp) { tmp.destroy(); }
+  function BindTreeToggleEventDynamic(node_id) {
+    //
+  }
 
-    var person = {
-        id_or_phone: $("#search_keyword").val()
-    };
-
+  function loadCommunityTreeChildLevel(node_id) {
     $.ajax({
-        async: true,
-        type: "POST",
-        url: 'index.php?route=account/generation/myTeamSearchResult',
-        dataType: "json",
-        contentType: 'application/json',
-        data: JSON.stringify(person),
-        success: function (json) {
-          
-          var jsonArray = JSON.stringify(json);
-          
-          createJSTree(json);
+        url: 'index.php?route=account/generation/getGeneration&parent=' + node_id,
+        type: 'get',
+        dataType: 'json',
+        beforeSend: function() {
+          /*$("#balance_value").hide();
+          $("#point_value").hide();
+          $(".spinner_container").show();*/
         },
-
-        error: function (xhr, ajaxOptions, thrownError) {
-            /*alert(xhr.status);
-            alert(thrownError);*/
+        success: function(jsonTeam) {
+          $("#community_tree_parent_node_id_" + node_id).empty();
+          $("#community_tree_node_id_" + node_id).append(`
+            <ul class="node-children" id="community_tree_parent_node_id_${node_id}"></ul>`);
+          $.each( jsonTeam, function( key, team ) {
+            $("#community_tree_parent_node_id_"+node_id).append(
+              `<li class="tree-node" id="community_tree_node_id_${team.id}">
+                <div class="node-content node-customer">
+                    <div class="node-toggle" data-id="${team.id}">
+                        <i class="fas fa-minus"></i>
+                    </div>
+                    <div class="node-info">
+                        <div class="node-name">${team.text}</div>
+                        <div class="node-details">ID: ${team.id}</div>
+                    </div>
+                    
+                </div>
+              </li>
+            `);
+          });
+          
+          //BindTreeToggleEventDynamic(node_id);
+          $("#community_tree_parent_node_id_" + node_id).on('click', '.node-toggle', function(e) {
+            e.preventDefault();
+            e.stopPropagation(); // Don't trigger the li click
+            // Get element data attributes
+            const nodeId = $(this).data('id');
+            //console.log(nodeId);
+            loadCommunityTreeChildLevel(nodeId);
+          });
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+          console.log(xhr);
         }
     });
   }
 
-  String.prototype.escapeSpecialChars = function() {
-    return this.replace(/\\n/g, "\\n")
-               .replace(/\\'/g, "\\'")
-               .replace(/\\"/g, '\\"')
-               .replace(/\\&/g, "\\&")
-               .replace(/\\r/g, "\\r")
-               .replace(/\\t/g, "\\t")
-               .replace(/\\b/g, "\\b")
-               .replace(/\\f/g, "\\f");
-  };
-
-  function createJSTree(jsondata) {
-      /*$('#search_result_team').jstree({
-          'core': {
-              'data': [{"id":"16","parent":"#","text":"(16) horjot ali (01760882298)"},{"id":"973","parent":"16","text":"(973) Hr Hamja (01767378382)"},{"id":"3633","parent":"973","text":"(3633) Md Ariful Islam (01407640878)"},{"id":"3634","parent":"3633","text":"(3634) Md Habibur Rahoman (01851457430)","state":{"opened":true,"selected":true}}]
+  // Search functionality
+  const searchInput = document.querySelector('.search-input');
+  /*const searchButton = document.querySelector('.search-button');
+  
+  searchButton.addEventListener('click', performSearch);
+  searchInput.addEventListener('keyup', function(event) {
+      if (event.key === 'Enter') {
+          performSearch();
+      }
+  });*/
+  
+  function performSearch() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const nodes = document.querySelectorAll('.node-content');
+      
+      nodes.forEach(node => {
+          const nodeName = node.querySelector('.node-name').textContent.toLowerCase();
+          const nodeDetails = node.querySelector('.node-details').textContent.toLowerCase();
+          
+          if (nodeName.includes(searchTerm) || nodeDetails.includes(searchTerm)) {
+              node.style.backgroundColor = '#e6eeff';
+              
+              // Expand parent nodes
+              let parent = node.closest('.node-children');
+              while (parent) {
+                  parent.style.display = 'block';
+                  const toggle = parent.previousElementSibling.querySelector('.node-toggle');
+                  if (toggle) toggle.innerHTML = '<i class="fas fa-minus"></i>';
+                  parent = parent.parentElement.closest('.node-children');
+              }
+          } else {
+              node.style.backgroundColor = '';
           }
-      });*/
-      /*$('#search_result_team').jstree({
-          'core': {
-              'data': jsondata
-          }
-      });*/
-      $("#search_result_team").jstree({
-        "core": {
-            "themes": {
-                "responsive": true
-            },
-            // so that create works
-            "check_callback": false,
-            'data': jsondata
-        },
-        "types": {
-            "default": {
-                "icon": "fa fa-user text-primary"
-            },
-            "file": {
-                "icon": "fa fa-file  text-primary"
-            }
-        },
-        "state": {
-            "key": "generation_search_tree"
-        },
-        "plugins": ["state", "types"]
       });
   }
-//--></script> 
+  
+  // Expand/Collapse all functionality
+  /*document.querySelector('.tree-actions').addEventListener('click', function(e) {
+      if (e.target.closest('.fa-expand')) {
+          document.querySelectorAll('.node-children').forEach(el => {
+              el.style.display = 'block';
+          });
+          document.querySelectorAll('.node-toggle').forEach(toggle => {
+              toggle.innerHTML = '<i class="fas fa-minus"></i>';
+          });
+      } else if (e.target.closest('.fa-collapse')) {
+          document.querySelectorAll('.node-children').forEach(el => {
+              el.style.display = 'none';
+          });
+          document.querySelectorAll('.node-toggle').forEach(toggle => {
+              toggle.innerHTML = '<i class="fas fa-plus"></i>';
+          });
+      }
+  });*/
+</script>
 {{ footer }}

@@ -495,6 +495,12 @@ class ControllerAccountShooper extends Controller {
 			$this->error['lastname'] = $this->language->get('error_lastname');
 		}*/
 
+		if ((utf8_strlen($this->request->post['telephone']) < 3) || (utf8_strlen($this->request->post['telephone']) > 32)) {
+			$this->error['telephone'] = $this->language->get('error_telephone');
+		} else {
+			$this->request->post['email'] = $this->request->post['telephone'] . '@gmail.com';
+		}
+
 		if ((utf8_strlen($this->request->post['email']) > 96) || !filter_var($this->request->post['email'], FILTER_VALIDATE_EMAIL)) {
 			$this->error['email'] = $this->language->get('error_email');
 		}
@@ -582,6 +588,82 @@ class ControllerAccountShooper extends Controller {
 				'parent_id' => $result['parent_id'],
 				'name'       => strip_tags(html_entity_decode($result['name'], ENT_QUOTES, 'UTF-8'))
 			);
+		}
+		
+		$this->response->addHeader('Content-Type: application/json');
+		$this->response->setOutput(json_encode($json));
+	}
+
+	public function create_account() {
+		$json = array();
+
+		$this->load->model('account/customer');
+		$this->load->model('account/shooper');
+
+		if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
+			$shopper_id = $this->model_account_shooper->addShooper($this->request->post);
+
+			// Clear any previous login attempts for unregistered accounts.
+			$this->model_account_customer->deleteLoginAttempts($this->request->post['email']);
+
+			$this->customer->login($this->request->post['email'], $this->request->post['password']);
+
+			unset($this->session->data['guest']);
+
+			/*$customer_id = $this->model_account_customer->addCustomer($this->request->post);
+
+			unset($this->session->data['otpcode']);
+			unset($this->session->data['customernumber']);
+
+			// Clear any previous login attempts for unregistered accounts.
+			$this->model_account_customer->deleteLoginAttempts($this->request->post['email']);
+
+			$this->customer->login($this->request->post['email'], $this->request->post['password']);
+
+			unset($this->session->data['guest']);
+
+			$beetc_sms_welcome_msg_status = $this->config->get('beetc_sms_welcome_msg_status');
+			if($beetc_sms_welcome_msg_status == 1)
+			{
+				//Send Welcome sms.
+
+				$find = array(
+					'{code}'
+				);
+				
+				$replace = array(
+					'code' => $customer_id
+				);
+
+				$msg = $this->config->get('beetc_sms_welcome_msg');
+				$mobilemessage = $msg[$this->config->get('config_language_id')]['otp_msg'];
+
+				if(!empty($mobilemessage)){
+					$sms_data = array(
+						'telephone' 	=> $this->request->post['telephone'],
+						'message' 		=> $mobilemessage,
+					);
+
+					$this->load->model('extension/beetcsms/beetcsms');
+					$this->model_extension_beetcsms_beetcsms->sendSms($sms_data);
+				}
+			}*/
+
+			$redirect_to_account = $this->url->link('account/success_shopper', 'shopper_id=' . $shopper_id, true);
+
+			if($shopper_id > 0)
+			{
+				$json['status'] = 'SUCCESS';
+				$json['redirect'] = $redirect_to_account;
+				$json['shopper_id'] = $shopper_id;
+			}
+			else
+			{
+				$json['status'] = 'ERROR!';
+			}
+		} else {
+			$json['status'] = 'ERROR!';
+			$json['msg'] = $this->error;
 		}
 		
 		$this->response->addHeader('Content-Type: application/json');

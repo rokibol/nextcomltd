@@ -1,3 +1,4 @@
+</div>
 <!-- Bottom Navigation -->
 {% if logged %}
 <nav class="bottom-nav">
@@ -20,19 +21,19 @@
 </nav>
 {% else %}
 <nav class="bottom-nav">
-    <a href="{{ account }}" class="nav-item active">
+    <a href="{{ account }}" class="nav-item {{ current_route == 'common/home' ? 'active' : '' }}">
         <i class="fas fa-home nav-icon"></i>
         <span>Home</span>
     </a>
-    <a href="{{ register }}" class="nav-item">
-        <i class="fas fa-wallet nav-icon"></i>
+    <a href="{{ register }}" class="nav-item {{ current_route == 'account/register' ? 'active' : '' }}">
+        <i class="icon-create-user nav-icon"></i>
         <span>Create User</span>
     </a>
-    <a href="{{ register_shopper }}" class="nav-item">
-        <i class="fas fa-exchange-alt nav-icon"></i>
+    <a href="{{ register_shopper }}" class="nav-item {{ current_route == 'account/shooper' ? 'active' : '' }}">
+        <i class="icon-create-seller nav-icon"></i>
         <span>Create Seller</span>
     </a>
-    <a href="{{ login }}" class="nav-item">
+    <a href="{{ login }}" class="nav-item {{ current_route == 'account/login' ? 'active' : '' }}">
         <i class="fas fa-user nav-icon"></i>
         <span>Login</span>
     </a>
@@ -76,14 +77,14 @@
   });
   
   // Add feedback for button presses
-  document.querySelectorAll('button').forEach(button => {
+  /*document.querySelectorAll('button').forEach(button => {
       button.addEventListener('click', function() {
           this.style.opacity = '0.8';
           setTimeout(() => {
               this.style.opacity = '1';
           }, 150);
       });
-  });
+  });*/
   
 </script>
 {% for style in styles %}

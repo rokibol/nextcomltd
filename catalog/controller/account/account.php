@@ -132,7 +132,7 @@ class ControllerAccountAccount extends Controller {
 		
 		$affiliate_info = $this->model_account_customer->getAffiliate($this->customer->getId());
 
-		$data['welcome_message'] = sprintf("Welcome <b><span style='font-size: 25px;'> %s %s <span></b>, Enjoy the community!", $this->customer->getFirstName(), $this->customer->getLastName());
+		$data['welcome_message'] = sprintf("<h3>Welcome <b><span style='font-size: 15px;'> %s %s <span></b>, Enjoy the community!</h3>", $this->customer->getFirstName(), $this->customer->getLastName());
 		
 		if (!$affiliate_info) {	
 			$data['affiliate'] = $this->url->link('account/affiliate/add', '', true);

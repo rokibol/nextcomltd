@@ -13,7 +13,7 @@ class ControllerCalculationsClubAndDistributions  extends Controller {
             $this->load->model('company/club_level_deposit_chart');
             $customer_total_point = $this->model_account_customer->getPointEarningTotal($customer_id);
             
-            if($customer_total_point >= 100)
+            if($customer_total_point >= 100 && !$this->IsClubListedInLastOneMonth($customer_id))
             {
                 $club_id_as_level = $this->model_company_club_bonus_fund->getFirstClubBonusFunds();
                 $IsNewClubCreated = $this->CreateNewClub($club_id_as_level, 0, 0);
@@ -34,6 +34,15 @@ class ControllerCalculationsClubAndDistributions  extends Controller {
             fwrite($myfile, $e->getMessage() . PHP_EOL);
             fwrite($myfile, print_r($e->getTraceAsString(), true) . PHP_EOL);
             fclose($myfile);
+        }
+    }
+
+    private function IsClubListedInLastOneMonth($customer_id) {
+        $is_added = $this->model_company_club_member_tree->IsCustomerAddedToClubInLast30Days($customer_id);
+        if($is_added == 1) {
+            return true;
+        } else {
+            return false;
         }
     }
 

@@ -1,159 +1,288 @@
 {{ header }}
-<div id="shopkeeper-transaction" class="container">
-  {% if not mobile_session %}
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  <div class="row">{{ column_left }}
-    {% if column_left and column_right %}
-    {% set class = 'col-sm-6' %}
-    {% elseif column_left or column_right %}
-    {% set class = 'col-sm-9' %}
-    {% else %}
-    {% set class = 'col-sm-12' %}
-    {% endif %}
-    <div id="content" class="{{ class }}">{{ content_top }}
-      <h1>{{ heading_title }}</h1>
-      {% if in_maintenance_mode %}
-        <h1>We are working on maintenance the server. Please wait some time.</h1>
-      {% else %}
-        <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
-          <fieldset>
-            <legend>{{ text_shopkeeper_transaction }}</legend>
-            <div class="form-group required">
-              <label class="col-sm-2 control-label" for="input-customer-code">{{ entry_customer_code }}</label>
-              <div class="col-sm-10">
-                <input type="text" name="customer_code" value="{{ customer_code }}" placeholder="{{ entry_customer_code }}" id="input-customer-code" class="form-control" />
-                {% if error_customer_id %}
-                <div class="text-danger">{{ error_customer_id }}</div>
-                {% endif %}
-              </div>
+  {% if in_maintenance_mode %}
+    <div id="common-maintenance" class="container">
+        <div class="icon">
+            <i class="fas fa-tools"></i>
+        </div>
+        
+        <h1>We'll Be Back Soon!</h1>
+        
+        <h3 class="message">
+            Our website is currently undergoing scheduled <span class="highlight">maintenance</span>. 
+            We apologize for any inconvenience and appreciate your patience.
+        </h3>
+        
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+        
+        <div class="details">
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="fa fa-clock"></i>
+                </div>
             </div>
-            <div class="form-group required">
-              <label class="col-sm-2 control-label" for="input-transaction-amount">{{ entry_transaction_amount }}</label>
-              <div class="col-sm-10">
-                <input type="text" name="transaction_amount" value="{{ transaction_amount }}" placeholder="{{ entry_transaction_amount }}" id="input-transaction-amount" class="form-control" />
-                {% if error_transaction_amount %}
-                <div class="text-danger">{{ error_transaction_amount }}</div>
-                {% elseif error_transaction_duration %}
-                <div class="text-danger">{{ error_transaction_duration }}</div>
-                {% endif %}
-              </div>
+            
+            <div class="detail-item">
+                <div>
+                    <h3><i class="fa fa-info-circle"></i>&nbsp;<strong>What's Happening</strong></h3>
+                    <h3>We're implementing new features to serve you better</h3>
+                </div>
             </div>
-          </fieldset>
-          <div class="buttons clearfix">
-            <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
-            <div class="pull-right">
-              {#<input type="submit" value="{{ button_continue }}" class="btn btn-primary" id="btnContinue" id="btnContinue" onclick="disableButton(this);"/>#}
-              {#<input type="button" value="Send" class="btn btn-primary" id="btnRabbitQue" id="btnRabbitQue" onclick="rabbitQueCheck(this);"/>#}
-              <input type="button" value="{{ button_continue }}" class="btn btn-primary" id="btnContinue" id="btnContinue" onclick="transactionQueCheck(this, false);"/>
+            
+            <div class="detail-item">
+                <div>
+                    <h3><i class="fa fa-rocket"></i>&nbsp;<strong>What to Expect</strong></h3>
+                    <h3>Faster load times and improved user experience</h3>
+                </div>
             </div>
-          </div>
+        </div>
+        
+        <div class="contact">
+            <p>If you need immediate assistance, please contact our support team to nextcomltd@gmail.com.</p>
+        </div>
+    </div>
+  {% else %}
+    <div class="card">
+        <div class="header">
+            <h1>New Transaction</h1>
+            <p>Enter customer and payment details</p>
+        </div>
+
+        <!-- Insufficient Balance Alert -->
+        <div class="alert alert-danger" id="insufficientBalanceAlert">
+          <i class="fas fa-exclamation-circle alert-icon"></i>
+          <div class="alert-message">Insufficient balance!</div>
+        </div>
+        
+        <form id="transactionForm">
+            <div class="form-group-trans">
+                <label for="customerId">Customer ID</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="customerId" placeholder="Enter customer ID" autocomplete="off" required>
+                </div>
+            </div>
+            
+            <div class="form-group-trans">
+                <label for="amount">Amount</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                    <input type="number" id="amount" placeholder="Enter amount" autocomplete="off" min="1" step="0.01" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-trans btn-primary-trans ">
+                <i class="fas fa-arrow-right"></i> Continue to Confirmation
+            </button>
         </form>
-      {% endif %}
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-    <script type="text/javascript"><!--
-      function rabbitQueCheck(button) {
-        $.ajax({
-            url: 'index.php?route=account/shopkeeper_transaction/sendTransactionToRabbitMQ',
-            type: 'post',
-            dataType: 'json',
-            beforeSend: function() {
-              button.disabled = true;
-              button.value = "Waiting...";
-            },
-            success: function(json) {
-              
-              button.disabled = false;
-              button.value = "Send";
-            },
-            error: function(xhr, ajaxOptions, thrownError) {
-              console.log(xhr);
-              //alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        
+        <div class="loading" id="loading">
+            <i class="fas fa-spinner"></i>
+            <p>Processing transaction...</p>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <h2>Transaction Successful!</h2>
+            <p>Your transaction has been processed successfully.</p>
+            <button type="button" class="btn-trans btn-primary-trans " id="GoToHomeButton" style="margin-top: 15px;">
+                <i class="fas fa-home"></i> Go to home
+            </button>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-center-helper">
+            <div class="modal-center">
+                <div class="modal-content">
+                    <div class="modal-header-trans">
+                        <h2>Confirm Transaction</h2>
+                        <p>Please review the details before submitting</p>
+                    </div>
+                    
+                    <div class="confirmation-details">
+                        <div class="confirmation-item">
+                            <span class="confirmation-label">Customer ID:</span>
+                            <span class="confirmation-value" id="confirmCustomerId"></span>
+                        </div>
+                        <div class="confirmation-item">
+                            <span class="confirmation-label">Amount:</span>
+                            <span class="confirmation-value" id="confirmAmount"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button type="button" class="btn btn-outline" id="cancelButton">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="button" class="btn btn-success" id="confirmButton">
+                            <i class="fas fa-check"></i> Confirm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  {% endif %}
+
+  <script>
+        $(document).ready(function() {
+            // Set available balance
+            var availableBalance = 0;
+
+            // Format currency
+            function formatCurrency(amount) {
+                return parseFloat(amount).toFixed(2);
             }
-        });
-      }
-      var queCheckCount = 0;
-      function transactionQueCheck(button, isAutoCheck) {
-        queCheckCount = queCheckCount + 1;
-        
-        if(queCheckCount <= 6) {
-          $.ajax({
-              url: 'index.php?route=account/shopkeeper_transaction/transaction_que_check',
-              type: 'get',
-              dataType: 'json',
-              beforeSend: function() {
-                button.disabled = true;
-                button.value = "Waiting...";
-              },
-              success: function(json) {
+
+            // Show insufficient balance alert
+            function showInsufficientBalanceAlert() {
+                $('#insufficientBalanceAlert').addClass('show');
                 
-                if(json['IsTransactionRunning'] == 'TRUE') {
-                  
-                  /*setTimeout(function() {
-                    transactionQueCheck(button, true);
-                  }, 5000);*/
+                // Auto-hide after 5 seconds
+                setTimeout(function() {
+                    hideInsufficientBalanceAlert();
+                }, 5000);
+            }
+            
+            // Hide insufficient balance alert
+            function hideInsufficientBalanceAlert() {
+                $('#insufficientBalanceAlert').removeClass('show');
+            }
+            
+            // Handle form submission
+            $('#transactionForm').on('submit', function(e) {
+                e.preventDefault();
 
-                } else {
-                  
-                  $('form').submit();
+                // Hide any previous alert
+                hideInsufficientBalanceAlert();
+                
+                // Get form values
+                const customerId = $('#customerId').val();
+                const amount = $('#amount').val();
+                
+                // Validate form
+                if (!customerId || !amount) {
+                    alert('Please fill in all fields');
+                    return;
                 }
-              },
-              error: function(xhr, ajaxOptions, thrownError) {
-                  alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+                
+                if (parseFloat(amount) <= 0) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+
+                $.ajax({
+                    url: '{{ balance_get_action }}',
+                    method: 'POST',
+                    data: {
+                      customer_code: customerId,
+                      transaction_amount: amount
+                    },
+                    success: function(response) {
+                      // Hide loading, show success
+                      if(response['status'] == 'SUCCESS') {
+                        availableBalance = parseFloat(response['balance']);
+                        // Check if balance is sufficient
+                        if (amount > availableBalance) {
+                          showInsufficientBalanceAlert();
+                          return;
+                        }
+                        
+                        // Set confirmation values
+                        $('#confirmCustomerId').text(customerId);
+                        $('#confirmAmount').text(formatCurrency(amount));
+                        
+                        // Show modal with animation
+                        $('#confirmationModal').addClass('show');
+                        
+                        // Prevent body scrolling when modal is open
+                        $('body').css('overflow', 'hidden');
+                      } else {
+                        window.location = response['redirect'];
+                      }
+                    },
+                    error: function() {
+                      
+                    }
+                });
+
+                
+            });
+            
+            // Cancel button handler
+            $('#cancelButton').on('click', function() {
+                // Hide modal
+                $('#confirmationModal').removeClass('show');
+                
+                // Restore body scrolling
+                $('body').css('overflow', 'auto');
+            });
+            
+            // Confirm button handler
+            $('#confirmButton').on('click', function() {
+              // Get form values
+              const customerId = $('#customerId').val();
+              const amount = $('#amount').val();
+              
+              // Hide modal, show loading
+              $('#confirmationModal').removeClass('show');
+              $('#loading').show();
+              $('#transactionForm').hide();
+              
+              // Restore body scrolling
+              $('body').css('overflow', 'auto');
+
+              $.ajax({
+                  url: '{{ new_action }}',
+                  method: 'POST',
+                  data: {
+                    customer_code: customerId,
+                    transaction_amount: amount
+                  },
+                  success: function(response) {
+                    // Hide loading, show success
+                    if(response['status'] == 'SUCCESS') {
+                      $('#loading').hide();
+                      $('#successMessage').show();
+                    } else {
+                      $('#loading').hide();
+                      alert('Error processing transaction. Please try again.');
+                      $('#transactionForm').show();
+                    }
+                  },
+                  error: function() {
+                    // Handle error
+                    $('#loading').hide();
+                    alert('Error processing transaction. Please try again.');
+                    $('#transactionForm').show();
+                  }
+              });
+            });
+            
+            // New transaction button handler
+            $('#GoToHomeButton').on('click', function() {
+                // Reset form
+                $('#transactionForm')[0].reset();
+                
+                // Hide success message, show form
+                $('#successMessage').hide();
+                window.location = '{{ shopper_home }}';
+            });
+            
+            // Prevent closing modal when clicking outside
+            $(window).on('click', function(e) {
+              // Only react if clicking directly on the modal background (not the content)
+              if ($(e.target).is('#confirmationModal')) {
+                // Add shake animation to indicate it's not closable this way
+                $('#confirmationModal .modal-content').addClass('shake');
+                setTimeout(function() {
+                  $('#confirmationModal .modal-content').removeClass('shake');
+                }, 500);
               }
-          });
-        } else {
-          showServerBusyAlertModal(button);
-        }
-      }
-
-      function showServerBusyAlertModal(button) {
-        queCheckCount = 0;
-        $('#modal-confirm').remove();
-        button.disabled = false;
-        button.value = 'Continue';
-
-        var confirm_dialog = '';
-        confirm_dialog += '<div class="modal-dialog">';
-          confirm_dialog += '<div class="modal-content">';
-            confirm_dialog += '<div class="modal-header">';
-                confirm_dialog += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
-                confirm_dialog += '<h4 class="modal-title"><i class="fa fa-check" aria-hidden="true" style="color:green"></i>&nbsp;Server Busy!</h4>';
-            confirm_dialog += '</div>';
-            confirm_dialog += '<div class="modal-body">';
-              confirm_dialog += '<div class="row">';
-                confirm_dialog += '<div class="col-md-12 col-sm-12 col-xl-12">';
-                  confirm_dialog += '';
-                  confirm_dialog += '<div class="alert alert-warning">';
-                    confirm_dialog += '<strong>Server Busy!</strong> Please try again after 5 minutes.';
-                  confirm_dialog += '</div>';
-                confirm_dialog += '</div>';
-              confirm_dialog += '</div>';
-            confirm_dialog += '</div>';
-            confirm_dialog += '<div class="modal-footer">';
-              confirm_dialog += '<div class="row">';
-                confirm_dialog += '<div class="col-md-3 col-sm-3 col-xl-3 pull-left">';
-                confirm_dialog += '</div>';
-                confirm_dialog += '<div class="col-md-3 col-sm-3 col-xl-3 pull-left">';
-                confirm_dialog += '</div>';
-                confirm_dialog += '<div class="col-md-6 col-sm-6 col-xl-6 text-right">';
-                  confirm_dialog += '<button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>';
-                confirm_dialog += '</div>';
-              confirm_dialog += '</div>';
-            confirm_dialog += '</div>';
-          confirm_dialog += '</div>';
-        confirm_dialog += '</div>';
-
-        $('body').prepend('<div id="modal-confirm" class="modal">' + confirm_dialog + '</div>');
-        
-        $('#modal-confirm').modal({backdrop:'static',keyboard:false, show:true});
-      }
-      
-    //--></script>
-</div>
+            });
+        });
+    </script>
 {{ footer }}

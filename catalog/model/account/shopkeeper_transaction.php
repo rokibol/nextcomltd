@@ -29,7 +29,7 @@ class ModelAccountShopkeeperTransaction extends Model {
 		$others_amount = $earned_point * 0.2; //Others 0.20
 		$reference_transaction_amount = ($others_amount * 20) / 100; // 20 % (Percent of others amount)
 
-		$reference_earned_point = $reference_transaction_amount / 5;
+		$reference_earned_point = 0; //$reference_transaction_amount / 5;
 		
 		$this->db->query("INSERT INTO " . DB_PREFIX . "shop_keeper_transactions SET shop_keeper_id = '" . $shooper_info['shop_keeper_id'] . "', customer_id = '" . $this->db->escape($data['customer_code']) . "', shopping_amount = '" . $shopping_amount . "', transaction_amount = '" . $record_transaction . "', previous_remain_amount = '', transaction_date = NOW(), earned_point = ".$earned_point.", is_deleted = 0");
 

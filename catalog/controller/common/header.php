@@ -95,6 +95,11 @@ class ControllerCommonHeader extends Controller {
 		$data['checkout'] = $this->url->link('checkout/checkout', '', true);
 		$data['contact'] = $this->url->link('information/contact');
 		$data['telephone'] = $this->config->get('config_telephone');
+		$data['outlet'] = $this->url->link('information/outlet');
+
+		$data['about_us'] = $this->url->link('information/information', 'information_id=1', true);
+		$data['terms_conditions'] = $this->url->link('information/information', 'information_id=2', true);
+		$data['privacy_policy'] = $this->url->link('information/information', 'information_id=3', true);
 		
 		$data['language'] = $this->load->controller('common/language');
 		$data['currency'] = $this->load->controller('common/currency');

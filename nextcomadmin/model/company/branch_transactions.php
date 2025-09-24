@@ -23,7 +23,7 @@ class ModelCompanyBranchTransactions extends Model {
 			$others_amount = $earned_point * 0.2; //Others 0.20
 			$reference_transaction_amount = ($others_amount * 20) / 100; // 20 % (Percent of others amount)
 			$earned_point = $reference_transaction_amount / 5;
-			$reference_earned_point = $reference_transaction_amount / 5;
+			$reference_earned_point = 0; //$reference_transaction_amount / 5;
 
 			$sql = "INSERT INTO " . DB_PREFIX . "branch_transactions_reference SET company_branch_id = '" . $data['company_branch_id'] . "', customer_id = '" . $customer_id . "', transaction_amount = '" . (float)$reference_transaction_amount . "', previous_remain_amount = '', earned_point = ".$earned_point.", transaction_date = NOW(), created_by = '', created_date = '', is_deleted = 0, introducer_customer_id = " . $introducer_customer_id . ", reference_earned_point = " . $reference_earned_point;
 			
