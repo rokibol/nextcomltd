@@ -1,5 +1,5 @@
 {{ header }}
-<div class="container">
+<div class="full-width-expandar">
   <div class="data-table-container" id="loyalty_data_container">
     <div class="status-row">
       <div class="customer-id">
@@ -58,42 +58,50 @@
   }
 
   function withdrawReportDetails(club_tree_id, club_serial) {
+    console.log(club_tree_id);
+    console.log(club_serial);
     $.ajax({
         url: 'index.php?route=account/myclubs/getClubWithdrawReport',
         type: 'post',
         dataType: 'json',
         data: 'club_tree_id=' + encodeURIComponent(club_tree_id),
         beforeSend: function() {
-          $("#edit-profile-modal").remove();
+          $("#loyalty-details-modal").remove();
           var modal = '';
-          modal += '<div class="modal-overlay active" id="edit-profile-modal">';
-            modal += '<div class="modal">';
-              modal += '<div class="modal-header">';
-                modal += '<h3 class="modal-title">Loyalty Details - '+club_serial+'</h3>';
-                modal += '<button class="modal-close">';
-                  modal += '<i class="fas fa-times"></i>';
-                modal += '</button>';
-              modal += '</div>';
-              modal += '<div class="modal-body">';
-                modal += '<table class="data-table" id="club_withdraw_report_table">';
-                  modal += '<thead>';
-                    modal += '<tr class="bg-primary">';
-                      modal += '<th class="text-center">Bonus</th>';
-                      modal += '<th class="text-center">Amount</th>';
-                      modal += '<th class="text-center">Status</th>';
-                      modal += '<th class="text-center">Date</th>';
-                    modal += '</tr>';
-                  modal += '</thead>';
-                  modal += '<tbody>';
-                  modal += '</tbody>';
-                modal += '</table>';
+          modal += '<div class="modal fade" id="loyalty-details-modal" tabindex="-1" aria-labelledby="loyalty-details-modalLabel" aria-hidden="true">';
+            modal += '<div class="modal-dialog">';
+              modal += '<div class="modal-content">';
+                modal += '<div class="modal-header">';
+                  modal += '<h3 class="modal-title">Loyalty Details - '+club_serial+'</h3>';
+                  modal += '<button class="modal-close" type="button" data-bs-dismiss="modal">';
+                    modal += '<i class="fas fa-times"></i>';
+                  modal += '</button>';
+                modal += '</div>';
+                modal += '<div class="modal-body">';
+                  modal += '<div class="table-responsive">';
+                    modal += '<table class="table table-bordered table-striped" id="club_withdraw_report_table">';
+                      modal += '<thead>';
+                        modal += '<tr>';
+                          modal += '<th class="text-center text-nowrap">Bonus</th>';
+                          modal += '<th class="text-center text-nowrap">Amount</th>';
+                          modal += '<th class="text-center text-nowrap">Status</th>';
+                          modal += '<th class="text-center text-nowrap">Date</th>';
+                        modal += '</tr>';
+                      modal += '</thead>';
+                      modal += '<tbody>';
+                      modal += '</tbody>';
+                    modal += '</table>';
+                  modal += '</div>';
+                modal += '</div>';
               modal += '</div>';
             modal += '</div>';
           modal += '</div>';
 
           $('body').append(modal);
 
-          const modalOverlays = document.querySelectorAll('.modal-overlay');
+          $('#loyalty-details-modal').modal('show');
+
+          /*const modalOverlays = document.querySelectorAll('.modal-overlay');
           const closeButtons = document.querySelectorAll('.modal-close, .cancel-btn');
 
           // Close modal
@@ -111,7 +119,7 @@
                       overlay.classList.remove('active');
                   }
               });
-          });
+          });*/
         },
         success: function(json) {
           
@@ -125,10 +133,10 @@
                 css_class = 'bg-info';
               }
               table_html += '<tr>';
-                table_html += '<td class="text-center">'+ordinal_suffix_of( (index + 1 ))+' Bonus</td>';
-                table_html += '<td class="text-center">'+value['deposit_amount']+'</td>';
-                table_html += '<td class="text-center '+css_class+'">'+value['withdraw_status']+'</td>';
-                table_html += '<td class="text-center">'+value['withdraw_date']+'</td>';
+                table_html += '<td class="text-center text-nowrap">'+ordinal_suffix_of( (index + 1 ))+' Bonus</td>';
+                table_html += '<td class="text-center text-nowrap">'+value['deposit_amount']+'</td>';
+                table_html += '<td class="text-center '+css_class+' text-nowrap">'+value['withdraw_status']+'</td>';
+                table_html += '<td class="text-center text-nowrap">'+value['withdraw_date']+'</td>';
               table_html += '</tr>';
             });
             

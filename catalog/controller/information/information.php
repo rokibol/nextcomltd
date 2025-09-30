@@ -24,8 +24,6 @@ class ControllerInformationInformation extends Controller {
 			$information_id = 0;
 		}
 
-		
-
 		$information_info = $this->model_catalog_information->getInformation($information_id);
 
 		if ($information_info) {
@@ -104,5 +102,32 @@ class ControllerInformationInformation extends Controller {
 		$this->response->addHeader('X-Robots-Tag: noindex');
 
 		$this->response->setOutput($output);
+	}
+
+	public function information() {
+		$json = array();
+		if (isset($this->request->get['information_id'])) {
+			$information_id = (int)$this->request->get['information_id'];
+		} else {
+			$information_id = 0;
+		}
+
+		if($information_id) {
+			$this->load->model('catalog/information');
+			$information_info = $this->model_catalog_information->getInformation($information_id);
+
+			if ($information_info) {
+				$json['meta_title'] = $information_info['meta_title'];
+				$json['meta_description'] = $information_info['meta_description'];
+				$json['meta_keyword'] = $information_info['meta_keyword'];
+				
+				$json['heading_title'] = $information_info['title'];
+
+				$json['description'] = html_entity_decode($information_info['description'], ENT_QUOTES, 'UTF-8');
+			}
+		}
+
+		$this->response->addHeader('Content-Type: application/json');
+		$this->response->setOutput(json_encode($json));
 	}
 }

@@ -1,106 +1,94 @@
 {{ header }}
-<div id="shopkeeper-transaction" class="container">
-  
-  <div class="row">{{ column_left }}
-    {% if column_left and column_right %}
-    {% set class = 'col-sm-6' %}
-    {% elseif column_left or column_right %}
-    {% set class = 'col-sm-9' %}
-    {% else %}
-    {% set class = 'col-sm-12' %}
-    {% endif %}
-    <div id="content" class="{{ class }}">
-      <div class="row">
-        <div class="col-md-4 data-table-container">
-          <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title"><i class="fa fa-shopping-cart"></i> {{ text_shop_details }}</h3>
-            </div>
-            <table class="table">
-              <tbody>
-                <tr>
-                  <td style="width: 1%;"><button data-toggle="tooltip" title="{{ text_branch }}" class="btn btn-info btn-xs"><i class="fa fa-shopping-cart fa-fw"></i></button></td>
-                  <td>{{ shop_details['branch_name'] }}</a></td>
-                </tr>
-                <tr>
-                  <td><button data-toggle="tooltip" title="{{ text_co_ordinator_name }}" class="btn btn-info btn-xs"><i class="fa fa-calendar fa-fw"></i></button></td>
-                  <td>{{ shop_details['co_ordinator_name'] }}</td>
-                </tr>
-                <tr>
-                  <td><button data-toggle="tooltip" title="{{ shop_name }}" class="btn btn-info btn-xs"><i class="fa fa-credit-card fa-fw"></i></button></td>
-                  <td>{{ shop_details['shop_name'] }}</td>
-                </tr>
-                <tr>
-                  <td><button data-toggle="tooltip" title="{{ owner_name }}" class="btn btn-info btn-xs"><i class="fa fa-truck fa-fw"></i></button></td>
-                  <td>{{ shop_details['owner_name'] }}</td>
-                </tr>
-              </tbody>
+<div id="shopkeeper-transaction" class="full-width-expandar">
+  <div class="row">
+    <div class="col-md-12 data-table-container">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title"><i class="fa fa-shopping-cart"></i> {{ text_shop_details }}</h3>
+        </div>
+        <table class="table">
+          <tbody>
+            <tr>
+              <td style="width: 1%;"><button data-toggle="tooltip" title="{{ text_branch }}" class="btn btn-info btn-xs"><i class="fa fa-shopping-cart fa-fw"></i></button></td>
+              <td>{{ shop_details['branch_name'] }}</a></td>
+            </tr>
+            <tr>
+              <td><button data-toggle="tooltip" title="{{ text_co_ordinator_name }}" class="btn btn-info btn-xs"><i class="fa fa-calendar fa-fw"></i></button></td>
+              <td>{{ shop_details['co_ordinator_name'] }}</td>
+            </tr>
+            <tr>
+              <td><button data-toggle="tooltip" title="{{ shop_name }}" class="btn btn-info btn-xs"><i class="fa fa-credit-card fa-fw"></i></button></td>
+              <td>{{ shop_details['shop_name'] }}</td>
+            </tr>
+            <tr>
+              <td><button data-toggle="tooltip" title="{{ owner_name }}" class="btn btn-info btn-xs"><i class="fa fa-truck fa-fw"></i></button></td>
+              <td>{{ shop_details['owner_name'] }}</td>
+            </tr>
+          </tbody>
 
-            </table>
-          </div>
-        </div>
-        <div class="col-md-4 data-table-container">
-          <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title"><i class="fa fa-user"></i> {{ text_personal_detail }}</h3>
-            </div>
-            <table class="table">
-              <tr>
-                <td style="width: 1%;"><button data-toggle="tooltip" title="{{ text_customer }}" class="btn btn-info btn-xs"><i class="fa fa-user fa-fw"></i></button></td>
-                <td>
-                    {{ shop_details['firstname'] }}
-                </td>
-              </tr>
-              <tr>
-                <td><button data-toggle="tooltip" title="{{ text_customer_group }}" class="btn btn-info btn-xs"><i class="fa fa-group fa-fw"></i></button></td>
-                <td>{{ shop_details['lastname'] }}</td>
-              </tr>
-              <tr>
-                <td><button data-toggle="tooltip" title="{{ text_email }}" class="btn btn-info btn-xs"><i class="fa fa-envelope-o fa-fw"></i></button></td>
-                <td>{{ shop_details['email'] }}</td>
-              </tr>
-              <tr>
-                <td><button data-toggle="tooltip" title="{{ text_telephone }}" class="btn btn-info btn-xs"><i class="fa fa-phone fa-fw"></i></button></td>
-                <td>{{ shop_details['mobile_number'] }}</td>
-              </tr>
-            </table>
-          </div>
-        </div>
-        <div class="col-md-4 data-table-container">
-          <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title"><i class="fa fa-cog"></i> {{ text_option }}</h3>
-            </div>
-            <table class="table">
-              <tbody>
-                <tr>
-                  <td>{{ text_calculation_type }}</td>
-                  <td id="calculation_type" class="text-right">
-                    {{ shop_details['calculation_type'] }}
-                  </td>
-                </tr>
-                <tr>
-                  <td>{{ text_calculation_amount }}</td>
-                  <td class="text-right">
-                    {{ shop_details['calculation_amount'] }}
-                  </td>
-                </tr>
-                <tr>
-                  <td>{{ text_approval_status }}</td>
-                  <td class="text-right">
-                    {% if shop_details['is_approved'] > 0 %}
-                      Approved
-                    {% else %}
-                      Not Approved
-                    {% endif %}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+        </table>
       </div>
     </div>
+    <div class="col-md-12 data-table-container">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title"><i class="fa fa-user"></i> {{ text_personal_detail }}</h3>
+        </div>
+        <table class="table">
+          <tr>
+            <td style="width: 1%;"><button data-toggle="tooltip" title="{{ text_customer }}" class="btn btn-info btn-xs"><i class="fa fa-user fa-fw"></i></button></td>
+            <td>
+                {{ shop_details['firstname'] }}
+            </td>
+          </tr>
+          <tr>
+            <td><button data-toggle="tooltip" title="{{ text_customer_group }}" class="btn btn-info btn-xs"><i class="fa fa-group fa-fw"></i></button></td>
+            <td>{{ shop_details['lastname'] }}</td>
+          </tr>
+          <tr>
+            <td><button data-toggle="tooltip" title="{{ text_email }}" class="btn btn-info btn-xs"><i class="fa fa-envelope-o fa-fw"></i></button></td>
+            <td>{{ shop_details['email'] }}</td>
+          </tr>
+          <tr>
+            <td><button data-toggle="tooltip" title="{{ text_telephone }}" class="btn btn-info btn-xs"><i class="fa fa-phone fa-fw"></i></button></td>
+            <td>{{ shop_details['mobile_number'] }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="col-md-12 data-table-container">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title"><i class="fa fa-cog"></i> {{ text_option }}</h3>
+        </div>
+        <table class="table">
+          <tbody>
+            <tr>
+              <td>{{ text_calculation_type }}</td>
+              <td id="calculation_type" class="text-right">
+                {{ shop_details['calculation_type'] }}
+              </td>
+            </tr>
+            <tr>
+              <td>{{ text_calculation_amount }}</td>
+              <td class="text-right">
+                {{ shop_details['calculation_amount'] }}
+              </td>
+            </tr>
+            <tr>
+              <td>{{ text_approval_status }}</td>
+              <td class="text-right">
+                {% if shop_details['is_approved'] > 0 %}
+                  Approved
+                {% else %}
+                  Not Approved
+                {% endif %}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 {{ footer }}

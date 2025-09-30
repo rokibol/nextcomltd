@@ -1,6 +1,6 @@
 {{ header }}
 <!-- Header with Welcome and Shop Name -->
-<div class="header">
+<div class="header full-width-expandar">
     <div class="welcome">Welcome back &nbsp;{{ shop_keeper_info['owner_name'] }},</div>
     <div class="shop-name">{{ shop_keeper_info['shop_name'] }}</div>
     <div class="shopper-id">
@@ -10,7 +10,7 @@
 </div>
 
 <!-- Balance Section with Toggle -->
-<div class="balance-section">
+<div class="balance-section full-width-expandar">
     <div class="balance-label">Your Balance</div>
     <!-- Check Balance Container -->
     <div class="check-balance-container" id="checkBalanceContainer">
@@ -24,7 +24,7 @@
 </div>
 
 <!-- Add New Transaction Button -->
-<div class="action-buttons-shopper">
+<div class="action-buttons-shopper full-width-expandar">
     <button class="btn-transaction" id="add_transaction" data-link="{{ shopkeeper_transaction }}">
         <i class="fas fa-plus-circle"></i>
         Add New Transaction
@@ -32,7 +32,7 @@
 </div>
 
 <!-- Account Actions -->
-<div class="account-actions">
+<div class="account-actions full-width-expandar">
     <div class="action-item" data-link="{{ edit }}">
         <div class="action-content">
             <i class="fas fa-user-edit"></i>

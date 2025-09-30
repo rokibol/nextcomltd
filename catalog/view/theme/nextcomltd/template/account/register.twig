@@ -1,5 +1,5 @@
 {{ header }}
-<div class="registration-card">
+<div class="registration-card full-width-expandar">
   <div class="registration-header">
       <h1 class="registration-title">Create Account</h1>
       <p class="registration-subtitle">Join thousands of satisfied customers</p>
@@ -291,8 +291,8 @@ function validatePassword() {
       showError(password, passwordError, 'Please enter a password');
       return false;
   } else if (!passwordRegex.test(password.value)) {
-      showError(password, passwordError, 'Password must be at least 8 characters with uppercase, lowercase, number, and special character');
-      return false;
+      showError(password, passwordError, 'Your password strength is weak! Please try to set a strong password.');
+      return true;
   } else {
       hideError(password, passwordError);
       return true;
@@ -412,6 +412,11 @@ document.querySelectorAll('button').forEach(button => {
           this.style.opacity = '1';
       }, 150);
   });
+});
+
+//error-icon
+$(document).ready(function(){
+    $("#error-icon").hide();
 });
 </script>
 {{ footer }}

@@ -568,6 +568,8 @@ class ControllerCustomerCustomer extends Controller {
 
 		$data['reference_edit_enable'] = $user_group_id <= 2 ? 1 : 0;
 
+		$data['customer_options_enable'] = $user_group_id <= 2 ? 1 : 0;
+
 		$data['customer_delete_enable'] = $user_group_id <= 2 ? 1 : 0;
 
 		$this->load->model('customer/customer_group');

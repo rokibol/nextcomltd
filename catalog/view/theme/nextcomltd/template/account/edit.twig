@@ -1,5 +1,5 @@
 {{ header }}
-<div class="registration-card">
+<div class="full-width-expandar registration-card">
   <div class="registration-header">
       <h1 class="registration-title">Edit Account</h1>
   </div>
@@ -147,6 +147,7 @@
 $(document).ready(function() {
     LoadShopArea(0, 0);
     LoadShopCategory(0, 0);
+    $(".error-icon").hide();
 });
 
 function LoadShopArea(input_parent_id, controll_id) {

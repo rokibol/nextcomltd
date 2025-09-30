@@ -1,5 +1,5 @@
 {{ header }}
-<div class="container">
+<div class="full-width-expandar">
   <div class="data-table-container" id="loyalty_data_container">
     <div class="status-row">
       <div class="customer-id">
@@ -26,6 +26,7 @@
         </tr>
       </tbody>
     </table>
+    <div class="pull-right"><button type="button" class="table-btn point-calculator-button" id="refresh_team" onclick="GetRefreshTeam(this);">Refresh Team</div>
   </div>
 </div>
 
@@ -157,8 +158,7 @@
             $.each(json, function( index, value) {
               var point_or_rank = '';
               
-              button_or_rank = '<button class="btn btn-primary point-calculator-button" onclick="GetTeamMemberUpdatePoint(this, ' + value['record_id'] + ',' + value['customer_id'] + ');"><i class="fa fa-refresh" aria-hidden="true"></i></button>';
-              
+              button_or_rank = '<button class="table-btn point-calculator-button" onclick="GetTeamMemberUpdatePoint(this, ' + value['record_id'] + ',' + value['customer_id'] + ');"><i class="fa fa-refresh" aria-hidden="true"></i></button>';
               if(value['rank_id'] == '0') {
                 point_or_rank = value['total_point'];
               } else {

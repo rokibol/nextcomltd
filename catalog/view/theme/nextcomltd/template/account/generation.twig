@@ -1,172 +1,202 @@
 {{ header }}
-<div class="tree-container">
-  <div class="tree-header">
-      <h3 class="section-title">Community View</h3>
-  </div>
-  
-  <ul class="tree" id="community_tree">
-      <!-- Root Node -->
-  </ul>
+<div class="tree-container full-width-expandar">
+    <header class="generation-header">
+      <div>
+        <h4>My community members</h4>
+        <div class="subtitle">Click on member name to see his/her team.</div>
+      </div>
+      <div class="subtitle" id="status">idle</div>
+    </header>
+    <div class="tree-wrap" id="tree" role="tree" aria-label="Async drill-down tree"></div>
+
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button id="reload" class="btn-trans btn-primary-trans">Reload My Origin Team</button>
+    </div>
 </div>
+
 <script>
-  $(document).ready(function() {
-    loadCommunityTreeFirstLevel("0");
-  });
-
-  function loadCommunityTreeFirstLevel(node_id) {
-    $.ajax({
-        url: 'index.php?route=account/generation/getGeneration&parent=' + node_id,
-        type: 'get',
-        dataType: 'json',
-        beforeSend: function() {
-          /*$("#balance_value").hide();
-          $("#point_value").hide();
-          $(".spinner_container").show();*/
-        },
-        success: function(jsonTeam) {
-          $.each( jsonTeam, function( key, team ) {
-            $("#community_tree").append(`
-            <li class="tree-node" id="community_tree_node_id_${team.id}">
-            <div class="node-content node-customer">
-                <div class="node-toggle" data-id="${team.id}">
-                    <i class="fas fa-minus"></i>
-                </div>
-                <div class="node-info">
-                    <div class="node-name">${team.text}</div>
-                    <div class="node-details">ID: ${team.id}</div>
-                </div>
-                
-            </div>
-            </li>`);
-          });
-          BindTreeToggleEvent();
-        },
-        error: function(xhr, ajaxOptions, thrownError) {
-          console.log(xhr);
-        }
-    });
-  }
-
-  function BindTreeToggleEvent() {
-    $('.node-toggle').on('click', function(event) {
-      // Prevent default behavior if needed
+    function simulateAjax(url, callback) {
+      document.getElementById('status').textContent = 'Loading...';
       
-      event.preventDefault();
-        
-      // Stop event propagation
-      event.stopPropagation();
-        
-      // Get element data attributes
-      const nodeId = $(this).data('id');
-      //console.log(nodeId);
-      loadCommunityTreeChildLevel(nodeId);
-    });
-  }
-
-  function BindTreeToggleEventDynamic(node_id) {
-    //
-  }
-
-  function loadCommunityTreeChildLevel(node_id) {
-    $.ajax({
-        url: 'index.php?route=account/generation/getGeneration&parent=' + node_id,
-        type: 'get',
-        dataType: 'json',
-        beforeSend: function() {
-          /*$("#balance_value").hide();
-          $("#point_value").hide();
-          $(".spinner_container").show();*/
-        },
-        success: function(jsonTeam) {
-          $("#community_tree_parent_node_id_" + node_id).empty();
-          $("#community_tree_node_id_" + node_id).append(`
-            <ul class="node-children" id="community_tree_parent_node_id_${node_id}"></ul>`);
-          $.each( jsonTeam, function( key, team ) {
-            $("#community_tree_parent_node_id_"+node_id).append(
-              `<li class="tree-node" id="community_tree_node_id_${team.id}">
-                <div class="node-content node-customer">
-                    <div class="node-toggle" data-id="${team.id}">
-                        <i class="fas fa-minus"></i>
-                    </div>
-                    <div class="node-info">
-                        <div class="node-name">${team.text}</div>
-                        <div class="node-details">ID: ${team.id}</div>
-                    </div>
-                    
-                </div>
-              </li>
-            `);
-          });
-          
-          //BindTreeToggleEventDynamic(node_id);
-          $("#community_tree_parent_node_id_" + node_id).on('click', '.node-toggle', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Don't trigger the li click
-            // Get element data attributes
-            const nodeId = $(this).data('id');
-            //console.log(nodeId);
-            loadCommunityTreeChildLevel(nodeId);
-          });
-        },
-        error: function(xhr, ajaxOptions, thrownError) {
-          console.log(xhr);
-        }
-    });
-  }
-
-  // Search functionality
-  const searchInput = document.querySelector('.search-input');
-  /*const searchButton = document.querySelector('.search-button');
-  
-  searchButton.addEventListener('click', performSearch);
-  searchInput.addEventListener('keyup', function(event) {
-      if (event.key === 'Enter') {
-          performSearch();
-      }
-  });*/
-  
-  function performSearch() {
-      const searchTerm = searchInput.value.toLowerCase();
-      const nodes = document.querySelectorAll('.node-content');
-      
-      nodes.forEach(node => {
-          const nodeName = node.querySelector('.node-name').textContent.toLowerCase();
-          const nodeDetails = node.querySelector('.node-details').textContent.toLowerCase();
-          
-          if (nodeName.includes(searchTerm) || nodeDetails.includes(searchTerm)) {
-              node.style.backgroundColor = '#e6eeff';
-              
-              // Expand parent nodes
-              let parent = node.closest('.node-children');
-              while (parent) {
-                  parent.style.display = 'block';
-                  const toggle = parent.previousElementSibling.querySelector('.node-toggle');
-                  if (toggle) toggle.innerHTML = '<i class="fas fa-minus"></i>';
-                  parent = parent.parentElement.closest('.node-children');
-              }
-          } else {
-              node.style.backgroundColor = '';
+      $.ajax({
+          url: 'index.php?route=account/generation/getGeneration&parent=0',
+          type: 'get',
+          dataType: 'json',
+          beforeSend: function() {
+            /*$("#balance_value").hide();
+            $("#point_value").hide();
+            $(".spinner_container").show();*/
+          },
+          success: function(jsonTeam) {
+            var data = [];
+            $.each( jsonTeam, function( key, team ) {
+              data.push({
+                id: team.id,
+                name: team.name,
+                mobile: team.telephone,
+                hasChildren: true
+              });
+            });
+            console.log(data);
+            callback(null, data);
+            document.getElementById('status').textContent = 'Team Loaded';
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+            console.log(xhr);
           }
       });
-  }
-  
-  // Expand/Collapse all functionality
-  /*document.querySelector('.tree-actions').addEventListener('click', function(e) {
-      if (e.target.closest('.fa-expand')) {
-          document.querySelectorAll('.node-children').forEach(el => {
-              el.style.display = 'block';
-          });
-          document.querySelectorAll('.node-toggle').forEach(toggle => {
-              toggle.innerHTML = '<i class="fas fa-minus"></i>';
-          });
-      } else if (e.target.closest('.fa-collapse')) {
-          document.querySelectorAll('.node-children').forEach(el => {
-              el.style.display = 'none';
-          });
-          document.querySelectorAll('.node-toggle').forEach(toggle => {
-              toggle.innerHTML = '<i class="fas fa-plus"></i>';
-          });
+    }
+
+    function simulateLoadChildren(nodeId, callback) {
+      document.getElementById('status').textContent = 'Loading team...';
+      
+      $.ajax({
+          url: 'index.php?route=account/generation/getGeneration&parent='+nodeId,
+          type: 'get',
+          dataType: 'json',
+          beforeSend: function() {
+            /*$("#balance_value").hide();
+            $("#point_value").hide();
+            $(".spinner_container").show();*/
+          },
+          success: function(jsonTeam) {
+            var children = [];
+            $.each( jsonTeam, function( key, team ) {
+              const id = team.id;
+              var hasChildren = true;
+              children.push({ id, name:`${team.name}`, mobile:`${team.telephone}`, hasChildren });
+            });
+
+            callback(null, children);
+            document.getElementById('status').textContent = 'Team Loaded';
+          },
+          error: function(xhr, ajaxOptions, thrownError) {
+            console.log(xhr);
+          }
+      });
+    }
+
+    const treeRoot = document.getElementById('tree');
+    const stack = []; // keeps track of drill-down path
+
+    function renderBreadcrumb(){
+      if(stack.length===0) return;
+      const bc = document.createElement('div');
+      bc.className = 'breadcrumb';
+
+      // Add "Back to Root" link
+      const rootSpan = document.createElement('span');
+      rootSpan.textContent = 'My Origin Team';
+      rootSpan.addEventListener('click',()=>{
+        stack.length = 0;
+        init();
+      });
+      bc.appendChild(rootSpan);
+
+      if(stack.length>0){
+        const sep = document.createElement('span');
+        sep.className = 'sep';
+        sep.textContent = '>';
+        bc.appendChild(sep);
       }
-  });*/
+
+      stack.forEach((item, idx)=>{
+        const span = document.createElement('span');
+        span.textContent = item.label;
+        if(idx === stack.length-1){
+          span.className = 'current';
+        } else {
+          span.addEventListener('click',()=>{
+            stack.length = idx+1; // trim stack to clicked level
+            showChildren(item.id,item.label);
+          });
+        }
+        bc.appendChild(span);
+        if(idx < stack.length-1){
+          const sep = document.createElement('span');
+          sep.className = 'sep';
+          sep.textContent = '>';
+          bc.appendChild(sep);
+        }
+      });
+      treeRoot.appendChild(bc);
+    }
+
+    function renderNodes(nodes, parentLabel){
+      treeRoot.innerHTML = '';
+      if(stack.length>0){
+        const backBtn = document.createElement('button');
+        backBtn.className = 'back-btn';
+        backBtn.innerHTML = '⬅ Back';
+        backBtn.onclick = ()=>{
+          stack.pop();
+          if(stack.length===0) init();
+          else {
+            const parent = stack[stack.length-1];
+            showChildren(parent.id, parent.label);
+          }
+        };
+        treeRoot.appendChild(backBtn);
+        renderBreadcrumb();
+      }
+
+      nodes.forEach(node=>{
+        const nodeEl = document.createElement('div');
+        nodeEl.className = 'node';
+        nodeEl.setAttribute('role','treeitem');
+
+        const label = document.createElement('div');
+        label.className = 'label';
+        label.textContent = `${node.name}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = `Mobile: ${node.mobile} | ID: ${node.id}`;
+
+        nodeEl.appendChild(label);
+        nodeEl.appendChild(meta);
+        treeRoot.appendChild(nodeEl);
+
+        if(node.hasChildren){
+          nodeEl.addEventListener('click',()=>{
+            stack.push({id:node.id,label:node.name});
+            showChildren(node.id,node.name);
+          });
+        }
+
+        if(stack.length>0 && stack[stack.length-1].id===node.id){
+          nodeEl.classList.add('active','flash');
+          setTimeout(()=>{ nodeEl.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+          setTimeout(()=>{ nodeEl.classList.remove('flash'); }, 1200);
+        }
+      });
+    }
+
+    function showChildren(nodeId, label){
+      
+      treeRoot.innerHTML = '<div class="loading">Loading...</div>';
+      simulateLoadChildren(nodeId,(err,children)=>{
+        if(err){
+          treeRoot.innerHTML = '<div class="loading">Failed to load</div>';
+          return;
+        }
+        renderNodes(children,label);
+      });
+    }
+
+    function init(){
+      treeRoot.innerHTML = '<div class="loading">Loading root...</div>';
+      simulateAjax('/roots',(err,data)=>{
+        if(err){
+          treeRoot.innerHTML = '<div class="loading">Failed to load root</div>';
+          return;
+        }
+        renderNodes(data,null);
+      });
+    }
+
+    document.getElementById('reload').addEventListener('click',()=>{stack.length=0;init();});
+
+    init();
 </script>
 {{ footer }}

@@ -1,5 +1,5 @@
 {{ header }}
-<div class="registration-card">
+<div class="registration-card full-width-expandar">
   <div class="registration-header">
       <h1 class="registration-title">Create Seller Account</h1>
       <p class="registration-subtitle">Start selling in just a few simple steps</p>
@@ -46,7 +46,7 @@
 
     <div class="form-group">
         <label class="form-label">
-            NID Number <span class="required">*</span>
+            NID Number
         </label>
         <div class="input-group">
             <i class="fas fa-user-friends input-icon"></i>
@@ -58,7 +58,7 @@
 
     <div class="form-group">
         <label class="form-label">
-            Shop Area <span class="required">*</span>
+            Shop Area
         </label>
         <div class="input-group" id="shop_area_container">
             <i class="fas fa-globe input-icon"></i>
@@ -100,7 +100,7 @@
       </div>
       <div class="error-message" id="calculation_type-error">Please select calculation type</div>
   </div>
-  <div class="form-group">
+  <div class="form-group" id="calculation_amount_container">
         <label class="form-label">
             Calculation Amount <span class="required">*</span>
         </label>
@@ -173,7 +173,7 @@
       <div class="terms-group">
           <input type="checkbox" id="terms" class="checkbox" name="agree" required>
           <label for="terms" class="terms-label">
-              I agree to the <a href="#" class="terms-link">Terms and Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a>
+              I agree to the <a href="#" class="terms-link" id="terms_and_conditions">Terms and Conditions</a> and <a href="#" class="terms-link" id="privacy_policy">Privacy Policy</a>
           </label>
       </div>
       <div class="error-message" id="terms-error">You must accept the terms and conditions</div>
@@ -188,11 +188,31 @@
 
 </div>
 
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Dynamic Modal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
   //LoadBranchs
   $( document ).ready(function() {
     LoadBranchs();
     LoadShopArea(0, 0);
+    $("#calculation_amount_container").hide();
+    $(".error-icon").hide();
   });
 // DOM Elements
 const form = document.getElementById('registration-form');
@@ -226,6 +246,20 @@ const introducer_customer_error = document.getElementById('introducer_customer-e
 const passwordError = document.getElementById('password-error');
 const confirmPasswordError = document.getElementById('confirm-password-error');
 const termsError = document.getElementById('terms-error');
+const terms_and_condition = document.getElementById('terms_and_conditions');
+
+calculation_type_id.addEventListener('change', function(e) {
+    
+    //doStuff
+    var optVal= $("#calculation_type_id option:selected").val();
+    
+    if(optVal == 1) {
+      $("#calculation_amount_container").show();
+    } else {
+      $("#calculation_amount_container").hide();
+    }
+  
+});
 
 // Password visibility toggle
 passwordToggle.addEventListener('click', function() {
@@ -236,6 +270,50 @@ passwordToggle.addEventListener('click', function() {
       password.type = 'password';
       passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
   }
+});
+
+// Password visibility toggle
+terms_and_conditions.addEventListener('click', function(e) {
+    e.preventDefault();
+
+    $.ajax({
+      url: 'index.php?route=information/information/information&information_id=2',
+      type: 'GET',
+      dataType: 'json',
+      success: function(json) {
+        // Change modal content dynamically
+        $('#modalTitle').html(json['heading_title']);
+        $('#modalContent').html(json['description']);
+        
+        // Show the modal
+        $('#myModal').modal('show');
+      },
+      error: function(msg) {
+        console.log("ERROR!:" + msg);
+      }
+    });
+});
+
+// Password visibility toggle
+privacy_policy.addEventListener('click', function(e) {
+  e.preventDefault();
+
+    $.ajax({
+        url: 'index.php?route=information/information/information&information_id=3',
+        type: 'GET',
+        dataType: 'json',
+        success: function(json) {
+            // Change modal content dynamically
+            $('#modalTitle').html(json['heading_title']);
+            $('#modalContent').html(json['description']);
+        
+            // Show the modal
+            $('#myModal').modal('show');
+        },
+        error: function(msg) {
+            console.log("ERROR!:" + msg);
+        }
+    });
 });
 
 confirmPasswordToggle.addEventListener('click', function() {
@@ -413,8 +491,8 @@ function validatePassword() {
       showError(password, passwordError, 'Please enter a password');
       return false;
   } else if (!passwordRegex.test(password.value)) {
-      showError(password, passwordError, 'Password must be at least 8 characters with uppercase, lowercase, number, and special character');
-      return false;
+      showError(password, passwordError, 'Your password strength is weak! Please try to set a strong password.');
+      return true;
   } else {
       hideError(password, passwordError);
       return true;
@@ -493,7 +571,7 @@ form.addEventListener('submit', function(e) {
             success: function(response) {
                 if(response['status'] == 'SUCCESS') {
                     var shopper_id = response['shopper_id'];
-                    window.location = response['redirect'];
+                    window.location = decodeURIComponent(response['redirect'].replace(/&amp;/g, '&'));
                 } else {
                     if(response['msg']['warning'] == 'error_exists') {
                         showError(telephone, telephoneError, 'Account already exist! Please try with another one.');
@@ -582,6 +660,12 @@ function LoadShopArea(input_parent_id, controll_id) {
         }
         }).then(function()
         {
+            $('#shop_area_id' + input_parent_id).change(function(e) { 
+                var select_val = $(e.currentTarget).val();
+                var controll_id = $(e.currentTarget).data("controll_id");
+                $("#input_hidden_shop_area_id").val(select_val);
+                LoadShopArea(select_val, controll_id);
+            });
             /*$('#shop_area_id' + input_parent_id).select2(
             {
                 placeholder: 'Select an option'

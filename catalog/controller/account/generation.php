@@ -100,6 +100,8 @@ class ControllerAccountGeneration extends Controller {
 				$json[] = array(
 					"id" => $generation['customer_id'],
 					"text" => '(' . $generation['customer_id'] . ') ' . $generation['firstname'] . ' ' . $generation['lastname'] . ' (<b><i>' . $generation['telephone'] . '</i></b>)',
+					"name" => $generation['firstname'] . ' ' . $generation['lastname'],
+					"telephone" => $generation['telephone'],
 					"icon" => "fa fa-user icon-lg",
 					"children" => true,
 					"type" => "root"
@@ -115,6 +117,8 @@ class ControllerAccountGeneration extends Controller {
 				$json[] = array(
 					"id" => $generation['customer_id'],
 					"text" => '(' . $generation['customer_id'] . ') ' . $generation['firstname'] . ' ' . $generation['lastname'] . ' (<b><i>' . $generation['telephone'] . '</i></b>)',
+					"name" => $generation['firstname'] . ' ' . $generation['lastname'],
+					"telephone" => $generation['telephone'],
 					"icon" => "fa fa-user icon-lg",
 					"children" => true,
 					"type" => "root"
